@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ink world</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#cfc7a8;color:#20272a;font:14px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;display:block;cursor:grab}canvas:active{cursor:grabbing}
+.card{position:fixed;background:#f4ecd2;border:2px solid #161b1d;border-radius:4px}
+#bar{left:14px;bottom:14px;padding:8px 12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;max-width:calc(100vw - 28px)}#bar b{font-weight:650}
+#places{left:14px;top:14px;padding:6px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100vw - 28px)}button.on{background:#b3421f;color:#fff6df}
+#panel{right:14px;bottom:70px;width:236px;padding:12px 14px;display:none}#panel.on{display:block}
+label{display:grid;grid-template-columns:1fr auto;margin:6px 0}output{font-variant-numeric:tabular-nums}input[type=range]{grid-column:1/3;width:100%;accent-color:#b3421f;margin:2px 0 0}
+button{font:inherit;color:inherit;background:#e2d089;border:1.5px solid #161b1d;border-radius:3px;padding:4px 10px;cursor:pointer}button:hover{background:#eedf9f}button:focus-visible,input:focus-visible{outline:2px solid #b3421f;outline-offset:2px}
+#ref{position:fixed;pointer-events:none;display:none}
+#load{inset:0;margin:auto;width:220px;height:48px;display:grid;place-items:center}
+</style></head><body><canvas id="c"></canvas><img id="ref" alt="">
+<div id="load" class="card">Drawing the world…</div>
+<div id="places" class="card"></div>
+<div id="bar" class="card"><span id="hint"></span><button id="style">Style</button></div>
+<div id="panel" class="card"></div><script>/*BUNDLE*/</script></body></html>

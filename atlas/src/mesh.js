@@ -1,0 +1,39 @@
+// Unit shapes (x,z in -.5...5, y in 0..1). Every vertex: position, normal, part, u, v.
+// part: 0 wall, 1 roof, 2 leaf card, 3 solid leaves, 4 trunk
+export const STRIDE = 36;
+export function rng(s) { s = (s | 0) || 1; return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], norm = a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+class M {
+  v = []; i = []; get n() { return this.v.length / 9; }
+  vert(p, n, part = 0, u = 0, v = 0) { this.v.push(...p, ...n, part, u, v); return this.n - 1; }
+  poly(pts, part = 0) { const n = norm(cross(sub(pts[1], pts[0]), sub(pts[2], pts[0]))), b = this.n; pts.forEach(p => this.vert(p, n, part)); for (let k = 1; k < pts.length - 1; k++) this.i.push(b, b + k, b + k + 1); return this; }
+  box(x0, y0, z0, x1, y1, z1, part = 0, top = part) { const P = (x, y, z) => [x ? x1 : x0, y ? y1 : y0, z ? z1 : z0];
+    this.poly([P(0, 0, 1), P(1, 0, 1), P(1, 1, 1), P(0, 1, 1)], part).poly([P(1, 0, 0), P(0, 0, 0), P(0, 1, 0), P(1, 1, 0)], part).poly([P(1, 0, 1), P(1, 0, 0), P(1, 1, 0), P(1, 1, 1)], part).poly([P(0, 0, 0), P(0, 0, 1), P(0, 1, 1), P(0, 1, 0)], part);
+    return this.poly([P(0, 1, 1), P(1, 1, 1), P(1, 1, 0), P(0, 1, 0)], top); }
+}
+function lathe(prof, seg, part = 0) { const m = new M(); for (let k = 0; k < prof.length - 1; k++) { const [r0, y0] = prof[k], [r1, y1] = prof[k + 1], ny = r0 - r1, nr = y1 - y0, l = Math.hypot(ny, nr) || 1, b = m.n; for (let j = 0; j <= seg; j++) { const a = j / seg * 2 * Math.PI, c = Math.cos(a), s = Math.sin(a), n = [c * nr / l, ny / l, s * nr / l]; m.vert([c * r0, y0, s * r0], n, part); m.vert([c * r1, y1, s * r1], n, part); } for (let j = 0; j < seg; j++) { const q = b + j * 2; m.i.push(q, q + 1, q + 3, q, q + 3, q + 2); } } return m; }
+function ico(level) { const t = (1 + Math.sqrt(5)) / 2; let V = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]].map(norm), F = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
+  while (level--) { const mid = new Map(), G = [], h = (a, b) => { const k = a < b ? a * 1e5 + b : b * 1e5 + a; if (!mid.has(k)) { mid.set(k, V.length); V.push(norm([0, 1, 2].map(i => V[a][i] + V[b][i]))); } return mid.get(k); }; for (const [a, b, c] of F) { const x = h(a, b), y = h(b, c), z = h(c, a); G.push([a, x, z], [b, y, x], [c, z, y], [x, y, z]); } F = G; } return { V, F }; }
+function gable(full) { const m = new M(), e = .62, o = full ? .05 : 0, y = e - o * .7; m.box(-.5, 0, -.5, .5, e, .5);
+  m.poly([[.5, e, .5], [.5, e, -.5], [.5, 1, 0]]).poly([[-.5, e, -.5], [-.5, e, .5], [-.5, 1, 0]]);
+  m.poly([[-.5 - o, y, .5 + o], [.5 + o, y, .5 + o], [.5 + o, 1, 0], [-.5 - o, 1, 0]], 1).poly([[.5 + o, y, -.5 - o], [-.5 - o, y, -.5 - o], [-.5 - o, 1, 0], [.5 + o, 1, 0]], 1);
+  if (full) { m.poly([[.5 + o, y, .5 + o], [-.5 - o, y, .5 + o], [-.5, y - .02, .5], [.5, y - .02, .5]], 1).poly([[-.5 - o, y, -.5 - o], [.5 + o, y, -.5 - o], [.5, y - .02, -.5], [-.5, y - .02, -.5]], 1); m.box(.2, .7, .1, .3, 1.08, .2); m.box(-.22, .66, .12, -.04, .86, .4, 0, 1); } return m; }
+function hip(full) { const m = new M(), e = .7, o = full ? .05 : 0, y = e - o * .5; m.box(-.5, 0, -.5, .5, e, .5); const A = [-.5 - o, y, .5 + o], B = [.5 + o, y, .5 + o], C = [.5 + o, y, -.5 - o], D = [-.5 - o, y, -.5 - o], R = [.2, 1, 0], L = [-.2, 1, 0]; m.poly([A, B, R, L], 1).poly([C, D, L, R], 1).poly([B, C, R], 1).poly([D, A, L], 1); if (full) { m.poly([B, A, [-.5, e, .5], [.5, e, .5]], 1); m.box(-.3, .72, -.2, -.2, 1.05, -.1); } return m; }
+function block(full) { const m = new M(); m.box(-.5, 0, -.5, .5, .97, .5, 0, 1); if (full) { m.box(-.52, .955, -.52, .52, 1, -.47); m.box(-.52, .955, .47, .52, 1, .52); m.box(-.52, .955, -.47, -.47, 1, .47); m.box(.47, .955, -.47, .52, 1, .47); m.box(-.25, .97, -.2, .1, 1.05, .15, 0, 1); m.box(-.53, .1, -.53, .53, .115, .53); } return m; }
+function box() { return new M().box(-.5, 0, -.5, .5, 1, .5, 0, 1).poly([[-.5, 0, -.5], [.5, 0, -.5], [.5, 0, .5], [-.5, 0, .5]]); }
+// Leaves: many small cards standing on a lumpy crown, with normals taken from the crown so light rolls round it.
+function crown(cards, size, core, trunk, seed, lift) { const m = new M(), R = rng(seed), lobes = Array.from({ length: 9 }, (_, k) => { const a = k * 2.4, r = k ? .24 + .06 * R() : 0, y = k ? (R() - .35) * .3 : .1; return [Math.cos(a) * r, lift + .3 * (1 - lift) / .7 + y, Math.sin(a) * r, k ? .17 + .07 * R() : .27]; });
+  for (let k = 0; k < cards; k++) { const L = lobes[k % 9], z = 1 - 2 * (k + .5) / cards, a = k * 2.39996 + R() * .5, q = Math.sqrt(1 - z * z), d = norm([Math.cos(a) * q, z + .15, Math.sin(a) * q]), p = [0, 1, 2].map(i => L[i] + d[i] * L[3] * (.82 + .3 * R())), n = norm([p[0] * 1.3 + d[0] * .4, (p[1] - lift - .15) * 1.2 + d[1] * .4, p[2] * 1.3 + d[2] * .4]);
+    let t = norm(cross(d, [R() - .5, R() - .5, R() - .5])), b = norm(cross(d, t)); const f = .55 * (R() - .5); t = norm([0, 1, 2].map(i => t[i] + d[i] * f)); const s = size * (.7 + .6 * R()), g = m.n, w = R(); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([x, y]) => m.vert([0, 1, 2].map(i => p[i] + (t[i] * x + b[i] * y) * s), n, 2 + w * .5, x, y)); m.i.push(g, g + 1, g + 2, g, g + 2, g + 3); }
+  if (core >= 0) blob(m, core, cards ? .62 : 1, seed, lift, cards ? 3 : 3.5);
+  if (trunk) { const T = lathe([[.045, 0], [.025, .15], [.018, .5]], 7, 4), g = m.n; m.v.push(...T.v); m.i.push(...T.i.map(q => q + g)); } return m; }
+function blob(m, level, k, seed, lift, part) { const { V, F } = ico(level), g = m.n, c = lift + (1 - lift) * .5; for (const p of V) { const w = 1 + .16 * Math.sin(p[0] * 5 + seed) * Math.sin(p[1] * 4.3 + 1) + .12 * Math.sin(p[2] * 6.1 + seed * 2); m.vert([p[0] * .48 * k * w, c + p[1] * (1 - lift) * .5 * k * w, p[2] * .48 * k * w], p, part); } for (const f of F) m.i.push(g + f[0], g + f[1], g + f[2]); }
+const half = (n, part) => lathe(Array.from({ length: n + 1 }, (_, k) => { const a = k / n * Math.PI / 2; return [.5 * Math.cos(a), Math.sin(a)]; }), n * 4, part);
+// kind: [levels of detail, finest first], px = on-screen radius each level is for
+export function shapes() { return {
+  gable: { lod: [gable(true), gable(false)], px: [9] }, hip: { lod: [hip(true), hip(false)], px: [9] }, block: { lod: [block(true), block(false)], px: [9] }, box: { lod: [box()], px: [] },
+  cyl: { lod: [lathe([[.5, 0], [.5, 1], [0, 1]], 24), lathe([[.5, 0], [.5, 1], [0, 1]], 8)], px: [10] }, dome: { lod: [half(9, 1), half(3, 1)], px: [14] }, spire: { lod: [lathe([[.5, 0], [.2, .45], [0, 1]], 8, 1)], px: [] },
+  tree: { lod: [crown(420, .074, 1, true, 3, .16), crown(110, .11, 1, true, 5, .16), crown(0, 0, 1, false, 7, .1), crown(0, 0, 0, false, 7, .1)], px: [54, 22, 5.5], leaf: true },
+  clump: { lod: [crown(420, .080, 1, false, 11, 0), crown(110, .13, 1, false, 13, 0), crown(0, 0, 1, false, 17, 0), crown(0, 0, 0, false, 17, 0)], px: [54, 22, 5.5], leaf: true } }; }
+export function pack() { const S = shapes(), V = [], I = [], kinds = {}; let vn = 0, inn = 0; for (const [name, s] of Object.entries(S)) { kinds[name] = { px: s.px, leaf: !!s.leaf, lod: s.lod.map(m => { const r = { first: inn, count: m.i.length, base: vn }; V.push(m.v); I.push(m.i); vn += m.n; inn += m.i.length; return r; }) }; }
+  const v = new Float32Array(vn * 9), i = new Uint32Array(inn); let a = 0, b = 0; V.forEach(q => { v.set(q, a); a += q.length; }); I.forEach(q => { i.set(q, b); b += q.length; }); return { v, i, kinds }; }

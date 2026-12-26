@@ -1,0 +1,4 @@
+// Pictures of the street's own views, two browsers side by side.   node street/shots.mjs <folder> [view ...]
+import { execFile } from 'child_process'; import { readFileSync } from 'fs'; import { fileURLToPath } from 'url'; import { join, dirname } from 'path';
+const page = process.env.STREET || 'index'; const here = dirname(fileURLToPath(import.meta.url)), [out, ...want] = process.argv.slice(2), S = JSON.parse(readFileSync(join(here, page + '.json'))), names = want.length ? want : Object.keys(S), half = [names.filter((_, i) => i % 2 === 0), names.filter((_, i) => i % 2)].filter(l => l.length);
+await Promise.all(half.map((l, i) => new Promise(r => execFile('node', [join(here, 'look.mjs'), 'big', 'out=' + out, 'page=street/' + page, ...l.map(n => { const v = S[n]; return [n, v.x, v.y, v.z, v.dist, v.yaw, v.pitch, v.fov, v.mood].join(); })], { cwd: join(here, '..') }, (e, o, x) => { console.log(o + (e ? x : '')); r(); }))));

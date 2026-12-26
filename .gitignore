@@ -1,0 +1,21 @@
+# system and installed packages
+.DS_Store
+node_modules
+.env*
+
+# reference pictures: other people's art, kept on this computer only
+/Moodboard/
+/Scenes/
+/capital/skeleton/refs/
+
+# old backups; before-new-map stays because the map tools read from it
+/capital/skeleton/old/
+/capital/old/*
+!/capital/old/before-new-map/
+
+# scratch copies
+*.orig
+
+# design and pricing plans: kept back because this repo is public
+/Plan/
+/ENGINE-PLAN.md

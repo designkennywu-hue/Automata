@@ -1,0 +1,9 @@
+// Takes the ground the city already stands on, so the new land can meet it. Writes versions/city-y.bin: height, then 0 free, 1 keep, 2 keep and wet.
+import { writeFileSync } from 'fs'; import { grow } from '../grow.mjs'; import { WORLD } from '../world.mjs'; import { graft } from '../graft.mjs'; import { hyp, level } from '../core.mjs'; import * as A from '../portplan.mjs';
+const c = graft(grow(WORLD, 31)), G = 20, X0 = -7600, Z0 = -3760, W = 760, H = 756, Y = new Float32Array(W * H), K = new Uint8Array(W * H), D = new Float32Array(W * H).fill(1e6);
+console.log('port box', A.BOX, 'end', c.Z1); const x = i => X0 + (i + .5) * G, z = j => Z0 + (j + .5) * G;
+for (let q = 0; q < W * H; q++) { const X = x(q % W), Z = z(q / W | 0), a = c.at(X, Z); Y[q] = a.y; if (a.wet) K[q] = 2; const l = c.lab[Math.floor((Z + 3750) / 10) * c.GW + Math.floor((X + 7600) / 10)] ?? -1; if (l >= 0 || Math.abs(X) < 800 && Z > -800 && Z < 8200 || c.grounds.some(g => hyp(g.x - X, g.z - Z) < g.r + 30) || Z > 3000 && Z < 5600 && level(X, Z) < -120 && Math.abs(X) < 7300) D[q] = 0; }
+const go = (q, r, d) => { if (r >= 0 && r < W * H && D[r] + d < D[q]) D[q] = D[r] + d; }; for (let q = 0; q < W * H; q++) { if (q % W) { go(q, q - 1, G); go(q, q - W - 1, 28); } go(q, q - W, G); if (q % W < W - 1) go(q, q - W + 1, 28); } for (let q = W * H - 1; q >= 0; q--) { if (q % W < W - 1) { go(q, q + 1, G); go(q, q + W + 1, 28); } go(q, q + W, G); if (q % W) go(q, q + W - 1, 28); }
+let n = 0; for (let q = 0; q < W * H; q++) { if (D[q] > 170) K[q] = K[q] === 2 ? 3 : 0; else if (!K[q]) K[q] = 1; n += K[q] === 1; }
+writeFileSync('versions/city-y.bin', Buffer.concat([Buffer.from(Y.buffer), Buffer.from(K.buffer), Buffer.from(D.buffer)])); console.log(n * .0004 + ' km2 kept');
+for (let j = 0; j < H; j += 21) { let s = ''; for (let i = 0; i < W; i += 10) s += '.#~-'[K[j * W + i]]; console.log(s); }

@@ -1,0 +1,7 @@
+// for checking poses by eye: load in the page's console, then go(seconds), grab(name, angle), sheet(columns)
+window.X = window.__drone; X.hold = true; X.pick(window.KIND || 'trooper'); X.gl.setPixelRatio(1); window.K = X.keys; window.S = [];
+window.sz = (w, h) => { X.gl.setSize(w, h); X.eye.aspect = w / h; window.W0 = w; window.H0 = h; }; sz(420, 420);
+window.go = s => { for (let i = 0; i < Math.round(s * 60); i++) { X.advance(1 / 60); X.show(1 / 60); } };
+window.snap = n => { const c = document.createElement('canvas'); c.width = W0; c.height = H0; const g = c.getContext('2d'); g.drawImage(X.gl.domElement, 0, 0); g.font = '18px sans-serif'; g.fillText(n, 8, 20); S.push(c); };
+window.grab = (n, ang = Math.PI / 2, far = 4.6, h = 1.15, fov = 40) => { const H = window.KIND === 'dash' ? X.K : X.G && window.KIND === 'rover' ? X.G : X.H, p = H.p, a = (H.turn ?? H.yaw) + ang; X.eye.position.set(p[0] + Math.sin(a) * far, Math.max(.4, H.floor + h + .3), p[2] + Math.cos(a) * far); X.eye.up.set(0, 1, 0); X.eye.lookAt(p[0], H.floor + h, p[2]); X.eye.fov = fov; X.eye.updateProjectionMatrix(); X.gl.render(X.scene, X.eye); snap(n); X.show(0); };
+window.sheet = (n = 4) => { document.querySelector('#sheet')?.remove(); const d = document.createElement('div'); d.id = 'sheet'; d.style.cssText = `position:fixed;inset:0;z-index:9;background:#fff;display:grid;grid-template-columns:repeat(${n},1fr);align-content:start`; S.forEach(c => { c.style.width = '100%'; d.append(c); }); S = []; document.body.append(d); };

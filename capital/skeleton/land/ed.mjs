@@ -1,0 +1,1 @@
+import { readFileSync as R, writeFileSync as W } from 'fs'; export const ed = (f, l) => { let s = R(f, 'utf8'); for (const [a, b] of l) { if (s.split(a).length !== 2) { console.log('MISS', f, s.split(a).length - 1, a.slice(0, 70)); continue; } s = s.replace(a, () => b); } W(f, s); };

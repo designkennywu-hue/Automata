@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Combat feel test</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#20262b;color:#e9e6dc;font:14px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif}
+body{display:flex;user-select:none;-webkit-user-select:none}
+#stage{position:relative;flex:1;min-width:0;overflow:hidden;cursor:crosshair}#stage.foe{cursor:pointer}canvas{display:block}
+#panel{width:276px;overflow:auto;padding:16px 16px 24px;background:#171b1f;border-left:1px solid #333b41}
+body.closed #panel{display:none}
+h2{margin:18px 0 6px;font-size:13px;font-weight:600;color:#f0b75a}h2:first-child{margin-top:0}
+label{display:grid;grid-template-columns:1fr auto;margin:7px 0;color:#b9bdb9}output{color:#fff;font-variant-numeric:tabular-nums}
+input{grid-column:1/3;width:100%;margin:3px 0 0;accent-color:#f0b75a}
+button{font:inherit;color:#e9e6dc;background:#2b3339;border:1px solid #465059;border-radius:5px;padding:6px 10px;cursor:pointer}button:hover{background:#38424a}button:focus-visible,input:focus-visible{outline:2px solid #f0b75a;outline-offset:2px}
+#btns{display:flex;gap:8px;margin-top:18px}#toggle{position:absolute;right:12px;top:12px}
+#help{position:absolute;left:16px;top:14px;margin:0;color:#c6cac5;pointer-events:none}#help b{color:#fff;font-weight:600}
+#q{position:absolute;left:50%;bottom:18px;width:54px;height:54px;margin-left:-27px;border-radius:8px;border:2px solid #f0b75a;background:#2b3339;overflow:hidden;font-size:22px;font-weight:600;display:grid;place-items:center;pointer-events:none}
+#q i{position:absolute;inset:0;background:#0d1012cc;transform-origin:bottom;transform:scaleY(0)}#q.deny{border-color:#d3604d}#q span{position:relative}
+#hp{position:absolute;left:0;top:0;width:124px;height:13px;background:#0c0e10;border:2px solid #0c0e10;border-radius:3px;pointer-events:none;will-change:transform}
+#hp div{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:left}#lag{background:#f6dfae}#main{background:#d3604d}
+#hp span{position:absolute;left:0;right:0;top:-21px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums;color:#e9e6dc}
+.num{position:absolute;left:0;top:0;font-size:25px;font-weight:700;color:#fff3cf;text-shadow:0 2px 0 #6b2f1c,0 0 5px #0009;pointer-events:none;will-change:transform}
+</style></head><body>
+<div id="stage"><p id="help"><b>Right-click</b> move &nbsp; <b>Right-click enemy</b> attack &nbsp; <b>A</b> attack-move to cursor &nbsp; <b>S</b> stop &nbsp; <b>Q</b> fire at cursor</p>
+<button id="toggle">Hide settings</button><div id="hp"><div id="lag"></div><div id="main"></div><span id="hpt"></span></div><div id="q"><i></i><span>Q</span></div></div>
+<div id="panel"></div><script>/*BUNDLE*/</script></body></html>

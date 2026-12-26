@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Capital blueprint</title>
+<style>
+:root{--ink:#1c2226;--soft:#5d676d;--line:#cdd3d6;--paper:#f7f8f8;--hold:#e6eaec;--mine:#0b756e;--bad:#b3261e}
+*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;grid-template-columns:292px 1fr;font:13px/1.45 "Avenir Next",Avenir,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);overflow:hidden}
+aside{overflow:auto;padding:16px;border-right:1px solid var(--line)}h1{font-size:17px;margin:0 0 2px}h2{font-size:13px;margin:20px 0 8px}p{margin:0 0 8px}.soft{color:var(--soft)}
+button,select,input{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:5px;padding:5px 9px}button{cursor:pointer}button:hover{border-color:var(--soft)}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}:focus-visible{outline:2px solid var(--mine);outline-offset:1px}.main{background:var(--mine);border-color:var(--mine);color:#fff}
+.set{display:flex;flex-wrap:wrap;gap:5px}.row{display:flex;gap:6px;align-items:center}.row>input{flex:1;min-width:0}
+#checks button{display:grid;grid-template-columns:42px 1fr auto;gap:6px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:6px 2px}#checks b{font-weight:600}#checks .bad b{color:var(--bad)}#checks .say{grid-column:2/4;color:var(--soft)}
+#legend{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;margin-top:10px}#legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px;border:1px solid #0002}
+main{position:relative;min-width:0;overflow:hidden}canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}canvas.drag{cursor:grabbing}canvas.aim{cursor:crosshair}
+#card{position:absolute;right:14px;top:14px;width:290px;max-height:calc(100% - 28px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:14px;box-shadow:0 4px 18px #0002}#card[hidden]{display:none}#card h3{margin:0;font-size:16px;padding-right:26px}#card .shut{position:absolute;right:9px;top:9px;border:0;background:none;font-size:17px;padding:2px 8px}
+dl{display:grid;grid-template-columns:78px 1fr;gap:4px 8px;margin:10px 0}dt{color:var(--soft)}dd{margin:0}#card label{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:center;margin-top:6px}#card label.pin{display:flex}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:4px;padding:3px 8px;white-space:nowrap}#say{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:6px;padding:8px 14px;max-width:80%}#tip[hidden],#say[hidden]{display:none}
+#foot{position:absolute;left:12px;bottom:12px;background:#f7f8f8e6;border-radius:5px;padding:4px 9px}
+.vers{display:flex;justify-content:space-between;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}.vers span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+<aside><h1>Capital blueprint</h1><p class="soft" id="sum">Loading the streets…</p>
+<h2>Region</h2><div class="set" id="regions"></div><div class="row" style="margin-top:8px"><button id="roll">Re-roll</button><button id="lock" class="main">Lock</button><button id="undo" title="Undo (Cmd or Ctrl + Z)">Undo</button></div><p class="soft" id="state" style="margin-top:8px"></p>
+<h2>Colour the map by</h2><div class="set" id="layers"></div><div id="legend"></div><h2>Also show</h2><div class="set" id="extras"></div>
+<h2>Checks</h2><p class="soft">Click one to visit each problem in turn.</p><div id="checks"></div>
+<h2>Versions</h2><div class="row"><input id="vname" aria-label="Name for this version" placeholder="Name this version" maxlength="40"><button id="save">Save</button></div><div id="versions" style="margin-top:8px"></div></aside>
+<main><canvas id="map" aria-label="City map"></canvas><div id="foot" class="soft">Drag to move, scroll to zoom, click a building</div><div id="tip" hidden></div><div id="say" role="status" hidden></div><section id="card" hidden></section></main>
+<script type="module" src="app.js"></script></html>

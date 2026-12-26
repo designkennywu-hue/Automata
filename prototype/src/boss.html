@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Black Spear</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#101a1d;color:#e8e6dc;font:15px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+#stage{position:relative;height:100%;overflow:hidden;cursor:crosshair}canvas{display:block}
+#top{position:absolute;left:50%;top:18px;width:min(620px,60vw);transform:translateX(-50%);text-align:center;pointer-events:none}
+#top b{font-weight:600;font-size:16px}#bar{position:relative;height:12px;margin-top:6px;background:#060a0b;border:2px solid #060a0b;border-radius:3px;overflow:hidden}
+#bar i{position:absolute;inset:0;transform-origin:left}#lag{background:#f4e3b8}#hp{background:#c8452f}#half{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#060a0b}
+#low{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:10px;align-items:flex-end;pointer-events:none}
+.ab{width:92px;text-align:center;font-size:12px;color:#c3cbc8}.ab div{position:relative;width:56px;height:56px;margin:0 auto 4px;border-radius:8px;border:2px solid #7fd0cb;background:#1f2d31;display:grid;place-items:center;font-size:22px;font-weight:600;color:#fff;overflow:hidden}
+.ab div i{position:absolute;inset:0;background:#070c0ecc;transform-origin:bottom;transform:scaleY(0)}.ab div span{position:relative}.ab.deny div{border-color:#e0563f}.ab.pin div{background:#08090b;border-color:#ff5236;color:#ff7a5e}
+#life{display:flex;gap:6px;margin:0 14px 26px 0}#life s{width:20px;height:20px;border-radius:50%;background:#e9e2c9;border:2px solid #060a0b}#life s.off{background:#1b2528}
+#keys{position:absolute;left:18px;top:16px;margin:0;font-size:13px;color:#a9b5b2;pointer-events:none}#keys b{color:#fff;font-weight:600}
+#stat{position:absolute;right:18px;top:16px;text-align:right;font-size:13px;color:#a9b5b2;pointer-events:none}
+#card{position:absolute;inset:0;display:none;place-items:center;background:#081013b8;text-align:center}#card.on{display:grid}#card.clear{background:#0810134d}
+#card h1{font-size:34px;line-height:1.15;font-weight:600;margin:0 0 8px;text-wrap:balance}#card p{margin:0 auto 18px;max-width:46ch;color:#cdd4d1}
+button{font:inherit;font-weight:600;color:#fff;background:#24353a;border:2px solid #7fd0cb;border-radius:8px;padding:11px 18px;margin:0 5px;cursor:pointer}button:hover{background:#30474d}button:focus-visible{outline:3px solid #fff;outline-offset:2px}button small{display:block;font-weight:400;color:#c3cbc8}
+.num{position:absolute;left:0;top:0;font-size:20px;font-weight:700;color:#fff3cf;text-shadow:0 2px 0 #5d2a1b;pointer-events:none}.num.big{font-size:38px;color:#7ff5ec;text-shadow:0 2px 0 #0b4a4a}
+#say{position:absolute;left:50%;top:27%;transform:translateX(-50%);font-size:26px;font-weight:600;color:#7ff5ec;opacity:0;pointer-events:none}#red{position:absolute;inset:0;box-shadow:inset 0 0 140px #d3321e;opacity:0;pointer-events:none}
+</style></head><body><div id="stage"><div id="red"></div>
+<p id="keys"><b>Right-click</b> move, or shoot the Spear &nbsp; <b>A</b> attack-move &nbsp; <b>S</b> stop &nbsp; <b>M</b> sound</p><div id="stat"></div>
+<div id="top"><b>The Black Spear</b><div id="bar"><i id="lag"></i><i id="hp"></i><em id="half"></em></div></div>
+<div id="low"><div id="life"></div><div class="ab" id="aQ"><div><i></i><span>Q</span></div><p style="margin:0"></p></div><div class="ab" id="aW"><div><i></i><span>W</span></div><p style="margin:0"></p></div><div class="ab" id="aE"><div><i></i><span>E</span></div><p style="margin:0"></p></div></div>
+<div id="say"></div><div id="card"><div></div></div></div><script>/*BUNDLE*/</script></body></html>

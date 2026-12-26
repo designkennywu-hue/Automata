@@ -1,0 +1,110 @@
+{
+ "version": "0.0.1",
+ "configurations": [
+  {
+   "name": "combat-test",
+   "runtimeExecutable": "python3",
+   "runtimeArgs": [
+    "-m",
+    "http.server",
+    "8765",
+    "--bind",
+    "127.0.0.1",
+    "--directory",
+    "prototype"
+   ],
+   "port": 8765
+  },
+  {
+   "name": "ink-world",
+   "runtimeExecutable": "python3",
+   "runtimeArgs": [
+    "-m",
+    "http.server",
+    "8766",
+    "--bind",
+    "127.0.0.1",
+    "--directory",
+    "world"
+   ],
+   "port": 8766
+  },
+  {
+   "name": "capital",
+   "runtimeExecutable": "node",
+   "runtimeArgs": [
+    "capital/cap.mjs",
+    "serve"
+   ],
+   "port": 8791
+  },
+  {
+   "name": "neighbourhood",
+   "runtimeExecutable": "node",
+   "runtimeArgs": [
+    "capital/chunk/cap.mjs",
+    "serve"
+   ],
+   "port": 8792
+  },
+  {
+   "name": "drone",
+   "runtimeExecutable": "python3",
+   "runtimeArgs": [
+    "-m",
+    "http.server",
+    "8768",
+    "--bind",
+    "127.0.0.1",
+    "--directory",
+    "drone"
+   ],
+   "port": 8768
+  },
+  {
+   "name": "atlas",
+   "runtimeExecutable": "node",
+   "runtimeArgs": [
+    "atlas/atlas.mjs",
+    "serve"
+   ],
+   "port": 8793
+  },
+  {
+   "name": "blueprint",
+   "runtimeExecutable": "node",
+   "runtimeArgs": [
+    "capital/blueprint/serve.mjs"
+   ],
+   "port": 8794
+  },
+  {
+   "name": "street",
+   "runtimeExecutable": "python3",
+   "runtimeArgs": [
+    "-m",
+    "http.server",
+    "8796",
+    "--bind",
+    "127.0.0.1",
+    "--directory",
+    "capital/street"
+   ],
+   "port": 8796
+  },
+  {
+   "name": "skeleton",
+   "runtimeExecutable": "python3",
+   "runtimeArgs": [
+    "-m",
+    "http.server",
+    "8797",
+    "--bind",
+    "127.0.0.1",
+    "--directory",
+    "capital/skeleton"
+   ],
+   "port": 8797
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+// The finished country on one 20 m grid, landmarks and all: height, water, cover, woods. Writes versions/world-y.bin
+import { ground, NO, hyp } from './shapes.mjs'; import './things.mjs'; import { cover, wood } from './dress.mjs'; import { writeFileSync } from 'fs'; const n = 2100, N = n * n, G = new Float32Array(N), W = new Float32Array(N).fill(NO), M = new Uint8Array(N), T = new Uint8Array(N), t0 = Date.now(), O = new Array(N);
+for (let q = 0; q < N; q++) { const o = O[q] = ground(-21000 + (q % n + .5) * 20, -18000 + ((q / n | 0) + .5) * 20); G[q] = o.l1 > NO && o.near ? Math.max(o.y, o.l1) : o.y; if (o.wl > o.y) W[q] = o.wl; }
+for (let q = 0; q < N; q++) { const i = q % n, j = q / n | 0, x = -21000 + (i + .5) * 20, z = -18000 + (j + .5) * 20, sl = i && j && i < n - 1 && j < n - 1 ? hyp(G[q + 1] - G[q - 1], G[q + n] - G[q - n]) / 40 : 0; M[q] = cover(O[q], x, z, sl); T[q] = Math.round(200 * wood(O[q], x, z, sl)); if (O[q].riv && !O[q].near) T[q] = 0; }
+writeFileSync(new URL('../versions/world-y.bin', import.meta.url), Buffer.concat([G, W, M, T].map(a => Buffer.from(a.buffer)))); console.log('world', Date.now() - t0);

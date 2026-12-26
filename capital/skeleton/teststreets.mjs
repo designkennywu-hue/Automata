@@ -1,0 +1,4 @@
+// node teststreets.mjs   : grows streets in several places and maps, to prove the rules hold beyond the one on show
+import { Worker, isMainThread, parentPort, workerData } from 'worker_threads';
+if (isMainThread) for (const w of [[31, -1700, 2900], [31, 1800, 2900], [43, -150, 2800], [45, -150, 2800], [16, -150, 2800]]) new Worker(new URL(import.meta.url), { workerData: w }).on('message', m => console.log(m)).on('error', e => console.log(w, e.stack.slice(0, 300)));
+else { const [{ grow }, { WORLD }, { streets }] = await Promise.all([import('./grow.mjs'), import('./world.mjs'), import('./streets.mjs')]), [s, x, z] = workerData, r = streets(grow(WORLD, s), [x, z, 3000]); parentPort.postMessage([s, x, z].join() + ' ' + r.score + '/' + r.checks.length + ' ' + r.checks.filter(q => !q.ok).map(q => q.name + ': ' + q.note).join('; ')); }

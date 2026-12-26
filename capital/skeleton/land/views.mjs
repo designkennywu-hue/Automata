@@ -1,0 +1,22 @@
+// One camera for each picture. c: x, z from the place's middle, metres above ground; a: aim x, z, metres above the place's level y; f: lens angle, tall side. s: sun way and height.
+export const VIEWS = {
+  53: { c: [1500, 3300, 90], a: [150, 300, 430], y: 0, f: 46, clear: 45, s: [250, 38], step: 3.4, mid: [600, 1900], sky: ['#2f78bd', '#b9d9ee'], cloud: .62, haze: .00006, water: ['#1c8792', '#0d4a68'], surf: 1 },
+  54: { c: [58, 232, 5], a: [22, -90, 52], y: -140, f: 82, bloom: .5, s: [352, 52], step: .7, mid: [0, 0], sky: ['#8fa9c8', '#dfe8ee'], cloud: .1, amb: 2.1, sat: 1.1, haze: .00025, water: ['#0f7d78', '#06363f'], mist: '#e9f3d8' },
+  55: { c: [-1050, 560, 215], a: [40, -40, 260], y: 180, f: 48, s: [92, 24], step: 1.5, mid: [-300, 200], sky: ['#c4cdd2', '#f6e6c4'], cloud: 0, haze: .00014, fog: [215, 55, .0008], mist: '#e6e4cc', sunc: '#ffe2a0' },
+  56: { c: [-1010, 235, 30], a: [330, -10, 260], y: -300, f: 78, s: [200, 60], step: 1.1, mid: [-300, 40], sky: ['#4f92d6', '#cfe3f2'], cloud: .45, haze: .00035 },
+  57: { c: [60, 620, 14], a: [0, 0, 125], y: 215, f: 52, s: [240, 26], step: 1, mid: [0, 200], sky: ['#8fb0b8', '#e9e2c8'], cloud: .4, haze: .00007, fog: [215, 10, .0004], sunc: '#ffd79a', mist: '#ead9b4' },
+  58: { c: [50, 330, 9], a: [-16, 60, 34], y: 120, f: 58, s: [300, 46], step: 1.1, mid: [0, 0], sky: ['#6fc0ea', '#eefaff'], cloud: .75, haze: .0004, water: ['#25c9b6', '#0c7f86'], mist: '#c9f2f1' },
+  59: { c: [-2, 335, 44], a: [-2, -200, 48], y: 190, f: 62, s: [325, 50], step: .6, mid: [0, -30], sky: ['#b9d8e2', '#f7efc6'], cloud: 0, haze: .0009, amb: 1.2, mist: '#d9ecd8', sunc: '#fff0c0' },
+  60: { c: [-430, 150, 140], a: [40, -40, -10], y: 118, f: 48, s: [255, 40], step: .9, mid: [0, 60], sky: ['#cfe4c0', '#f4f3cf'], cloud: 0, haze: .00025, sunc: '#fff3c4' },
+  61: { c: [-120, 940, 330], a: [10, 230, -40], y: 160, f: 52, s: [215, 44], step: 1.1, mid: [0, 330], sky: ['#c5cf8f', '#dfe0a8'], cloud: 0, haze: .00018, water: ['#2f8fae', '#175a78'] },
+  62: { c: [150, 300, 13], a: [30, -40, 30], y: 128, f: 56, s: [285, 22], step: .5, mid: [0, 60], sky: ['#d9ceb0', '#efe2c4'], cloud: 0, haze: .0024, mist: '#8fb4c6', sunc: '#ffcf96' },
+  63: { c: [285, 700, 7], a: [-420, 300, 190], y: 175, f: 58, s: [150, 50], step: 1.2, mid: [-150, 150], sky: ['#aab4bc', '#d3dade'], cloud: .9, haze: .00033, fog: [560, 170, .0016], sunc: '#aeb6bc', exp: .55, sat: .7, amb: 1.25, mist: '#c3ccd2', water: ['#8fa2ac', '#5b6f78'] },
+  64: { c: [4, 306, 15], a: [-14, -160, 14], y: -60, bloom: .5, sat: 1, f: 68, s: [215, 58], step: .6, mid: [0, 20], sky: ['#7cc4d8', '#f2fbf6'], cloud: .5, haze: .0007, water: ['#19c3b4', '#0a8d95'], mist: '#a8dedb' },
+  65: { c: [120, 170, 90], a: [160, -500, 70], y: -10, f: 66, s: [240, 50], step: .9, mid: [150, -250], sky: ['#2f86dd', '#cfe3f7'], cloud: .7, haze: .0002, water: ['#22b9b6', '#0d7f9b'] },
+  66: { c: [-170, 390, 10], a: [-90, 0, 42], y: -304, f: 47, wide: 1, s: [110, 24], step: 1, mid: [-80, 100], sky: ['#6fd0ec', '#cfe6ea'], cloud: .5, haze: .00028, water: ['#6f9fb8', '#46708c'], sunc: '#ffe9b8' },
+  67: { c: [23, 180, 3.4], a: [-14, -120, 34], y: 415, f: 66, s: [118, 56], amb: 1.25, step: .4, mid: [0, 0], sky: ['#1f6fc9', '#9ccbee'], cloud: .06, haze: .0002 },
+  68: { c: [2, 118, 9], a: [2, 0, 24], y: 96, f: 58, s: [235, 40], step: .5, mid: [0, -40], sky: ['#cfd9c4', '#e8e3c4'], cloud: 0, haze: .0007, sunc: '#ffdca8', mist: '#b9a582' },
+  69: { c: [0, 74, 5], a: [6, -200, 84], y: 64, f: 74, s: [215, 42], step: .7, mid: [0, -240], sky: ['#6db4e6', '#dff2fb'], cloud: .35, haze: .0011, mist: '#c4e2f0', sunc: '#ffe0a8' },
+  70: { c: [-1560, 860, 62], a: [-1480, -100, 40], y: -60, f: 60, s: [285, 9], step: 1.5, mid: [-1450, 60], sky: ['#1d3f66', '#6f8fb4'], cloud: .3, haze: .0007, sunc: '#ff8a86', amb: .95, night: 1, bloom: 1, sat: 1.12, water: ['#1f8fa8', '#123f63'], mist: '#4f7398' },
+  71: { c: [4, 62, 3.2], a: [2, -120, 34], y: 110, f: 62, s: [212, 48], step: .35, mid: [0, -60], sky: ['#7d9fd8', '#f3e3c0'], cloud: .1, haze: .0009, sunc: '#ffc48a', mist: '#f4dcb4' },
+  72: { c: [-60, 640, 260], a: [10, 20, 0], y: 190, f: 50, s: [285, 24], step: .9, mid: [0, 60], sky: ['#a9c2cf', '#e4ead2'], cloud: 0, haze: .00012, sunc: '#fff0b8' } };
