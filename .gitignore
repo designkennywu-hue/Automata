@@ -6,6 +6,8 @@ node_modules
 # reference pictures: other people's art, kept on this computer only
 /Moodboard/
 /Scenes/
+/Ref/
+/Spot check/
 /capital/skeleton/refs/
 
 # old backups; before-new-map stays because the map tools read from it
@@ -19,3 +21,36 @@ node_modules
 # design and pricing plans: kept back because this repo is public
 /Plan/
 /ENGINE-PLAN.md
+/Gameplay_Design*.docx
+
+# the double-click apps, made by ship-test/tools/make-shortcut.sh
+/Automata.app/
+/Biome.app/
+
+# the market research is kept back for the same reason as the plans
+/Research/
+/capital/research/
+
+# made by the tools: too big for GitHub, which takes nothing over 100 MB. Kept on this computer only
+*.pkl
+*.npz
+*.bin.gz
+/maia/live/
+/maia/live-before/
+/maia/backup-before-lots/
+/maia/city/tiles/
+/maia/city/kit/
+/maia/plan-*.json.gz
+/maia/**/drives.json
+
+# test pictures, reports and old copies
+/capital/chunk/shots/
+/capital/chunk/audit/*
+!/capital/chunk/audit/*.mjs
+/capital/speed/
+/capital/skeleton/versions/
+/capital/skeleton/3d/
+/drone/old/
+/ui/old/
+/Environmental Bug Fix/
+*.log

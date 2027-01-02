@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capital • Canal Station — Walk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#15212c;font:13px system-ui;color:white;overflow:hidden;user-select:none}
+canvas{display:block;width:100vw;height:100dvh;outline:none;cursor:grab;touch-action:none;background:linear-gradient(120deg,#a9d5f2,#fcf8ed 68%)}
+canvas:active{cursor:grabbing}header,footer{position:fixed;display:flex;align-items:center;gap:12px;padding:10px 14px;background:#0c171ed9;border:1px solid #ffffff30;backdrop-filter:blur(10px);border-radius:9px;box-shadow:0 2px 16px #0002}
+header{top:14px;left:14px}footer{bottom:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:96%;justify-content:center;flex-wrap:wrap}
+strong{letter-spacing:1px;font-size:11px;text-transform:uppercase}#pos{font:11px monospace;color:#c1cfd6}
+button{cursor:pointer;color:white;font:inherit;background:transparent;border:none;padding:4px}
+button:hover,button:focus-visible,b{color:#ffd595}kbd{padding:2px 5px;background:#ffffff14;border-radius:4px;margin-right:3px;font:600 11px system-ui;color:#ffd595}
+body.clean header,body.clean footer{display:none}
+@media(max-width:700px){header{left:6px;top:6px;gap:8px}footer{gap:6px;bottom:6px;font-size:11px;padding:6px}#pos{display:none}}
+</style>
+<canvas tabindex="0" id="world" aria-label="Walkable Canal Station"></canvas>
+<header><strong>Canal Station</strong><b id="mode">Walk</b><span id="pos">Loading geometry…</span></header>
+<footer><span><kbd>WASD</kbd> Move</span><span>Drag to look</span><span><kbd>Shift</kbd> Faster</span><button id="fly"><kbd>F</kbd> Fly</button><button id="reset"><kbd>R</kbd> Start</button><button id="shot"><kbd>1</kbd> Money shot</button><button id="hide"><kbd>H</kbd> Hide</button></footer>
+<script>/*BUNDLE*/</script></html>

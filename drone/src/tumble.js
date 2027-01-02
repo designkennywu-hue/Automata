@@ -1,0 +1,38 @@
+// Rolling over. While a ground vehicle drives, its own springs hold it up. Once it leaves the ground, or is thrown, it is a loose heavy body instead: it turns
+// freely in the air, lands on whatever comes down first, slides, rolls and comes to rest on its wheels, its side or its roof. No graphics.
+import { add, mul, dot, cross, len, unit } from './crawl.js'; import { close, under } from './solid.js'; import { contact, turn, unturn } from './props.js'; import { GRAVITY, SMALL as S } from './world.js';
+const UP = [0, 1, 0], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+// half size, how high its middle is over c.p, how high c.p stands over the ground, and half the wheelbase
+export const BODY = { car: { half: [1, .52, 2.3], mid: .1, ride: .48, base: 1.43 }, dash: { half: [1.05, .5, 2.1], mid: .15, ride: .6, base: 1.6 }, rover: { half: [1.1, .85, 1.45], mid: .1, ride: .8, base: 1.1 }, taxi: { half: [1.1, .95, 2.05], mid: .28, ride: .62, base: 1.42 }, delivery: { half: [.5 * S, .66 * S, .58 * S], mid: .68 * S, ride: 0, base: .4 * S, cg: .4 * S }, vacuum: { half: [.55 * S, .15 * S, .55 * S], mid: .17 * S, ride: 0, base: .4 * S, cg: .05 * S } };
+const times = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+export const facing = (yaw, pitch = 0, roll = 0) => times(times([0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)], [Math.sin(pitch / 2), 0, 0, Math.cos(pitch / 2)]), [0, 0, Math.sin(roll / 2), Math.cos(roll / 2)]);
+export const axes = q => [turn(q, [1, 0, 0]), turn(q, UP), turn(q, [0, 0, -1])];
+// eight corners and the middles of the edges, with the roof a little narrower than the floor
+export const box = ({ half: [x, y, z], mid }) => { const P = []; for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) for (const k of [-1, 0, 1]) { if (Math.abs(i) + Math.abs(j) + Math.abs(k) < 2) continue; const s = j > 0 ? .8 : 1; P.push([i * x * s, mid + j * y, k * z * s]); } return P; };
+
+// c: the vehicle. dive: how fast the nose drops as the front wheels run out of road
+export function letGo(c, kind, points, w = [0, 0, 0]) { const B = BODY[kind]; return { kind, q: facing(c.yaw, c.pitch, c.roll), yaw: c.yaw, cg: B.cg || 0, p: add(c.p, axes(facing(c.yaw, c.pitch, c.roll))[1], B.cg || 0), v: [...c.v], w: [...w], points: (points || box(B)).map(a => [a[0], a[1] - (B.cg || 0), a[2]]), t: 0, still: 0, hit: 0, down: 0, flown: 0, steady: 0, touched: false }; }
+// running off an edge: the front is unsupported first, for as long as it takes to pass its own length
+export function edgeSpin(c, kind) { const B = BODY[kind], V = Math.hypot(c.v[0], c.v[2]); if (V < .3) return [0, 0, 0]; const d = [c.v[0] / V, 0, c.v[2] / V], off = clamp(c.v[1] > 1 ? .25 : 1, 0, 1), fall = Math.min(1.9, GRAVITY * .5 * (B.base * 2 / Math.max(V, 1.5)) * .55) * off; return add(add(mul(cross(d, [0, -1, 0]), fall), UP, c.w || 0), [-Math.sin(c.yaw), 0, -Math.cos(c.yaw)], -(c.rv || 0) * .5); }
+
+// stick: r rolls, f pitches (1 nose down), right: one press to get back up. Gives 'drive' when it stands on its wheels again
+export function tumble(o, stick, boxes, dt) {
+  o.hit = 0; o.flown += dt; const V = len(o.v), n = Math.max(1, Math.ceil(dt * 240), Math.ceil(V * dt / .15)), h = dt / n, B = BODY[o.kind], [a, b, c] = B.half, I = [(b * b + c * c) / 3, (a * a + c * c) / 3, (a * a + b * b) / 3], inv = v => turn(o.q, unturn(o.q, v).map((e, i) => e / I[i]));
+  if (stick.right && o.still > .15 && !(o.rising > 0)) rise(o);
+  for (let s = 0; s < n; s++) { if (o.rising > 0) { /* a corner catching the ground on the way up does not stop the turn */ o.rising -= h; o.w = add(o.w, add(upright(o, Math.max(.12, o.rising)), o.w, -1), Math.min(1, 12 * h)); } o.v = add(o.v, UP, -GRAVITY * h); const near = close(boxes, o.p[0], o.p[2]).filter(q => q.x0 === undefined || o.p[0] > q.x0 - 4 && o.p[0] < q.x1 + 4 && o.p[1] > q.y0 - 4 && o.p[1] < q.y1 + 4 && o.p[2] > q.z0 - 4 && o.p[2] < q.z1 + 4); near.world = boxes; let touch = 0, out = [0, 0, 0];
+    if (!o.down) { const [R, U, F] = axes(o.q); if (stick.r) o.w = add(o.w, F, clamp(stick.r * 5.5 - dot(o.w, F), -1, 1) * 11 * h); if (stick.f) o.w = add(o.w, R, clamp(-stick.f * 4.2 - dot(o.w, R), -1, 1) * 8 * h);
+      if (!stick.r && !stick.f && o.steady && !o.touched) { /* a clean jump: the air keeps the nose along its path */ const to = V > 3 ? unit([F[0], clamp(o.v[1] / Math.max(12, V), -.4, .4), F[2]]) : F; o.w = add(o.w, add(add(cross(F, to), cross(U, UP), .7), o.w, -.45), 7 * o.steady * h); } }
+    for (const q of o.points) { const r = turn(o.q, q), k = contact(near, add(o.p, r)); if (!k) continue; touch++; const N = k.n, over = k.d - dot(out, N); if (over > .005) out = add(out, N, Math.min(over, .3)); const u = add(o.v, cross(o.w, r)), vn = dot(u, N); if (vn >= 0) continue; o.hit = Math.max(o.hit, -vn);
+      const rn = cross(r, N), J = -(1 + (vn < -3 ? .22 : 0)) * vn / (1 + dot(cross(inv(rn), r), N)) * .6; let P = mul(N, J); const slide = add(u, N, -vn), l = len(slide); if (l > 1e-3) { const t = mul(slide, -1 / l), rt = cross(r, t); P = add(P, t, Math.min(.55 * J, l / (1 + dot(cross(inv(rt), r), t)) * .6)); } o.v = add(o.v, P); o.w = add(o.w, inv(cross(r, P))); }
+    if (touch) { o.touched = true; o.w = mul(o.w, 1 - 1.6 * h); } const W = len(o.w); if (W > 14) o.w = mul(o.w, 14 / W); o.down = touch; o.p = add(add(o.p, out, .6), o.v, h); const g = h / 2, [x, y, z, w] = o.q, [p, q, r] = o.w, Q = [x + g * (p * w + q * z - r * y), y + g * (q * w + r * x - p * z), z + g * (r * w + p * y - q * x), w - g * (p * x + q * y + r * z)], L = Math.hypot(...Q); o.q = Q.map(e => e / L); }
+  if (boxes.top !== undefined && o.p[1] > boxes.top - 2) { o.p[1] = boxes.top - 2; o.v[1] = Math.min(0, o.v[1]); }
+  o.still = o.down && len(o.v) < .8 && len(o.w) < .9 ? o.still + dt : 0; if (o.still > .6) { o.v = mul(o.v, .8); o.w = mul(o.w, .8); }
+  const U = axes(o.q)[1], gap = o.p[1] - o.cg - B.ride - under(boxes, o.p[0], o.p[2], o.p[1] + .2); return U[1] > .82 && gap < .32 && o.v[1] < 1.5 && Math.hypot(o.w[0], o.w[2]) < 3.2 && o.flown > .08 ? 'drive' : o.down ? 'down' : 'air'; }
+// a push that rolls it back over while it hops
+const upright = (o, sec) => { const [R, U, F] = axes(o.q);
+  if (Math.abs(F[1]) < .75) { /* over sideways, the short way round, while the nose comes level */ const to = Math.sign(cross(F, U)[1]) || 1, turn1 = Math.atan2(Math.abs(R[1]), U[1]); return add(mul(F, to * turn1 / sec), cross(F, UP), -Math.asin(clamp(F[1], -1, 1)) / sec); }
+  let k = cross(U, UP); if (len(k) < .05) k = R; return mul(unit(k), Math.acos(clamp(U[1], -1, 1)) / sec); };
+export function rise(o) { const high = Math.max(.9, Math.min(BODY[o.kind].half[0], 1.2) * 1.5), vy = Math.sqrt(2 * GRAVITY * high), sec = 2 * vy / GRAVITY * .92; const [, U, F] = axes(o.q), go = U[1] > .82 ? 3.2 : 0; /* already the right way up, so it is hung over a gap: jump forward off it */ o.v = [o.v[0] + F[0] * go, vy, o.v[2] + F[2] * go]; o.w = upright(o, sec); o.rising = sec; o.still = 0; o.down = 0; o.steady = 0; o.flown = 0; }
+// give the turn and speed back to the vehicle
+export function stand(o, c) { const [R, U, F] = axes(o.q); c.p = add(o.p, U, -o.cg); c.v = [...o.v]; c.yaw = Math.atan2(-F[0], -F[2]); c.pitch = Math.asin(clamp(F[1], -1, 1)); c.roll = Math.atan2(R[1], U[1]); const lean = [dot(o.w, R), dot(o.w, F)]; if ('pv' in c) { c.pv = lean[0]; c.rv = -lean[1]; } c.w = clamp(o.w[1], -2.5, 2.5); c.grip = false; }
+export const lying = o => { const [R, U] = axes(o.q); return U[1] < -.6 ? 'On its roof' : U[1] < .75 ? 'On its side' : 'Stuck'; };

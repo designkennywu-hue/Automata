@@ -1,0 +1,259 @@
+{
+  "id": "core",
+  "name": "Canal Core",
+  "version": 1,
+  "rules": "_rules.json",
+  "matchTargets": [
+    "R086",
+    "R003",
+    "R010"
+  ],
+  "streetSections": [
+    "expressway",
+    "ramp",
+    "ring",
+    "arterial",
+    "local",
+    "arcade",
+    "nightLane",
+    "market",
+    "gallery",
+    "stair",
+    "quay"
+  ],
+  "legibility": {
+    "paths": [
+      "station boulevard",
+      "Kohlenweg",
+      "water stair"
+    ],
+    "edges": [
+      "rail cut",
+      "canal shadow"
+    ],
+    "nodes": [
+      "station forecourt",
+      "arcade fork",
+      "market turn"
+    ],
+    "landmarks": [
+      "new split black hall",
+      "Sunken Pool",
+      "Balconies",
+      "Small arena",
+      "sealed mall with roof trees",
+      "great junction"
+    ]
+  },
+  "palette": [
+    "smoked tile #273337",
+    "ivory #DDCFAD",
+    "cinnabar #C45335",
+    "oxidised copper #337878"
+  ],
+  "dryRoughness": [
+    0.31,
+    0.79
+  ],
+  "surreal": "R010 · Escher stacking at a single stair alignment. Reveal both supports on the turn.",
+  "proposedRace": {
+    "stations": [
+      "station boulevard",
+      "junction ramp",
+      "market perimeter",
+      "station back"
+    ],
+    "targetKm": 2.8,
+    "section": "fast viaduct, long descent and two offset local bends",
+    "state": "concept, route IDs and measured length due M1"
+  },
+  "subareas": [
+    {
+      "name": "Station towers",
+      "study": "R086",
+      "blockSpanM": [
+        78.0,
+        150.0
+      ],
+      "plotFrontM": [
+        18.0,
+        52.0
+      ],
+      "plotDepthM": [
+        30.0,
+        74.0
+      ],
+      "bayM": [
+        4.0,
+        6.0
+      ],
+      "setbackM": [
+        3.0,
+        12.0
+      ],
+      "floors": [
+        12.0,
+        34.0
+      ],
+      "grainAndPartyWall": "shared podium, separate high shafts",
+      "grammar": [
+        "podium",
+        "linked"
+      ],
+      "corner": "splay plaza corner",
+      "development": {
+        "original": "rail hall",
+        "alteration": "transfer floor spans track",
+        "replacement": "office shaft retreats for daylight"
+      },
+      "roofUses": [
+        "plant screen",
+        "maintenance bridge",
+        "antenna"
+      ],
+      "tenantAndResident": "department store and shift staff",
+      "day": "sky slot marks ticket hall",
+      "night": "stacked lobby cuts, dark tower shoulders"
+    },
+    {
+      "name": "Covered arcades",
+      "study": "R003",
+      "blockSpanM": [
+        55.0,
+        98.0
+      ],
+      "plotFrontM": [
+        5.0,
+        12.0
+      ],
+      "plotDepthM": [
+        18.0,
+        42.0
+      ],
+      "bayM": [
+        2.5,
+        4.0
+      ],
+      "setbackM": [
+        0.0,
+        1.0
+      ],
+      "floors": [
+        4.0,
+        11.0
+      ],
+      "grainAndPartyWall": "continuous colonnade, shared stair walls",
+      "grammar": [
+        "row",
+        "court",
+        "wedge"
+      ],
+      "corner": "double entrance at tram turn",
+      "development": {
+        "original": "masonry shop",
+        "alteration": "arcade added for rain",
+        "replacement": "paired lots support a cinema"
+      },
+      "roofUses": [
+        "extract",
+        "projection shed"
+      ],
+      "tenantAndResident": "radio shop and projectionist",
+      "day": "service shutters half open",
+      "night": "warm upper cinema queue"
+    },
+    {
+      "name": "Three metre lanes",
+      "study": "R010",
+      "blockSpanM": [
+        35.0,
+        68.0
+      ],
+      "plotFrontM": [
+        3.0,
+        6.0
+      ],
+      "plotDepthM": [
+        9.0,
+        23.0
+      ],
+      "bayM": [
+        1.5,
+        3.0
+      ],
+      "setbackM": [
+        0.0,
+        0.4
+      ],
+      "floors": [
+        2.0,
+        5.0
+      ],
+      "grainAndPartyWall": "tight shared fire walls, vent gaps",
+      "grammar": [
+        "row",
+        "wedge"
+      ],
+      "corner": "cut one queue niche",
+      "development": {
+        "original": "kitchen",
+        "alteration": "duct to rear",
+        "replacement": "fire stair replaces lean-to"
+      },
+      "roofUses": [
+        "water tank",
+        "extract cowls"
+      ],
+      "tenantAndResident": "noodle counter and upstairs cooks",
+      "day": "small grocery deliveries",
+      "night": "steam backlit at bend"
+    },
+    {
+      "name": "Walk-ups and setbacks",
+      "study": "R014",
+      "blockSpanM": [
+        60.0,
+        115.0
+      ],
+      "plotFrontM": [
+        6.0,
+        21.0
+      ],
+      "plotDepthM": [
+        18.0,
+        48.0
+      ],
+      "bayM": [
+        3.0,
+        4.5
+      ],
+      "setbackM": [
+        0.0,
+        8.0
+      ],
+      "floors": [
+        4.0,
+        10.0
+      ],
+      "grainAndPartyWall": "paired stairs open to separated garden lobbies",
+      "grammar": [
+        "court",
+        "row",
+        "terrace"
+      ],
+      "corner": "porch faces side lane",
+      "development": {
+        "original": "flats",
+        "alteration": "balcony infill for family",
+        "replacement": "garden apartment steps off loud road"
+      },
+      "roofUses": [
+        "laundry hut",
+        "solar shade"
+      ],
+      "tenantAndResident": "laundry and multigenerational homes",
+      "day": "private planting behind quiet gates",
+      "night": "porch light opposite bright corner store"
+    }
+  ]
+}

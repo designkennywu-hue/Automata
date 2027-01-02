@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Home</title><style>html,body{margin:0;height:100%;overflow:hidden;background:none}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;pointer-events:none}</style></head><body><script>
+// Home's view: the loft in the Cloud Towers biome, live from the biome library's own page. It sits in a frame on another address, so building the city never holds up the screens.
+// It hears: {look:[x,y]} where the mouse is, -1 to 1; {run:true|false}. It says 'room-ready' once the room is on screen.
+const VIEW = { biome: 'towers', seed: 8, at: 'loft', turn: 0, tilt: 0 }, f = document.createElement('iframe'), q = new URLSearchParams(location.search), up = m => parent.postMessage(m, '*'); f.tabIndex = -1; f.title = 'The loft';
+let run = true, cap, base, held = []; f.src = `city.html?biome=${VIEW.biome}&seed=${VIEW.seed}`; document.body.append(f);
+const aim = (x, y) => { if (!base) return; cap.goal.yaw = base.yaw - x * 5; cap.goal.pitch = base.pitch + y * 2.5; };
+addEventListener('message', e => { if (e.source !== parent) return; const m = e.data ?? {}; if (m.look) aim(...m.look); if ('run' in m) { run = m.run; if (run) for (const g of held.splice(0)) f.contentWindow.requestAnimationFrame(g); } });
+const look = setInterval(() => { const w = f.contentWindow; cap = w.__cap; if (!cap?.E) return; clearInterval(look);
+  // only the picture: none of the library's own buttons, and its clock stops while another screen is up
+  const s = w.document.createElement('style'); s.textContent = 'body>*:not(#stage){display:none!important}'; w.document.head.append(s); w.document.body.classList.add('bare', 'nokeys');
+  const raf = w.requestAnimationFrame.bind(w); w.requestAnimationFrame = g => run ? raf(g) : (held.push(g), 0);
+  cap.go(VIEW.at, true); base = { yaw: cap.goal.yaw + VIEW.turn, pitch: cap.goal.pitch + VIEW.tilt }; Object.assign(cap.cam, base); Object.assign(cap.goal, base); cap.E.cut(); f.blur();
+  let n = 0; const wait = () => ++n < 25 ? raf(wait) : up('room-ready'); raf(wait); }, 120);
+</script></body></html>

@@ -1,0 +1,337 @@
+/* Dumped generated MSL */
+#ifdef __clang__
+#pragma clang diagnostic ignored "-Wall"
+#endif
+
+#pragma METAL fp math_mode(relaxed)
+#include <metal_stdlib>
+using namespace metal;
+
+struct Inst {
+  /* 0x0000 */ float4 a;
+  /* 0x0010 */ float4 b;
+  /* 0x0020 */ float4 c;
+};
+
+struct G {
+  /* 0x0000 */ float4x4 vp;
+  /* 0x0040 */ float4x4 pvp;
+  /* 0x0080 */ float4x4 sh0;
+  /* 0x00c0 */ float4x4 sh1;
+  /* 0x0100 */ float4 eye;
+  /* 0x0110 */ float4 right;
+  /* 0x0120 */ float4 up;
+  /* 0x0130 */ float4 fwd;
+  /* 0x0140 */ float4 sun;
+  /* 0x0150 */ float4 sunc;
+  /* 0x0160 */ float4 fog;
+  /* 0x0170 */ float4 look;
+  /* 0x0180 */ float4 res;
+  /* 0x0190 */ float4 jit;
+  /* 0x01a0 */ float4 ship;
+  /* 0x01b0 */ float4 misc;
+  /* 0x01c0 */ float4 pil;
+  /* 0x01d0 */ float4 wall;
+  /* 0x01e0 */ float4 art;
+  /* 0x01f0 */ float4 tex;
+  /* 0x0200 */ float4 vol;
+};
+
+struct tint_immediate_data_struct {
+  /* 0x0000 */ uint tint_non_constant_zero;
+  /* 0x0004 */ array<uint, 3> tint_storage_buffer_sizes;
+};
+
+struct tint_module_vars_struct {
+  const constant G* g;
+  const device array<Inst, 1>* inst;
+  const device array<uint, 1>* tint_vertex_buffer_0;
+  const constant tint_immediate_data_struct* tint_immediate_data;
+};
+
+struct O {
+  float4 p;
+  float3 w;
+  float3 n;
+  float3 l;
+  float3 ln;
+  uint i;
+};
+
+struct tint_array_lengths_struct {
+  uint tint_array_length_0_1;
+  uint tint_array_length_0_2;
+};
+
+struct vs_outputs {
+  float4 O_p [[position]];
+  float3 O_w [[user(locn0)]];
+  float3 O_n [[user(locn1)]];
+  float3 O_l [[user(locn2)]];
+  float3 O_ln [[user(locn3)]];
+  uint O_i [[user(locn4)]] [[flat]];
+};
+
+float hash(float n) {
+  return fract((sin((n * 12.98980045318603515625f)) * 43758.546875f));
+}
+
+float3 rot(float3 p, float a) {
+  float const c = cos(a);
+  float const s = sin(a);
+  return float3(((p.x * c) + (p.z * s)), p.y, ((p.z * c) - (p.x * s)));
+}
+
+uint tint_f32_to_u32(float value) {
+  return uint(clamp(value, 0.0f, 4294967040.0f));
+}
+
+float3 lean(float3 v, Inst I) {
+  float3 q = rot(v, I.b.z);
+  if (((tint_f32_to_u32(I.b.w) & 512u) != 0u)) {
+    q = float3(v.xy, (v.z * I.b.z));
+  }
+  float2 const a = float2(cos(I.b.x), sin(I.b.x));
+  float2 const b = float2(cos(I.b.y), sin(I.b.y));
+  float3 const r = float3(((q.x * b.x) - (q.y * b.y)), ((q.x * b.y) + (q.y * b.x)), q.z);
+  return rot(float3(r.x, ((r.y * a.x) - (r.z * a.y)), ((r.y * a.y) + (r.z * a.x))), I.a.w);
+}
+
+float3 spin(float3 v, Inst I) {
+  uint const k = tint_f32_to_u32(I.a.w);
+  float const T = 0.02454369328916072845f;
+  bool const fine = ((tint_f32_to_u32(I.b.w) & 2048u) != 0u);
+  float const S = select(T, (T / 16.0f), fine);
+  float const o = select(0.0f, 128.0f, fine);
+  float const y = (float((k & 255u)) * T);
+  float const x = ((float(((k >> 8u) & 255u)) - o) * S);
+  float const z = ((float(((k >> 16u) & 255u)) - o) * S);
+  float3 const a = float3(((v.x * cos(z)) - (v.y * sin(z))), ((v.x * sin(z)) + (v.y * cos(z))), v.z);
+  return rot(float3(a.x, ((a.y * cos(x)) - (a.z * sin(x))), ((a.y * sin(x)) + (a.z * cos(x)))), y);
+}
+
+float treeYaw(Inst I) {
+  return (float((tint_f32_to_u32(I.a.w) & 1023u)) * 0.00613592332229018211f);
+}
+
+float3 turnN(float3 n, Inst I) {
+  if (((tint_f32_to_u32(I.b.w) & 1024u) != 0u)) {
+    return spin(n, I);
+  }
+  if (((tint_f32_to_u32(I.b.w) & 4194304u) != 0u)) {
+    return rot(n, treeYaw(I));
+  }
+  return rot(n, I.a.w);
+}
+
+float3 breeze(float3 v, Inst I, tint_module_vars_struct tint_module_vars) {
+  float3 const relative = (I.a.xyz - (*tint_module_vars.g).eye.xyz);
+  float const distance2 = dot(relative, relative);
+  if ((distance2 > 20736.0f)) {
+    return float3(0.0f);
+  }
+  bool const small = ((tint_f32_to_u32(I.b.w) & 524288u) != 0u);
+  float const tip = clamp(v.y, 0.0f, 1.0f);
+  float const h = select((tip * tip), (tip * (0.23000000417232513428f + (0.76999998092651367188f * tip))), small);
+  float2 const p = I.a.xz;
+  float const t = (*tint_module_vars.g).eye.w;
+  float const wave = sin((dot(p, float2(0.19099999964237213135f, 0.09399999678134918213f)) - (t * 1.75999999046325683594f)));
+  float const gust = sin((dot(p, float2(0.05099999904632568359f, -0.08699999749660491943f)) - (t * 0.79000002145767211914f)));
+  float const flutter = sin(((dot((v * I.b.xyz), float3(4.09999990463256835938f, 2.70000004768371582031f, 3.79999995231628417969f)) + (I.c.w * 13.0f)) + (t * 5.69999980926513671875f)));
+  float const flex = select(min(0.125f, (I.b.y * 0.00899999961256980896f)), min(0.08500000089406967163f, (I.b.y * 0.18199999630451202393f)), small);
+  float const v_1 = clamp(((distance2 - 4900.0f) / 15836.0f), 0.0f, 1.0f);
+  float const wind = (((h * flex) * (1.0f - (v_1 * (v_1 * (3.0f - (2.0f * v_1)))))) * (1.0f + ((*tint_module_vars.g).ship.w * 0.41999998688697814941f)));
+  float const tilt = (wind * (((0.28000000119209289551f + (0.47999998927116394043f * wave)) + (0.41999998688697814941f * gust)) + (0.17499999701976776123f * flutter)));
+  return float3(tilt, (-(abs(tilt)) * 0.11999999731779098511f), (((wind * 0.25f) * gust) + (tilt * 0.46000000834465026855f)));
+}
+
+float3 place(float3 v, Inst I, tint_module_vars_struct tint_module_vars) {
+  if (((tint_f32_to_u32(I.b.w) & 256u) != 0u)) {
+    return (lean(v, I) + I.a.xyz);
+  }
+  if (((tint_f32_to_u32(I.b.w) & 1024u) != 0u)) {
+    return (spin((v * I.b.xyz), I) + I.a.xyz);
+  }
+  uint const f = tint_f32_to_u32(I.b.w);
+  uint const m = (f & 15u);
+  float const t = (*tint_module_vars.g).eye.w;
+  float3 u = v;
+  bool v_2 = false;
+  if ((m == 6u)) {
+    v_2 = (abs(v.x) > 0.40500000119209289551f);
+  } else {
+    v_2 = false;
+  }
+  bool v_3 = false;
+  if (v_2) {
+    v_3 = (fract((I.c.w * (53.0f + (sign(v.x) * 9.0f)))) < 0.34000000357627868652f);
+  } else {
+    v_3 = false;
+  }
+  bool const up = v_3;
+  if (up) {
+    u.y = ((1.60000002384185791016f - v.y) + (0.02999999932944774628f * sin(((t * (3.0f + (I.c.w * 3.0f))) + (I.c.w * 60.0f)))));
+    u.z = -(v.z);
+    u.x = (v.x * (1.0f + ((0.10000000149011611938f * (u.y - 0.80000001192092895508f)) / 0.36000001430511474609f)));
+  }
+  float3 p = (u * I.b.xyz);
+  if ((m == 10u)) {
+    p.x = (p.x + (sin(((t * 0.23000000417232513428f) + (I.c.w * 90.0f))) * 9.0f));
+    p.z = (p.z + (cos(((t * 0.18999999761581420898f) + (I.c.w * 70.0f))) * 9.0f));
+    p.y = (p.y - fmod((t * (0.60000002384185791016f + I.c.w)), 30.0f));
+  }
+  if ((m == 6u)) {
+    p.x = (p.x + ((sin(((t * 1.29999995231628417969f) + (I.c.w * 40.0f))) * 0.05000000074505805969f) * v.y));
+    float const v_4 = p.y;
+    p.y = (v_4 * (0.93999999761581420898f + (0.11999999731779098511f * hash((I.c.w * 7.09999990463256835938f)))));
+  }
+  bool v_5 = false;
+  if (((f & 8192u) == 0u)) {
+    v_5 = ((f & 3072u) != 2048u);
+  } else {
+    v_5 = false;
+  }
+  bool v_6 = false;
+  if (v_5) {
+    bool v_7 = false;
+    if ((m == 7u)) {
+      v_7 = ((f & 64u) != 0u);
+    } else {
+      v_7 = false;
+    }
+    bool v_8 = false;
+    if (v_7) {
+      v_8 = (I.c.w >= 64.0f);
+    } else {
+      v_8 = false;
+    }
+    bool v_9 = false;
+    if (v_8) {
+      v_9 = (I.c.w < 72.0f);
+    } else {
+      v_9 = false;
+    }
+    v_6 = !(v_9);
+  } else {
+    v_6 = false;
+  }
+  bool v_10 = false;
+  if (v_6) {
+    v_10 = (m != 6u);
+  } else {
+    v_10 = false;
+  }
+  bool v_11 = false;
+  if (v_10) {
+    v_11 = (m != 8u);
+  } else {
+    v_11 = false;
+  }
+  bool v_12 = false;
+  if (v_11) {
+    v_12 = (m != 10u);
+  } else {
+    v_12 = false;
+  }
+  bool v_13 = false;
+  if (v_12) {
+    v_13 = (m != 14u);
+  } else {
+    v_13 = false;
+  }
+  bool v_14 = false;
+  if (v_13) {
+    bool v_15 = false;
+    if ((I.b.x == 1.0f)) {
+      v_15 = (I.b.y == 1.0f);
+    } else {
+      v_15 = false;
+    }
+    bool v_16 = false;
+    if (v_15) {
+      v_16 = (I.b.z == 1.0f);
+    } else {
+      v_16 = false;
+    }
+    v_14 = !(v_16);
+  } else {
+    v_14 = false;
+  }
+  bool v_17 = false;
+  if (v_14) {
+    v_17 = (m != 13u);
+  } else {
+    v_17 = false;
+  }
+  bool v_18 = false;
+  if (v_17) {
+    v_18 = (m != 3u);
+  } else {
+    v_18 = false;
+  }
+  if (v_18) {
+    float const e = fract(((I.c.w * 7.31300020217895507812f) + dot(I.b.xyz, float3(0.61699998378753662109f, 0.29100000858306884766f, 0.47299998998641967773f))));
+    p = (p + ((u * float3(0.02999999932944774628f, 0.00999999977648258209f, 0.02999999932944774628f)) * e));
+  }
+  if ((m == 8u)) {
+    p.z = (p.z + (((((sin((((t * 1.10000002384185791016f) + (v.y * 5.0f)) + (I.c.w * 9.0f))) * 0.89999997615814208984f) + (sin((((t * 2.29999995231628417969f) + (v.y * 11.0f)) + (v.x * 3.0f))) * 0.34999999403953552246f)) * (1.0f - v.y)) * I.b.x) * 0.09000000357627868652f));
+  }
+  if (((f & 4194304u) != 0u)) {
+    uint const bits = tint_f32_to_u32(I.a.w);
+    float const v_19 = float(((bits >> 10u) & 127u));
+    float2 const tip = ((float2(v_19, float(((bits >> 17u) & 127u))) - 64.0f) * 0.00079999997979030013f);
+    float const height = clamp(v.y, 0.0f, 1.0f);
+    float const flex = ((height * height) * (1.5f - (0.5f * height)));
+    float2 const delta = ((tip * I.b.y) * flex);
+    float3 const v_20 = p;
+    float3 const v_21 = (rot(v_20, treeYaw(I)) + I.a.xyz);
+    float3 const v_22 = (v_21 + float3(delta.x, 0.0f, delta.y));
+    return (v_22 + breeze(v, I, tint_module_vars));
+  }
+  p = (rot(p, I.a.w) + I.a.xyz);
+  if (((f & 8388608u) != 0u)) {
+    float3 const v_23 = p;
+    p = (v_23 + breeze(v, I, tint_module_vars));
+  }
+  if (((f & 32u) != 0u)) {
+    p = (p + (*tint_module_vars.g).ship.xyz);
+  }
+  return p;
+}
+
+O vs_inner(uint i, uint tint_vertex_index, tint_module_vars_struct tint_module_vars) {
+  tint_array_lengths_struct const v_24 = tint_array_lengths_struct{.tint_array_length_0_1=((*tint_module_vars.tint_immediate_data).tint_storage_buffer_sizes[1u] / 48u), .tint_array_length_0_2=((*tint_module_vars.tint_immediate_data).tint_storage_buffer_sizes[2u] / 4u)};
+  uint const tint_vertex_buffer_0_base = (tint_vertex_index * 6u);
+  float3 const v_25 = float3(as_type<float>((*tint_module_vars.tint_vertex_buffer_0)[min(tint_vertex_buffer_0_base, (v_24.tint_array_length_0_2 - 1u))]), as_type<float>((*tint_module_vars.tint_vertex_buffer_0)[min((tint_vertex_buffer_0_base + 1u), (v_24.tint_array_length_0_2 - 1u))]), as_type<float>((*tint_module_vars.tint_vertex_buffer_0)[min((tint_vertex_buffer_0_base + 2u), (v_24.tint_array_length_0_2 - 1u))]));
+  float3 const v_26 = float3(as_type<float>((*tint_module_vars.tint_vertex_buffer_0)[min((tint_vertex_buffer_0_base + 3u), (v_24.tint_array_length_0_2 - 1u))]), as_type<float>((*tint_module_vars.tint_vertex_buffer_0)[min((tint_vertex_buffer_0_base + 4u), (v_24.tint_array_length_0_2 - 1u))]), as_type<float>((*tint_module_vars.tint_vertex_buffer_0)[min((tint_vertex_buffer_0_base + 5u), (v_24.tint_array_length_0_2 - 1u))]));
+  O o = {};
+  Inst const I = (*tint_module_vars.inst)[min(i, (v_24.tint_array_length_0_1 - 1u))];
+  float3 const w = place(v_25, I, tint_module_vars);
+  float3 const e = (w - (*tint_module_vars.g).eye.xyz);
+  o.p = float4((dot(e, (*tint_module_vars.g).right.xyz) / dot((*tint_module_vars.g).right.xyz, (*tint_module_vars.g).right.xyz)), (dot(e, (*tint_module_vars.g).up.xyz) / dot((*tint_module_vars.g).up.xyz, (*tint_module_vars.g).up.xyz)), (*tint_module_vars.g).res.w, dot(e, (*tint_module_vars.g).fwd.xyz));
+  o.p.x = (o.p.x + ((*tint_module_vars.g).jit.x * o.p.w));
+  o.p.y = (o.p.y + ((*tint_module_vars.g).jit.y * o.p.w));
+  o.w = w;
+  o.ln = v_26;
+  o.n = turnN(normalize((v_26 / max(I.b.xyz, float3(0.00100000004749745131f)))), I);
+  o.l = (v_25 * I.b.xyz);
+  if (((tint_f32_to_u32(I.b.w) & 256u) != 0u)) {
+    o.n = lean(v_26, I);
+    o.l = v_25;
+  }
+  o.i = i;
+  return o;
+}
+
+vertex vs_outputs dawn_entry_point_66696c653a2f2f2066696c653a2f2f(uint i [[instance_id]], uint tint_vertex_index [[vertex_id]], const constant G* g [[buffer(0)]], const device array<Inst, 1>* inst [[buffer(1)]], const device array<uint, 1>* tint_vertex_buffer_0 [[buffer(2)]], const constant tint_immediate_data_struct* tint_immediate_data [[buffer(30)]]) {
+  tint_module_vars_struct const tint_module_vars = tint_module_vars_struct{.g=g, .inst=inst, .tint_vertex_buffer_0=tint_vertex_buffer_0, .tint_immediate_data=tint_immediate_data};
+  O const v_27 = vs_inner(i, tint_vertex_index, tint_module_vars);
+  vs_outputs tint_wrapper_result = {};
+  tint_wrapper_result.O_p = v_27.p;
+  tint_wrapper_result.O_w = v_27.w;
+  tint_wrapper_result.O_n = v_27.n;
+  tint_wrapper_result.O_l = v_27.l;
+  tint_wrapper_result.O_ln = v_27.ln;
+  tint_wrapper_result.O_i = v_27.i;
+  return tint_wrapper_result;
+}

@@ -1,0 +1,205 @@
+{
+  "id": "edges",
+  "name": "Edges and links",
+  "version": 1,
+  "rules": "_rules.json",
+  "matchTargets": [
+    "R019",
+    "R004",
+    "R018"
+  ],
+  "streetSections": [
+    "expressway",
+    "ramp",
+    "ring",
+    "arterial",
+    "freight",
+    "local",
+    "gallery",
+    "stair",
+    "lift",
+    "waterGate",
+    "quay"
+  ],
+  "legibility": {
+    "paths": [
+      "rim crossing",
+      "Cliff Foot Road",
+      "freight descent"
+    ],
+    "edges": [
+      "fractured west rock",
+      "dressed east face"
+    ],
+    "nodes": [
+      "freight lift yard",
+      "rock portal"
+    ],
+    "landmarks": [
+      "Great Wall widened bay",
+      "western arch"
+    ]
+  },
+  "palette": [
+    "gneiss #676B6D",
+    "chalk #CDC2AC",
+    "gunmetal #393D42",
+    "signal orange #D37B36"
+  ],
+  "dryRoughness": [
+    0.48,
+    0.93
+  ],
+  "surreal": "R019 · de Chirico shadow across one oversized empty apron. Frame a working lift in the light.",
+  "proposedRace": {
+    "stations": [
+      "west terrace",
+      "cliff bypass",
+      "lift yard spur loop",
+      "east footing"
+    ],
+    "targetKm": 3.6,
+    "section": "fast shelf, level change and technical return below the wall without using a lift",
+    "state": "concept, route IDs and measured length due M1"
+  },
+  "subareas": [
+    {
+      "name": "West fault",
+      "study": "R019",
+      "blockSpanM": [
+        95.0,
+        210.0
+      ],
+      "plotFrontM": [
+        12.0,
+        40.0
+      ],
+      "plotDepthM": [
+        14.0,
+        46.0
+      ],
+      "bayM": [
+        4.0,
+        9.0
+      ],
+      "setbackM": [
+        4.0,
+        13.0
+      ],
+      "floors": [
+        1.0,
+        5.0
+      ],
+      "grainAndPartyWall": "split masses follow joints, retain intact rock between cuts",
+      "grammar": [
+        "cut",
+        "terrace"
+      ],
+      "corner": "leave lookout at fracture",
+      "development": {
+        "original": "rock shelf",
+        "alteration": "excavated service cut",
+        "replacement": "retained portal replaces loose wall"
+      },
+      "roofUses": [
+        "rock bolts",
+        "drain slot"
+      ],
+      "tenantAndResident": "stone yard and maintenance crew",
+      "day": "broken light across rough ribs",
+      "night": "isolated amber path studs"
+    },
+    {
+      "name": "East masonry",
+      "study": "R018",
+      "blockSpanM": [
+        110.0,
+        224.0
+      ],
+      "plotFrontM": [
+        18.0,
+        46.0
+      ],
+      "plotDepthM": [
+        18.0,
+        54.0
+      ],
+      "bayM": [
+        5.0,
+        11.0
+      ],
+      "setbackM": [
+        5.0,
+        16.0
+      ],
+      "floors": [
+        1.0,
+        4.0
+      ],
+      "grainAndPartyWall": "dressed courses over stepped rock, separate parapet and buttress",
+      "grammar": [
+        "shed",
+        "cut"
+      ],
+      "corner": "chamfer checkpoint return",
+      "development": {
+        "original": "revetment",
+        "alteration": "counterfort takes road load",
+        "replacement": "gatehouse rebuilt around inspection path"
+      },
+      "roofUses": [
+        "drain scupper",
+        "inspection stair"
+      ],
+      "tenantAndResident": "supply counter and wall keeper",
+      "day": "pale horizontal courses",
+      "night": "cold shielded lamps"
+    },
+    {
+      "name": "Great Wall freight bay",
+      "study": "R004",
+      "blockSpanM": [
+        92.0,
+        172.0
+      ],
+      "plotFrontM": [
+        20.0,
+        58.0
+      ],
+      "plotDepthM": [
+        26.0,
+        64.0
+      ],
+      "bayM": [
+        5.0,
+        10.0
+      ],
+      "setbackM": [
+        8.0,
+        20.0
+      ],
+      "floors": [
+        2.0,
+        6.0
+      ],
+      "grainAndPartyWall": "one wide bay straddles paired cores and shared lateral bracing",
+      "grammar": [
+        "linked",
+        "shed"
+      ],
+      "corner": "turn waiting apron away from ramp",
+      "development": {
+        "original": "stone gate",
+        "alteration": "freight lift serves lower yard",
+        "replacement": "transfer frame releases road clearance"
+      },
+      "roofUses": [
+        "sheaves",
+        "gantry cage"
+      ],
+      "tenantAndResident": "tool shop and lift mechanic",
+      "day": "open repair doors at landing",
+      "night": "vertical amber seam over dark court"
+    }
+  ]
+}

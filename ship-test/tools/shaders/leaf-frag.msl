@@ -1,0 +1,287 @@
+/* Dumped generated MSL */
+#ifdef __clang__
+#pragma clang diagnostic ignored "-Wall"
+#endif
+
+#pragma METAL fp math_mode(relaxed)
+#include <metal_stdlib>
+using namespace metal;
+
+struct Inst {
+  /* 0x0000 */ float4 a;
+  /* 0x0010 */ float4 b;
+  /* 0x0020 */ float4 c;
+};
+
+struct Spray {
+  float4 pos;
+  float3 local;
+  float2 uv;
+  float3 norm;
+  uint id;
+  int layer;
+  float4 coverage;
+  float sky;
+};
+
+struct G {
+  /* 0x0000 */ float4x4 vp;
+  /* 0x0040 */ float4x4 pvp;
+  /* 0x0080 */ float4x4 sh0;
+  /* 0x00c0 */ float4x4 sh1;
+  /* 0x0100 */ float4 eye;
+  /* 0x0110 */ float4 right;
+  /* 0x0120 */ float4 up;
+  /* 0x0130 */ float4 fwd;
+  /* 0x0140 */ float4 sun;
+  /* 0x0150 */ float4 sunc;
+  /* 0x0160 */ float4 fog;
+  /* 0x0170 */ float4 look;
+  /* 0x0180 */ float4 res;
+  /* 0x0190 */ float4 jit;
+  /* 0x01a0 */ float4 ship;
+  /* 0x01b0 */ float4 misc;
+  /* 0x01c0 */ float4 pil;
+  /* 0x01d0 */ float4 wall;
+  /* 0x01e0 */ float4 art;
+  /* 0x01f0 */ float4 tex;
+  /* 0x0200 */ float4 vol;
+};
+
+struct tint_immediate_data_struct {
+  /* 0x0000 */ uint tint_non_constant_zero;
+  /* 0x0004 */ array<uint, 2> tint_storage_buffer_sizes;
+};
+
+struct tint_module_vars_struct {
+  const constant G* g;
+  const device array<Inst, 1>* inst;
+  texture2d_array<float, access::sample> leaves;
+  sampler leafFilter;
+  texture3d<float, access::sample> grain;
+  sampler wrapGrain;
+  const constant tint_immediate_data_struct* tint_immediate_data;
+};
+
+struct Out {
+  float4 a;
+  float4 n;
+  float4 e;
+};
+
+struct tint_array_lengths_struct {
+  uint tint_array_length_0_1;
+};
+
+struct fs_outputs {
+  float4 Out_a [[color(0)]];
+  float4 Out_n [[color(1)]];
+  float4 Out_e [[color(2)]];
+};
+
+struct fs_inputs {
+  float3 Spray_local [[user(locn0)]];
+  float2 Spray_uv [[user(locn1)]];
+  float3 Spray_norm [[user(locn2)]];
+  uint Spray_id [[user(locn3)]] [[flat]];
+  int Spray_layer [[user(locn4)]] [[flat]];
+  float4 Spray_coverage [[user(locn5)]] [[flat]];
+  float Spray_sky [[user(locn6)]];
+};
+
+float3 rot(float3 p, float a) {
+  float const c = cos(a);
+  float const s = sin(a);
+  return float3(((p.x * c) + (p.z * s)), p.y, ((p.z * c) - (p.x * s)));
+}
+
+uint tint_f32_to_u32(float value) {
+  return uint(clamp(value, 0.0f, 4294967040.0f));
+}
+
+float3 spin(float3 v, Inst I) {
+  uint const k = tint_f32_to_u32(I.a.w);
+  float const T = 0.02454369328916072845f;
+  bool const fine = ((tint_f32_to_u32(I.b.w) & 2048u) != 0u);
+  float const S = select(T, (T / 16.0f), fine);
+  float const o = select(0.0f, 128.0f, fine);
+  float const y = (float((k & 255u)) * T);
+  float const x = ((float(((k >> 8u) & 255u)) - o) * S);
+  float const z = ((float(((k >> 16u) & 255u)) - o) * S);
+  float3 const a = float3(((v.x * cos(z)) - (v.y * sin(z))), ((v.x * sin(z)) + (v.y * cos(z))), v.z);
+  return rot(float3(a.x, ((a.y * cos(x)) - (a.z * sin(x))), ((a.y * sin(x)) + (a.z * cos(x)))), y);
+}
+
+float treeYaw(Inst I) {
+  return (float((tint_f32_to_u32(I.a.w) & 1023u)) * 0.00613592332229018211f);
+}
+
+float3 turnN(float3 n, Inst I) {
+  if (((tint_f32_to_u32(I.b.w) & 1024u) != 0u)) {
+    return spin(n, I);
+  }
+  if (((tint_f32_to_u32(I.b.w) & 4194304u) != 0u)) {
+    return rot(n, treeYaw(I));
+  }
+  return rot(n, I.a.w);
+}
+
+float4 sampleSpray(Spray o, tint_module_vars_struct tint_module_vars) {
+  float2 const dx = dfdx(o.uv);
+  float2 const dy = dfdy(o.uv);
+  bool v_1 = false;
+  if ((o.coverage.x > 0.0f)) {
+    v_1 = true;
+  } else {
+    v_1 = (o.coverage.y < 1.0f);
+  }
+  bool v_2 = false;
+  if (v_1) {
+    v_2 = true;
+  } else {
+    v_2 = (o.coverage.z > 0.0f);
+  }
+  bool v_3 = false;
+  if (v_2) {
+    v_3 = true;
+  } else {
+    v_3 = (o.coverage.w < 1.0f);
+  }
+  if (v_3) {
+    float const noise = fract((52.981998443603515625f * fract(dot(floor(o.pos.xy), float2(0.0671105608344078064f, 0.00583714991807937622f)))));
+    float const direction = fract((noise * 17.0f));
+    bool v_4 = false;
+    if ((noise < o.coverage.x)) {
+      v_4 = true;
+    } else {
+      v_4 = (noise >= o.coverage.y);
+    }
+    bool v_5 = false;
+    if (v_4) {
+      v_5 = true;
+    } else {
+      v_5 = (direction < o.coverage.z);
+    }
+    bool v_6 = false;
+    if (v_5) {
+      v_6 = true;
+    } else {
+      v_6 = (direction >= o.coverage.w);
+    }
+    if (v_6) {
+      discard_fragment();
+    }
+  }
+  if ((o.layer < 0)) {
+    return float4(0.62000000476837158203f, 0.5f, 0.5f, 1.0f);
+  }
+  float4 const s = tint_module_vars.leaves.sample(tint_module_vars.leafFilter, o.uv, max(o.layer, 0), gradient2d(dx, dy));
+  if ((s.w < 0.40500000119209289551f)) {
+    discard_fragment();
+  }
+  return s;
+}
+
+int tint_mod_i32(int lhs, int rhs) {
+  uint const v_7 = uint((lhs == (-2147483647 - 1)));
+  bool const v_8 = bool((v_7 & uint((rhs == -1))));
+  uint const v_9 = uint((rhs == 0));
+  int const v_10 = select(rhs, 1, bool((v_9 | uint(v_8))));
+  return as_type<int>((as_type<uint>(lhs) - as_type<uint>(as_type<int>((as_type<uint>((lhs / v_10)) * as_type<uint>(v_10))))));
+}
+
+Out fs_inner(Spray o, tint_module_vars_struct tint_module_vars) {
+  tint_array_lengths_struct const v_11 = tint_array_lengths_struct{.tint_array_length_0_1=((*tint_module_vars.tint_immediate_data).tint_storage_buffer_sizes[1u] / 48u)};
+  float4 const texel = sampleSpray(o, tint_module_vars);
+  if ((o.layer == -3)) {
+    float4 const v_12 = float4((o.local * (1.0f - (0.17000000178813934326f * (*tint_module_vars.g).ship.w))), 0.9375f);
+    return Out{.a=v_12, .n=float4(normalize(o.norm), (0.85000002384185791016f - (0.21999999880790710449f * (*tint_module_vars.g).ship.w))), .e=float4(0.0f)};
+  }
+  Inst const I = (*tint_module_vars.inst)[min(o.id, (v_11.tint_array_length_0_1 - 1u))];
+  bool const small = ((tint_f32_to_u32(I.b.w) & 524288u) != 0u);
+  float3 const p = (o.local * I.b.xyz);
+  float const wet = (*tint_module_vars.g).ship.w;
+  float3 N = normalize(o.norm);
+  float3 col = I.c.xyz;
+  float rough = 0.73000001907348632812f;
+  bool const distant = (o.layer >= 6);
+  if (distant) {
+    int const axis = tint_mod_i32(as_type<int>((as_type<uint>(o.layer) - 6u)), 3);
+    float2 const xy = ((texel.xy - float2(0.50196081399917602539f)) * 2.0238094329833984375f);
+    float3 tangent = float3(xy, 0.0f);
+    if ((axis == 1)) {
+      tangent = float3(0.0f, xy.y, xy.x);
+    }
+    if ((axis == 2)) {
+      tangent = float3(xy.x, 0.0f, xy.y);
+    }
+    N = normalize((turnN(tangent, I) + (o.norm * sqrt(max(0.01499999966472387314f, (1.0f - dot(xy, xy)))))));
+  }
+  bool v_13 = false;
+  if (distant) {
+    v_13 = (texel.z < 0.09399999678134918213f);
+  } else {
+    v_13 = false;
+  }
+  if (v_13) {
+    col = float3(0.08500000089406967163f, 0.05900000035762786865f, 0.0379999987781047821f);
+    rough = 0.91000002622604370117f;
+  } else {
+    if ((o.layer == -2)) {
+      float4 const cut = tint_module_vars.grain.sample(tint_module_vars.wrapGrain, ((p / float3(0.72000002861022949219f, 3.20000004768371582031f, 0.72000002861022949219f)) + I.c.w), level(0.0f));
+      float4 const chip = tint_module_vars.grain.sample(tint_module_vars.wrapGrain, ((p / float3(0.28000000119209289551f, 0.61000001430511474609f, 0.28000000119209289551f)) + (cut.xyz * 0.09000000357627868652f)), level(0.0f));
+      float const v_14 = clamp(((((cut.x * 0.68999999761581420898f) + (chip.y * 0.31000000238418579102f)) - 0.23999999463558197021f) / 0.37000000476837158203f), 0.0f, 1.0f);
+      float const ridge = (v_14 * (v_14 * (3.0f - (2.0f * v_14))));
+      float const v_15 = clamp((((p.y + (0.17000000178813934326f * cut.z)) - -0.02999999932944774628f) / 0.56999999284744262695f), 0.0f, 1.0f);
+      float const foot = (v_15 * (v_15 * (3.0f - (2.0f * v_15))));
+      float3 const bark = mix(float3(0.03500000014901161194f, 0.02300000004470348358f, 0.01600000075995922089f), float3(0.15099999308586120605f, 0.11699999868869781494f, 0.08500000089406967163f), ridge);
+      col = ((bark * (0.61000001430511474609f + (0.55000001192092895508f * chip.x))) * (0.58999997377395629883f + (0.40999999642372131348f * foot)));
+      N = normalize(((N + ((cut.xyz - 0.5f) * 0.23999999463558197021f)) + ((chip.xyz - 0.5f) * 0.11999999731779098511f)));
+      rough = 0.91000002622604370117f;
+    } else {
+      float const v_16 = clamp(((o.local.y - 0.0f) / 0.93999999761581420898f), 0.0f, 1.0f);
+      float const height = (v_16 * (v_16 * (3.0f - (2.0f * v_16))));
+      float const openness = clamp(((0.73000001907348632812f * height) + (0.56000000238418579102f * length(o.local.xz))), 0.0f, 1.0f);
+      float const ao = select((0.46999999880790710449f + (0.69999998807907104492f * openness)), (0.25999999046325683594f + (1.12999999523162841797f * height)), small);
+      float const warm = select((texel.z - 0.5f), 0.0f, distant);
+      float const pigment = select(texel.x, max(0.0f, ((texel.z - 0.15686275064945220947f) / 0.83999997377395629883f)), distant);
+      bool v_17 = false;
+      if (distant) {
+        v_17 = true;
+      } else {
+        v_17 = small;
+      }
+      float const shelter = select((0.52999997138977050781f + (0.52999997138977050781f * o.sky)), 1.0f, v_17);
+      float3 const v_18 = col;
+      col = (v_18 * (((float3((1.0f + (0.63999998569488525391f * warm)), (1.0f + (0.18999999761581420898f * warm)), (1.0f - (0.36000001430511474609f * warm))) * ao) * shelter) * (0.27000001072883605957f + (pigment * 1.37000000476837158203f))));
+      bool v_19 = false;
+      if ((o.layer == 4)) {
+        v_19 = (texel.z > 0.93999999761581420898f);
+      } else {
+        v_19 = false;
+      }
+      if (v_19) {
+        col = mix(col, float3(0.38999998569488525391f, 0.29199999570846557617f, 0.11500000208616256714f), (0.63999998569488525391f * height));
+      }
+      if (!(distant)) {
+        float const fold = ((texel.y - 0.5f) * 0.93999999761581420898f);
+        float3 const edge = float3(N.z, 0.15000000596046447754f, -(N.x));
+        float3 const v_20 = (N + (edge * fold));
+        N = normalize((v_20 + float3(0.0f, (0.23999999463558197021f * (texel.x - 0.5f)), 0.0f)));
+      }
+      rough = ((0.76999998092651367188f - (0.15999999642372131348f * height)) + (0.09000000357627868652f * warm));
+    }
+  }
+  float4 const v_21 = float4((col * (1.0f - (0.17000000178813934326f * wet))), 0.9375f);
+  return Out{.a=v_21, .n=float4(N, (rough - (0.23999999463558197021f * wet))), .e=float4(0.0f)};
+}
+
+fragment fs_outputs dawn_entry_point_66696c653a2f2f2066696c653a2f2f(float4 Spray_pos [[position]], fs_inputs inputs [[stage_in]], const constant G* g [[buffer(0)]], const device array<Inst, 1>* inst [[buffer(1)]], texture2d_array<float, access::sample> leaves [[texture(0)]], sampler leafFilter [[sampler(0)]], texture3d<float, access::sample> grain [[texture(1)]], sampler wrapGrain [[sampler(1)]], const constant tint_immediate_data_struct* tint_immediate_data [[buffer(30)]]) {
+  tint_module_vars_struct const tint_module_vars = tint_module_vars_struct{.g=g, .inst=inst, .leaves=leaves, .leafFilter=leafFilter, .grain=grain, .wrapGrain=wrapGrain, .tint_immediate_data=tint_immediate_data};
+  Out const v_22 = fs_inner(Spray{.pos=Spray_pos, .local=inputs.Spray_local, .uv=inputs.Spray_uv, .norm=inputs.Spray_norm, .id=inputs.Spray_id, .layer=inputs.Spray_layer, .coverage=inputs.Spray_coverage, .sky=inputs.Spray_sky}, tint_module_vars);
+  fs_outputs tint_wrapper_result = {};
+  tint_wrapper_result.Out_a = v_22.a;
+  tint_wrapper_result.Out_n = v_22.n;
+  tint_wrapper_result.Out_e = v_22.e;
+  return tint_wrapper_result;
+}

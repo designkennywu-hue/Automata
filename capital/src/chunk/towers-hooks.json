@@ -1,0 +1,1188 @@
+{
+  "schema": "astra.cleanup/1",
+  "biome": "towers",
+  "mapSeed": 8,
+  "scope": "Optional cleanup trials only. Coordinates in metres. Yaw in radians. Stops are unloaded returns from the registered service. No tool, carrying or charge simulation.",
+  "variants": [
+    {
+      "jobSeed": 1,
+      "rooms": [
+        {
+          "id": "towers-office--394-67391",
+          "title": "Meridian Financial",
+          "use": "Office cleaning",
+          "job": "Clear the meeting room first. Avoid private desks.",
+          "threshold": {
+            "role": "threshold",
+            "x": -39.93051,
+            "y": 10.26,
+            "z": 6739.05263
+          },
+          "origin": {
+            "x": -43.3762,
+            "y": 10.26,
+            "z": 6738.8802
+          },
+          "yaw": 1.5208,
+          "service": {
+            "id": "towers-5-locker",
+            "role": "locker",
+            "x": -35.03587,
+            "y": 10.19,
+            "z": 6745.0848,
+            "radius": 1.36629
+          },
+          "camera": "jobOffice",
+          "shift": 0,
+          "seed": 1,
+          "story": "The courier collected the last prospectuses. Recycle the public proofs and lift the coffee stain.",
+          "zones": [
+            {
+              "id": "meeting",
+              "material": "walnut"
+            },
+            {
+              "id": "desk",
+              "material": "walnut"
+            },
+            {
+              "id": "pantry",
+              "material": "stone"
+            },
+            {
+              "id": "bins",
+              "material": "steel"
+            },
+            {
+              "id": "carpet",
+              "material": "carpet"
+            },
+            {
+              "id": "rug",
+              "material": "linen"
+            },
+            {
+              "id": "pantry-floor",
+              "material": "stone"
+            },
+            {
+              "id": "confidential",
+              "material": "felt",
+              "restricted": true
+            }
+          ],
+          "items": [
+            {
+              "id": "analyst-1",
+              "kind": "private desk",
+              "zone": "confidential",
+              "u": 1.86967,
+              "v": -2.39332,
+              "y": 0.769,
+              "action": "avoid"
+            },
+            {
+              "id": "analyst-2",
+              "kind": "private desk",
+              "zone": "confidential",
+              "u": 2.908,
+              "v": -2.39332,
+              "y": 0.769,
+              "action": "avoid"
+            },
+            {
+              "id": "analyst-3",
+              "kind": "private desk",
+              "zone": "confidential",
+              "u": 3.94633,
+              "v": -2.39332,
+              "y": 0.769,
+              "action": "avoid"
+            },
+            {
+              "id": "folios",
+              "kind": "sealed records",
+              "zone": "confidential",
+              "u": -3.05606,
+              "v": -5.74457,
+              "y": 0.811,
+              "action": "avoid"
+            },
+            {
+              "id": "mail-base",
+              "kind": "empty mailing carton",
+              "zone": "desk",
+              "u": 1.6375,
+              "v": 1.044,
+              "y": 0.769,
+              "action": "recycle",
+              "destination": "bins"
+            },
+            {
+              "id": "mail-top",
+              "kind": "public prospectuses",
+              "zone": "desk",
+              "u": 1.6375,
+              "v": 1.044,
+              "y": 1.081,
+              "action": "recycle",
+              "destination": "bins"
+            },
+            {
+              "id": "spare",
+              "kind": "empty mailing carton",
+              "zone": "desk",
+              "u": 2.2095,
+              "v": 1.031,
+              "y": 0.769,
+              "action": "recycle",
+              "destination": "bins"
+            },
+            {
+              "id": "late-cup",
+              "kind": "cup",
+              "zone": "desk",
+              "u": 2.0315,
+              "v": 0.634,
+              "y": 0.769,
+              "action": "return",
+              "destination": "pantry",
+              "fragile": true
+            },
+            {
+              "id": "receipt",
+              "kind": "public handout",
+              "zone": "desk",
+              "u": 1.6375,
+              "v": 0.647,
+              "y": 0.769,
+              "action": "recycle",
+              "destination": "bins"
+            },
+            {
+              "id": "public-mail",
+              "kind": "public prospectuses",
+              "zone": "meeting",
+              "u": 2.07906,
+              "v": -6.01057,
+              "y": 0.777,
+              "action": "recycle",
+              "destination": "bins"
+            },
+            {
+              "id": "second-mail",
+              "kind": "empty mailing carton",
+              "zone": "meeting",
+              "u": 2.69506,
+              "v": -5.46157,
+              "y": 0.777,
+              "action": "recycle",
+              "destination": "bins"
+            },
+            {
+              "id": "third-mail",
+              "kind": "empty mailing carton",
+              "zone": "meeting",
+              "u": 2.69506,
+              "v": -5.46157,
+              "y": 1.089,
+              "action": "recycle",
+              "destination": "bins"
+            },
+            {
+              "id": "report",
+              "kind": "public handout",
+              "zone": "meeting",
+              "u": 2.07906,
+              "v": -5.43357,
+              "y": 0.777,
+              "action": "recycle",
+              "destination": "bins"
+            },
+            {
+              "id": "proof",
+              "kind": "public handout",
+              "zone": "meeting",
+              "u": 2.69606,
+              "v": -6.02157,
+              "y": 0.777,
+              "action": "recycle",
+              "destination": "bins"
+            },
+            {
+              "id": "espresso",
+              "kind": "cup",
+              "zone": "meeting",
+              "u": 3.29606,
+              "v": -5.53257,
+              "y": 0.777,
+              "action": "return",
+              "destination": "pantry",
+              "fragile": true
+            },
+            {
+              "id": "table-ring",
+              "kind": "coffee",
+              "zone": "meeting",
+              "u": 3.27506,
+              "v": -6.00357,
+              "y": 0.777,
+              "action": "wipe"
+            },
+            {
+              "id": "carafe",
+              "kind": "coffee",
+              "zone": "pantry-floor",
+              "u": -2.187,
+              "v": -1.479,
+              "y": 0.009,
+              "action": "wipe"
+            },
+            {
+              "id": "grounds",
+              "kind": "coffee",
+              "zone": "pantry",
+              "u": -2.795,
+              "v": -1.286,
+              "y": 0.906,
+              "action": "wipe"
+            },
+            {
+              "id": "coffee",
+              "kind": "soaked coffee",
+              "zone": "carpet",
+              "u": 0.821,
+              "v": 1.32,
+              "y": 0,
+              "action": "wipe"
+            },
+            {
+              "id": "flyer-0",
+              "kind": "public handout",
+              "zone": "carpet",
+              "u": 0.81,
+              "v": 0.808,
+              "y": 0,
+              "action": "recycle",
+              "destination": "bins"
+            },
+            {
+              "id": "flyer-1",
+              "kind": "public handout",
+              "zone": "carpet",
+              "u": 1.135,
+              "v": 1.052,
+              "y": 0,
+              "action": "recycle",
+              "destination": "bins"
+            },
+            {
+              "id": "flyer-2",
+              "kind": "public handout",
+              "zone": "carpet",
+              "u": 1.24,
+              "v": 1.572,
+              "y": 0,
+              "action": "recycle",
+              "destination": "bins"
+            },
+            {
+              "id": "flyer-3",
+              "kind": "public handout",
+              "zone": "carpet",
+              "u": 0.94,
+              "v": 1.775,
+              "y": 0,
+              "action": "recycle",
+              "destination": "bins"
+            },
+            {
+              "id": "flyer-4",
+              "kind": "public handout",
+              "zone": "carpet",
+              "u": 1.342,
+              "v": 1.967,
+              "y": 0,
+              "action": "recycle",
+              "destination": "bins"
+            },
+            {
+              "id": "flyer-5",
+              "kind": "public handout",
+              "zone": "carpet",
+              "u": 0.628,
+              "v": 1.961,
+              "y": 0,
+              "action": "recycle",
+              "destination": "bins"
+            },
+            {
+              "id": "overflow",
+              "kind": "public handout",
+              "zone": "bins",
+              "u": 5.08,
+              "v": 2.186,
+              "y": 0.816,
+              "action": "recycle",
+              "destination": "bins"
+            }
+          ],
+          "stops": [
+            {
+              "id": "meeting",
+              "u": 0.6,
+              "v": -5.74457,
+              "route": [
+                [
+                  -5.78,
+                  8.64
+                ],
+                [
+                  0,
+                  8.64
+                ],
+                [
+                  0,
+                  4.22
+                ],
+                [
+                  0,
+                  -5.74457
+                ],
+                [
+                  0.6,
+                  -5.74457
+                ]
+              ],
+              "offset": 0.30017,
+              "rise": 0.07
+            },
+            {
+              "id": "desk",
+              "u": 0.12,
+              "v": 1.02,
+              "route": [
+                [
+                  -5.78,
+                  8.64
+                ],
+                [
+                  0,
+                  8.64
+                ],
+                [
+                  0,
+                  4.22
+                ],
+                [
+                  0,
+                  1.02
+                ],
+                [
+                  0.12,
+                  1.02
+                ]
+              ],
+              "offset": 0.30012,
+              "rise": 0.07
+            },
+            {
+              "id": "pantry",
+              "u": -1.46,
+              "v": -1.25,
+              "route": [
+                [
+                  -5.78,
+                  8.64
+                ],
+                [
+                  0,
+                  8.64
+                ],
+                [
+                  0,
+                  4.22
+                ],
+                [
+                  0,
+                  -1.25
+                ],
+                [
+                  -1.46,
+                  -1.25
+                ]
+              ],
+              "offset": 0.30006,
+              "rise": 0.07
+            },
+            {
+              "id": "bins",
+              "u": 3.7,
+              "v": 2.67,
+              "route": [
+                [
+                  -5.78,
+                  8.64
+                ],
+                [
+                  0,
+                  8.64
+                ],
+                [
+                  0,
+                  4.22
+                ],
+                [
+                  0,
+                  2.87
+                ],
+                [
+                  3.7,
+                  2.67
+                ]
+              ],
+              "offset": 0.30024,
+              "rise": 0.07
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "jobSeed": 2,
+      "rooms": [
+        {
+          "id": "towers-office--394-67391",
+          "title": "Meridian Financial",
+          "use": "Office cleaning",
+          "job": "Clear the meeting room first. Avoid private desks.",
+          "threshold": {
+            "role": "threshold",
+            "x": -39.93051,
+            "y": 10.26,
+            "z": 6739.05263
+          },
+          "origin": {
+            "x": -43.3762,
+            "y": 10.26,
+            "z": 6738.8802
+          },
+          "yaw": 1.5208,
+          "service": {
+            "id": "towers-5-locker",
+            "role": "locker",
+            "x": -35.03587,
+            "y": 10.19,
+            "z": 6745.0848,
+            "radius": 1.36629
+          },
+          "camera": "jobOffice",
+          "shift": 0,
+          "seed": 2,
+          "story": "The branch manager retired. Clear the sliced cake, ribbon scraps and used plates after the send-off.",
+          "zones": [
+            {
+              "id": "meeting",
+              "material": "walnut"
+            },
+            {
+              "id": "desk",
+              "material": "walnut"
+            },
+            {
+              "id": "pantry",
+              "material": "stone"
+            },
+            {
+              "id": "bins",
+              "material": "steel"
+            },
+            {
+              "id": "carpet",
+              "material": "carpet"
+            },
+            {
+              "id": "rug",
+              "material": "linen"
+            },
+            {
+              "id": "pantry-floor",
+              "material": "stone"
+            },
+            {
+              "id": "confidential",
+              "material": "felt",
+              "restricted": true
+            }
+          ],
+          "items": [
+            {
+              "id": "analyst-1",
+              "kind": "private desk",
+              "zone": "confidential",
+              "u": 1.86967,
+              "v": -2.39332,
+              "y": 0.769,
+              "action": "avoid"
+            },
+            {
+              "id": "analyst-2",
+              "kind": "private desk",
+              "zone": "confidential",
+              "u": 2.908,
+              "v": -2.39332,
+              "y": 0.769,
+              "action": "avoid"
+            },
+            {
+              "id": "analyst-3",
+              "kind": "private desk",
+              "zone": "confidential",
+              "u": 3.94633,
+              "v": -2.39332,
+              "y": 0.769,
+              "action": "avoid"
+            },
+            {
+              "id": "folios",
+              "kind": "sealed records",
+              "zone": "confidential",
+              "u": -3.05606,
+              "v": -5.74457,
+              "y": 0.811,
+              "action": "avoid"
+            },
+            {
+              "id": "dessert",
+              "kind": "cake plate",
+              "zone": "desk",
+              "u": 1.3245,
+              "v": 1.439,
+              "y": 0.769,
+              "action": "return",
+              "destination": "pantry",
+              "fragile": true
+            },
+            {
+              "id": "tissue",
+              "kind": "used napkin",
+              "zone": "desk",
+              "u": 1.8615,
+              "v": 0.954,
+              "y": 0.769,
+              "action": "discard",
+              "destination": "bins"
+            },
+            {
+              "id": "leaving-cake",
+              "kind": "sliced cake",
+              "zone": "meeting",
+              "u": 2.22406,
+              "v": -5.74457,
+              "y": 0.777,
+              "action": "discard",
+              "destination": "bins"
+            },
+            {
+              "id": "crumbs",
+              "kind": "cake plate",
+              "zone": "meeting",
+              "u": 2.78506,
+              "v": -5.46857,
+              "y": 0.777,
+              "action": "return",
+              "destination": "pantry",
+              "fragile": true
+            },
+            {
+              "id": "paper",
+              "kind": "used napkin",
+              "zone": "meeting",
+              "u": 3.23606,
+              "v": -5.43757,
+              "y": 0.777,
+              "action": "discard",
+              "destination": "bins"
+            },
+            {
+              "id": "tea",
+              "kind": "tea",
+              "zone": "meeting",
+              "u": 2.81706,
+              "v": -6.01357,
+              "y": 0.777,
+              "action": "wipe"
+            },
+            {
+              "id": "soda",
+              "kind": "spilt punch",
+              "zone": "pantry-floor",
+              "u": -2.187,
+              "v": -1.131,
+              "y": 0.009,
+              "action": "wipe"
+            },
+            {
+              "id": "pantry-plate",
+              "kind": "cake plate",
+              "zone": "pantry",
+              "u": -2.799,
+              "v": -1.364,
+              "y": 0.906,
+              "action": "return",
+              "destination": "pantry",
+              "fragile": true
+            },
+            {
+              "id": "juice",
+              "kind": "soaked juice",
+              "zone": "carpet",
+              "u": 0.728,
+              "v": 0.878,
+              "y": 0,
+              "action": "wipe"
+            },
+            {
+              "id": "cuttings",
+              "kind": "ribbon scraps",
+              "zone": "carpet",
+              "u": 0.805,
+              "v": 1.866,
+              "y": 0,
+              "action": "discard",
+              "destination": "bins"
+            },
+            {
+              "id": "napkin",
+              "kind": "used napkin",
+              "zone": "carpet",
+              "u": 0.702,
+              "v": 1.769,
+              "y": 0,
+              "action": "discard",
+              "destination": "bins"
+            },
+            {
+              "id": "leftovers",
+              "kind": "used napkin",
+              "zone": "bins",
+              "u": 4.926,
+              "v": 2.094,
+              "y": 0.816,
+              "action": "discard",
+              "destination": "bins"
+            }
+          ],
+          "stops": [
+            {
+              "id": "meeting",
+              "u": 0.6,
+              "v": -5.74457,
+              "route": [
+                [
+                  -5.78,
+                  8.64
+                ],
+                [
+                  0,
+                  8.64
+                ],
+                [
+                  0,
+                  4.22
+                ],
+                [
+                  0,
+                  -5.74457
+                ],
+                [
+                  0.6,
+                  -5.74457
+                ]
+              ],
+              "offset": 0.30017,
+              "rise": 0.07
+            },
+            {
+              "id": "desk",
+              "u": 0.12,
+              "v": 1.02,
+              "route": [
+                [
+                  -5.78,
+                  8.64
+                ],
+                [
+                  0,
+                  8.64
+                ],
+                [
+                  0,
+                  4.22
+                ],
+                [
+                  0,
+                  1.02
+                ],
+                [
+                  0.12,
+                  1.02
+                ]
+              ],
+              "offset": 0.30017,
+              "rise": 0.07
+            },
+            {
+              "id": "pantry",
+              "u": -1.46,
+              "v": -1.25,
+              "route": [
+                [
+                  -5.78,
+                  8.64
+                ],
+                [
+                  0,
+                  8.64
+                ],
+                [
+                  0,
+                  4.22
+                ],
+                [
+                  0,
+                  -1.25
+                ],
+                [
+                  -1.46,
+                  -1.25
+                ]
+              ],
+              "offset": 0.30006,
+              "rise": 0.07
+            },
+            {
+              "id": "bins",
+              "u": 3.7,
+              "v": 2.67,
+              "route": [
+                [
+                  -5.78,
+                  8.64
+                ],
+                [
+                  0,
+                  8.64
+                ],
+                [
+                  0,
+                  4.22
+                ],
+                [
+                  0,
+                  2.87
+                ],
+                [
+                  3.7,
+                  2.67
+                ]
+              ],
+              "offset": 0.30024,
+              "rise": 0.07
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "jobSeed": 3,
+      "rooms": [
+        {
+          "id": "towers-office--394-67391",
+          "title": "Meridian Financial",
+          "use": "Office cleaning",
+          "job": "Clear the meeting room first. Avoid private desks.",
+          "threshold": {
+            "role": "threshold",
+            "x": -39.93051,
+            "y": 10.26,
+            "z": 6739.05263
+          },
+          "origin": {
+            "x": -43.3762,
+            "y": 10.26,
+            "z": 6738.8802
+          },
+          "yaw": 1.5208,
+          "service": {
+            "id": "towers-5-locker",
+            "role": "locker",
+            "x": -35.03587,
+            "y": 10.19,
+            "z": 6745.0848,
+            "radius": 1.36629
+          },
+          "camera": "jobOffice",
+          "shift": 0,
+          "seed": 3,
+          "story": "Rain leaked through the east windows during a client meeting. Collect damp towels and dry the carpet.",
+          "zones": [
+            {
+              "id": "meeting",
+              "material": "walnut"
+            },
+            {
+              "id": "desk",
+              "material": "walnut"
+            },
+            {
+              "id": "pantry",
+              "material": "stone"
+            },
+            {
+              "id": "bins",
+              "material": "steel"
+            },
+            {
+              "id": "carpet",
+              "material": "carpet"
+            },
+            {
+              "id": "rug",
+              "material": "linen"
+            },
+            {
+              "id": "pantry-floor",
+              "material": "stone"
+            },
+            {
+              "id": "confidential",
+              "material": "felt",
+              "restricted": true
+            }
+          ],
+          "items": [
+            {
+              "id": "analyst-1",
+              "kind": "private desk",
+              "zone": "confidential",
+              "u": 1.86967,
+              "v": -2.39332,
+              "y": 0.769,
+              "action": "avoid"
+            },
+            {
+              "id": "analyst-2",
+              "kind": "private desk",
+              "zone": "confidential",
+              "u": 2.908,
+              "v": -2.39332,
+              "y": 0.769,
+              "action": "avoid"
+            },
+            {
+              "id": "analyst-3",
+              "kind": "private desk",
+              "zone": "confidential",
+              "u": 3.94633,
+              "v": -2.39332,
+              "y": 0.769,
+              "action": "avoid"
+            },
+            {
+              "id": "folios",
+              "kind": "sealed records",
+              "zone": "confidential",
+              "u": -3.05606,
+              "v": -5.74457,
+              "y": 0.811,
+              "action": "avoid"
+            },
+            {
+              "id": "hall-pail",
+              "kind": "rain bucket",
+              "zone": "carpet",
+              "u": 1.112,
+              "v": -0.026,
+              "y": 0,
+              "action": "return",
+              "destination": "pantry"
+            },
+            {
+              "id": "meeting-pail",
+              "kind": "rain bucket",
+              "zone": "meeting",
+              "u": 2.08506,
+              "v": -5.98257,
+              "y": 0.777,
+              "action": "return",
+              "destination": "pantry"
+            },
+            {
+              "id": "runner",
+              "kind": "wet runner",
+              "zone": "meeting",
+              "u": 1.70356,
+              "v": -5.58357,
+              "y": 0.241,
+              "action": "return",
+              "destination": "pantry"
+            },
+            {
+              "id": "linen-0",
+              "kind": "wet towel",
+              "zone": "meeting",
+              "u": 2.60606,
+              "v": -6.07257,
+              "y": 0.777,
+              "action": "return",
+              "destination": "pantry"
+            },
+            {
+              "id": "rag-0",
+              "kind": "wet towel",
+              "zone": "desk",
+              "u": 1.9685,
+              "v": 0.633,
+              "y": 0.769,
+              "action": "return",
+              "destination": "pantry"
+            },
+            {
+              "id": "linen-1",
+              "kind": "wet towel",
+              "zone": "meeting",
+              "u": 2.63106,
+              "v": -6.07257,
+              "y": 0.817,
+              "action": "return",
+              "destination": "pantry"
+            },
+            {
+              "id": "rag-1",
+              "kind": "wet towel",
+              "zone": "desk",
+              "u": 1.9685,
+              "v": 0.633,
+              "y": 0.809,
+              "action": "return",
+              "destination": "pantry"
+            },
+            {
+              "id": "linen-2",
+              "kind": "wet towel",
+              "zone": "meeting",
+              "u": 2.65606,
+              "v": -6.07257,
+              "y": 0.857,
+              "action": "return",
+              "destination": "pantry"
+            },
+            {
+              "id": "rag-2",
+              "kind": "wet towel",
+              "zone": "desk",
+              "u": 1.9685,
+              "v": 0.633,
+              "y": 0.849,
+              "action": "return",
+              "destination": "pantry"
+            },
+            {
+              "id": "splash",
+              "kind": "rainwater",
+              "zone": "desk",
+              "u": 2.2145,
+              "v": 0.278,
+              "y": 0.769,
+              "action": "wipe"
+            },
+            {
+              "id": "soaked",
+              "kind": "wet carpet",
+              "zone": "carpet",
+              "u": 0.652,
+              "v": 1.485,
+              "y": 0,
+              "action": "wipe"
+            },
+            {
+              "id": "drip",
+              "kind": "wet carpet",
+              "zone": "carpet",
+              "u": 0.291,
+              "v": 0.536,
+              "y": 0,
+              "action": "wipe"
+            },
+            {
+              "id": "wick",
+              "kind": "wet carpet",
+              "zone": "rug",
+              "u": 2.10506,
+              "v": -4.83157,
+              "y": 0.019,
+              "action": "wipe"
+            },
+            {
+              "id": "mop",
+              "kind": "rainwater",
+              "zone": "pantry-floor",
+              "u": -2.187,
+              "v": -1.248,
+              "y": 0.009,
+              "action": "wipe"
+            },
+            {
+              "id": "counter",
+              "kind": "rainwater",
+              "zone": "pantry",
+              "u": -2.812,
+              "v": -1.299,
+              "y": 0.906,
+              "action": "wipe"
+            },
+            {
+              "id": "soaked-cloth",
+              "kind": "wet towel",
+              "zone": "rug",
+              "u": 2.68206,
+              "v": -4.42957,
+              "y": 0.019,
+              "action": "return",
+              "destination": "pantry"
+            },
+            {
+              "id": "discarded",
+              "kind": "used napkin",
+              "zone": "bins",
+              "u": 5.081,
+              "v": 1.514,
+              "y": 0.816,
+              "action": "discard",
+              "destination": "bins"
+            }
+          ],
+          "stops": [
+            {
+              "id": "meeting",
+              "u": 0.6,
+              "v": -5.74457,
+              "route": [
+                [
+                  -5.78,
+                  8.64
+                ],
+                [
+                  0,
+                  8.64
+                ],
+                [
+                  0,
+                  4.22
+                ],
+                [
+                  0,
+                  -5.74457
+                ],
+                [
+                  0.6,
+                  -5.74457
+                ]
+              ],
+              "offset": 0.30017,
+              "rise": 0.07
+            },
+            {
+              "id": "desk",
+              "u": 0.12,
+              "v": 1.02,
+              "route": [
+                [
+                  -5.78,
+                  8.64
+                ],
+                [
+                  0,
+                  8.64
+                ],
+                [
+                  0,
+                  4.22
+                ],
+                [
+                  0,
+                  1.02
+                ],
+                [
+                  0.12,
+                  1.02
+                ]
+              ],
+              "offset": 0.30016,
+              "rise": 0.07
+            },
+            {
+              "id": "pantry",
+              "u": -1.46,
+              "v": -1.25,
+              "route": [
+                [
+                  -5.78,
+                  8.64
+                ],
+                [
+                  0,
+                  8.64
+                ],
+                [
+                  0,
+                  4.22
+                ],
+                [
+                  0,
+                  -1.25
+                ],
+                [
+                  -1.46,
+                  -1.25
+                ]
+              ],
+              "offset": 0.30006,
+              "rise": 0.07
+            },
+            {
+              "id": "bins",
+              "u": 3.7,
+              "v": 2.67,
+              "route": [
+                [
+                  -5.78,
+                  8.64
+                ],
+                [
+                  0,
+                  8.64
+                ],
+                [
+                  0,
+                  4.22
+                ],
+                [
+                  0,
+                  2.87
+                ],
+                [
+                  3.7,
+                  2.67
+                ]
+              ],
+              "offset": 0.30024,
+              "rise": 0.07
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+"""A stand-in kit.json with the planned pieces, used until maia/city/kit/kit.json exists.  python standin.py"""
+import json,os
+HERE=os.path.dirname(os.path.abspath(__file__));P={}
+def add(n,w,h,d,tri=300,tags=(),tint=False,solid=None,z0=0.,y0=0.,to=(45,220)):P[n]=dict(lods=[dict(first=0,count=tri*3,to=to[0]),dict(first=0,count=max(4,tri//5)*3,to=to[1])],box=[-w/2,y0,z0,w/2,y0+h,z0+d],tint=tint,tags=list(tags),solid=solid)
+for f in'stone arch pier mill walk tile rend grid curt clap bayw shed'.split():
+ for v in'abc':add(f'{f}-bay-{v}',3.2,3.6,.3,300,(f,'bay'),True)
+ add(f+'-blank',3.2,3.6,.3,20,(f,'blank'),True);add(f+'-ground',3.2,4.2,.35,400,(f,'ground'),True);add(f+'-door',3.2,4.2,.35,500,(f,'door'),True);add(f+'-corner',.7,3.6,.7,60,(f,'corner'),True,z0=-.35);add(f+'-band',3.2,.4,.4,40,(f,'band'),True);add(f+'-cornice',3.2,.8,.6,80,(f,'cornice'),True);add(f+'-parapet',3.2,1.,.3,40,(f,'parapet'),True)
+for c in'abcdefghij':add('shop-'+c,6.4,4.2,.35,800,('shop',),True)
+for c in'abcd':add('awning-'+c,3.,.9,1.3,120,('awning',),True,y0=2.4)
+for n,w,h,d in(('balcony-iron',2.8,1.1,1.1),('balcony-slab',2.8,1.1,1.2),('balcony-glass',2.8,1.1,1.2),('fire-escape',3.2,3.6,1.2),('ac-unit',.9,.6,.45),('downpipe',.15,3.6,.15),('sign-board-a',3.,.7,.15),('sign-board-b',3.,.7,.15),('sign-blade-a',.15,1.,1.),('sign-blade-b',.15,3.,1.),('arcade-bay',3.2,4.2,.6)):add(n,w,h,d,200,('front',),True)
+for n,w,h,d in(('roof-tank',2.4,3.9,2.4),('roof-ac',1.7,1.2,1.1),('roof-hut',3.2,2.8,4.4),('roof-vent',.6,1.2,.6),('roof-aerial',1.2,4.6,.3),('roof-solar',1.7,.8,1.1),('roof-plant',5.,2.6,3.),('dormer-a',1.6,1.8,1.6),('chimney-a',.7,1.8,.7),('roof-light',1.4,.6,2.),('pergola',4.,2.6,3.)):add(n,w,h,d,250,('roof',),z0=-d/2)
+for s,r,h in(('plane',3.,9.),('ginkgo',2.2,8.),('oak',4.,9.),('zelkova',3.2,9.),('cherry',2.6,6.),('maple',2.6,7.),('birch',1.8,9.),('olive',2.,5.),('pine',2.4,10.),('cypress',.7,8.)):add('tree-'+s,2*r,h,2*r,5000,('tree',),z0=-r,solid=[.2,.2,3.],to=(60,420))
+for n,w,h,d in(('shrub-box',.9,.8,.9),('shrub-laurel',1.4,1.3,1.4),('shrub-flower',.8,.6,.8),('hedge',2.,1.2,.6),('grass-tuft',.6,.5,.6),('planter-long',2.,.9,.7),('planter-round',.8,1.,.8),('tree-pit',1.5,.1,1.5),('lamp-street',.4,8.5,2.2),('lamp-globe',.5,4.1,.5),('lamp-lantern',.5,4.6,.5),('signal-arm',.5,6.3,6.),('signal-post',.4,3.4,.4),('sign-stop',.6,2.8,.1),('sign-speed',.6,2.8,.1),('sign-street',.8,3.,.1),('bench-a',1.8,.9,.6),('bin-a',.6,1.,.6),('bollard',.2,.95,.2),('hydrant',.4,.8,.4),('cabinet',1.1,1.4,.5),('postbox',.6,1.4,.5),('pole-wood',.4,9.6,1.9),('cafe-table',1.8,.8,1.,),('parasol',2.8,2.6,2.8),('stall-a',2.9,2.5,2.),('bike-rack',2.4,1.,1.8),('bus-shelter',4.6,2.7,1.6),('drain',.5,.02,.5),('scooter',.6,1.1,1.8),('shed-garden',2.4,2.4,1.8),('table-garden',2.,.8,2.),('washing-line',3.,1.9,.2),('swing',2.6,2.1,1.6),('fountain',5.,2.2,5.),('pallets',1.2,1.1,1.),('skip',3.6,1.4,1.8),('container',6.,2.6,2.4),('wall-brick',3.2,2.,.25),('wall-stone',3.2,2.,.3),('fence-board',3.2,1.7,.1),('fence-picket',3.2,1.1,.08),('fence-chain',3.2,2.2,.06),('railing-iron',3.2,1.2,.06),('gate-iron',1.4,2.,.08)):add(n,w,h,d,300,(n.split('-')[0],),z0=-d/2)
+for n,l in(('car-sedan',4.6),('car-hatch',4.1),('car-suv',4.6),('car-van',5.)):add(n,1.85,1.6,l,2500,('car',),True,solid=[.9,l/2,1.5],z0=-l/2)
+M=[dict(name=n,layer=i%16,scale=2.,rough=0,metal=0,color=[1,1,1],kind=0,own=0)for i,n in enumerate('stone_t brick_t plaster_t wood_t roof_t slate_t metal_t paint_t concrete asphalt glass water'.split())]
+if __name__=='__main__':
+ for i,n in enumerate(sorted(P)):P[n]['id']=i
+ os.makedirs(HERE+'/stand-in',exist_ok=True);json.dump(dict(vertices=0,indices=0,materials=M,pieces=P,standin=True),open(HERE+'/stand-in/kit.json','w'));print(len(P),'pieces')

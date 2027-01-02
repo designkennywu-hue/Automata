@@ -1,12 +1,88 @@
-import { createTrooper, troop, strides, TROOPER, chest, hips, HIPS, SHOULDERS, LEGS, ARMS, ANKLE } from './src/trooper.js'; import { COURSE, box, DECK } from './src/terrain.js'; import { at, under } from './src/prowl.js'; import { add, away, len } from './src/crawl.js'; let bad = 0; const ok = (n, v, x = '') => { if (!v) bad++; console.log(v ? 'pass' : 'FAIL', n, x); };
-const S = { f: 0, r: 0, look: 0, tilt: 0, sport: false, low: false, jump: false, flat: false, fire: false, grab: false, aim: [0, 1.5, -300] }; let legs = 0, n = 0, snap = 0, hop = 0, sunk = 0, handOff = 0;
-const run = (c, s, sec, each, B = COURSE) => { for (let i = 0; i < sec * 60; i++) { const F = c.legs.map(L => L.foot), p = c.p; for (let k = 0; k < 2; k++) { troop(c, { ...S, ...s }, B, [], 1 / 120); { const q = away(p, c.p) * 60 / Math.max(6, len(c.v) + 3); if (q > 1.6 && process.env.V) console.log('hop', q, p, c.p, c.v, c.climb?.kind); hop = Math.max(hop, q); } } strides(c, B, 1 / 60); if (![...c.p, ...c.v, c.bow, c.roll, ...c.palms.flat(), ...c.legs.flatMap(L => [...L.foot, L.roll])].every(Number.isFinite)) throw Error('not a number'); n++; c.legs.forEach((L, i) => { if (away(add(L.foot, [0, ANKLE, 0]), at(hips(c), HIPS[i])) > LEGS[0] + LEGS[1] + .12) legs++; { const q = (away(L.foot, F[i]) - 3 * away(p, c.p)) * 60; if (q > 40 && process.env.V) console.log('snap', q.toFixed(0), c.climb?.kind, c.climb?.t, i, c.stair, c.grip, L.foot, F[i]); snap = Math.max(snap, q); } if (L.down && c.grip && L.foot[1] < under(B, L.foot[0], L.foot[2], c.floor + .5) - .04) sunk++; }); each?.(c, i / 60); } return c; }, go = (x, z, y = 0, B = COURSE) => { const c = createTrooper([x, y + 1.35, z]); c.floor = y; return run(c, {}, .5, null, B); };
-for (const sport of [false, true]) { const c = go(DECK.x, DECK.z + 1.5), w = sport ? 'runs' : 'walks'; let fell = 0, st = 0, bow = 0, lean = 9; run(c, { f: 1, sport }, sport ? 1.6 : 4.4, e => { fell += !e.grip; st = Math.max(st, e.stair); bow = Math.max(bow, e.bow); }); ok(`${w} up the stairs`, c.floor > 2.1 && !fell && st > .8, `floor ${c.floor.toFixed(1)}, lean ${bow.toFixed(2)}`); run(c, { f: 1, sport }, sport ? 2 : 8, e => { fell += !e.grip; lean = Math.min(lean, e.grade); }); ok(`${w} down the slope`, c.floor < .05 && !fell && lean < -.2, `grade ${lean.toFixed(2)}, z ${c.p[2].toFixed(1)}`); }
-{ const c = go(DECK.x, -1, 2.2); run(c, { f: -1 }, 1); let down = 0, fell = 0; run(c, { f: -1 }, 7.5, e => { down = Math.max(down, e.stair); fell += !e.grip; }); ok('backs down the stairs', c.floor < .1 && down > .8 && !fell, c.floor); const d = go(-27, -2); let up = 0; run(d, { r: 1 }, 5, e => { up = Math.max(up, e.grade); fell += !e.grip; }); ok('up the steep slope', d.floor > 2.1 && up > .4 && !fell, up.toFixed(2)); }
-const wallAt = h => [box(0, -6, 5, h, 3)], thin = h => [box(0, -6, 5, h, .5)];
-for (const h of [.7, 1.2, 2, 3, 3.2]) { const B = wallAt(h), c = run(go(0, -2), { f: 1 }, .1, null, B); let k = '', hands = 0; for (let i = 0; i < 45 && !(c.floor === h && !c.climb); i++) run(c, { f: 1 }, .1, e => { if (e.climb) { k = e.climb.kind; e.climb.grab.forEach((g, i) => { if (g > .95) { hands++; if (Math.abs(e.palms[i][1] - h - .045) > .12) { handOff++; if (process.env.V) console.log(h, i, e.climb.t.toFixed(2), e.palms[i].map(v => v.toFixed(2)), e.p.map(v => v.toFixed(2))); } } }); } }, B); ok(`climbs a ${h} m block`, k === 'up' && c.floor === h, `${k}, z ${c.p[2].toFixed(1)}, floor ${c.floor}, hand frames ${hands}`); }
-{ const B = wallAt(3.8), c = go(0, -2); run(c, { f: 1 }, 3, null, B); ok('a 3.8 m wall is too high', c.floor === 0 && !c.climb && c.p[2] > -4.5); for (const h of [.8, 1.25]) for (const sport of [false, true]) { const B = thin(h), c = go(0, sport ? 3 : -3); let k = '', slow = 99; run(c, { f: 1, sport }, sport ? 2.2 : 3.4, e => { if (e.climb) { k = e.climb.kind; slow = Math.min(slow, len([e.v[0], 0, e.v[2]])); } }, B); ok(`${sport ? 'vaults at a run' : 'vaults from a walk'}, ${h} m`, k === 'vault' && c.p[2] < -6.9 && c.floor === 0, `never below ${slow.toFixed(1)} m/s`); } }
-{ const B = wallAt(1.2), c = go(0, -3.8); run(c, { fire: true, f: 1 }, 2, null, B); ok('does not climb cover while shooting', !c.climb && c.floor === 0); const d = go(0, -3.6); run(d, { jump: true }, .1, null, B); run(d, {}, 1.6, null, B); ok('Space climbs what is in front', d.floor === 1.2); const e = go(0, 0); run(e, { jump: true }, .1, null, B); let top = 0; run(e, {}, 1.2, c => top = Math.max(top, c.p[1]), B); ok('Space still jumps in the open', top > 3); }
-for (const h of [1.6, 2.4, 3.2]) { const B = wallAt(h), c = go(0, -6, h, B); let k = '', hit = 0; run(c, { f: -1, look: 0 }, 4, e => { if (e.climb) k = e.climb.kind; hit = Math.max(hit, e.hit); }, B); ok(`climbs down ${h} m`, k === 'down' && c.floor === 0 && c.grip && hit < 7, `hit ${hit.toFixed(1)}`); const d = go(0, -6, h, B); run(d, { f: -1, sport: true }, 2, e => { if (e.climb) throw Error('climbed'); }, B); ok('  but runs straight off', d.floor === 0); }
-{ let s = 5, lost = 0; const R = () => (s = s * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 30; i++) { const c = go(-34 + R() * 24, 12 - R() * 36, 5); c.grip = false; for (let k = 0; k < 16; k++) { const a = R() * 6.28; run(c, { f: R() * 2 - .6, r: R() * 2 - 1, look: a, sport: R() > .5, low: R() > .85, flat: R() > .95, jump: R() > .7, fire: R() > .8, aim: add(c.p, [-Math.sin(a) * 12, 0, -Math.cos(a) * 12]) }, R()); } run(c, {}, 4); const b = COURSE.find(b => c.p[0] > b.x0 + .05 && c.p[0] < b.x1 - .05 && c.p[2] > b.z0 + .05 && c.p[2] < b.z1 - .05 && c.p[1] < b.y1 + .3); if (!c.grip || len(c.v) > .1 || b) lost++; } ok('random play on the course: never stuck or inside', !lost, lost); }
-ok('legs stay in reach', legs / n < .05, (legs / n * 100).toFixed(1) + '%'); ok('hands stay on the ledge', handOff < 6, handOff); ok('feet never snap', snap < 40, snap.toFixed(0)); ok('body never jumps', hop < 3.2, hop.toFixed(2)); ok('feet do not sink into steps', sunk / n < .02, (sunk / n * 100).toFixed(1) + '%'); console.log(bad ? 'Some checks failed.' : 'All checks passed.'); process.exit(bad ? 1 : 0);
+import assert from 'node:assert/strict';
+import {createCar,driveCar,RIDE} from './src/car.js';
+import {createDash,dash,rollers,DASH} from './src/dash.js';
+import {createRover,rove,wheels,ROVER} from './src/rover.js';
+import {createProwl,prowl,feet,PROWL} from './src/prowl.js';
+import {createCrawl,crawl,limbs,CRAWL} from './src/crawl.js';
+import {ramp} from './src/terrain.js';
+import {canyon} from './src/canyon.js';
+
+const kit={boxes:[],mesh(){}};
+canyon(kit);
+const machines=[
+  [createCar,driveCar,()=>{},RIDE],
+  [createDash,dash,rollers,DASH.ride],
+  [createRover,rove,wheels,ROVER.ride],
+];
+const fast={look:0,f:1,r:0,sport:true};
+const dt=1/120;
+for(const [make,drive,animate,ride] of machines) {
+  const frame=(c,boxes,input=fast,steps=2)=>{
+    for(let i=0;i<steps;i++) drive(c,input,boxes,[],dt);
+    animate(c,boxes,dt*steps);
+    assert.ok([...c.p,...c.v,c.pitch,c.roll].every(Number.isFinite));
+  };
+  for(const [land,z0,distance,steps] of [
+    [(x,z)=>100+.22*z,0,350,2],
+    [(x,z)=>30+18*Math.cos(z/57),50,320,4],
+    [(x,z)=>21+3*Math.sin(-z/15)+.22*x,0,350,1],
+    [(_,z)=>kit.boxes.land(309,z),423,885,2]
+  ]) {
+    // A longitudinal slice of the actual canyon isolates terrain from spires.
+    const boxes=Object.assign([],{land});
+    const c=make([0,land(0,z0)+ride,z0]);
+    for(let t=0;c.p[2]>z0-distance;t+=steps*dt) {
+      assert.ok(t<60);
+      frame(c,boxes,fast,steps);
+      assert.ok(c.grip);
+      const gap=c.p[1]-land(c.p[0],c.p[2])-ride;
+      assert.ok(Math.abs(gap)<.12,make.name+' body gap '+gap);
+      const gaps=c.legs.map(({foot:[x,y,z]})=>Math.abs(y-land(x,z)));
+      assert.ok(Math.min(...gaps)<.04,make.name+' floating wheels '+gaps);
+    }
+  }
+  const ramps=[...ramp('z',-20,-26,-6,6,3.6), ...ramp('z',-32,-26,-6,6,3.6)];
+  const c=make([0,ride,0]);
+  let peak=0;
+  for(let i=0;i<250 && c.p[2]>-42;i++){
+    frame(c,ramps);
+    peak=Math.max(peak,c.p[1]);
+    assert.equal(c.bump,0);
+  }
+  assert.ok(peak>3.5 && c.p[2]<-42 && c.p[1]<ride+.1);
+  // A discontinuity is a real fall. Active suspension must not snap to it.
+  const cliff=Object.assign([],{land:(_,z)=>z>-15?6:0});
+  const drop=make([0,ride+6,0]);
+  let airborne=false;
+  for(let i=0;i<220;i++){
+    frame(drop,cliff);
+    if(drop.p[2]<-16 && !drop.grip && drop.p[1]>4) airborne=true;
+  }
+  assert.ok(airborne && drop.grip && drop.p[1]<ride+.1);
+  if(make!==createCar) {
+    const hill=Object.assign([],{land:(_,z)=>8+.1*z});
+    const jump=make([0,ride+8,0]);
+    for(let i=0;i<42;i++)frame(jump,hill,{...fast,f:0,jump:true});
+    let highest=0;
+    for(let i=0;i<170;i++){
+      frame(jump,hill,{...fast,f:0});
+      highest=Math.max(highest,jump.p[1]-8-ride);
+    }
+    assert.ok(highest>1 && jump.grip);
+  }
+  console.log(make.name,'passed grades, crests, banks, ramps and landings.');
+}
+const hills=Object.assign([],{land:(x,z)=>15+Math.sin(z/10)*2+x*.13});
+hills.list=()=>hills;
+for(const [make,step,animate,height] of [[createProwl,prowl,feet,PROWL.stand],[createCrawl,crawl,limbs,CRAWL.height]]){
+  const c=make([0,15+height,0]);
+  for(let i=0;i<540;i++){
+    for(let j=0;j<2;j++) step(c,fast,hills,dt);
+    animate(c,hills,2*dt,i/60);
+    if(i<40)continue;
+    const h=c.p[1]-hills.land(c.p[0],c.p[2]);
+    assert.ok(c.grip && Math.abs(h-height)<.2,make.name+' height '+h);
+  }
+  assert.ok(c.p[2]<-60);
+  console.log(make.name,'passed curved hills.');
+}

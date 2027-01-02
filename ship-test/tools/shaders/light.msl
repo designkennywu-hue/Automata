@@ -1,0 +1,1094 @@
+/* Dumped generated MSL */
+#ifdef __clang__
+#pragma clang diagnostic ignored "-Wall"
+#endif
+
+#pragma METAL fp math_mode(relaxed)
+#include <metal_stdlib>
+using namespace metal;
+
+struct G {
+  /* 0x0000 */ float4x4 vp;
+  /* 0x0040 */ float4x4 pvp;
+  /* 0x0080 */ float4x4 sh0;
+  /* 0x00c0 */ float4x4 sh1;
+  /* 0x0100 */ float4 eye;
+  /* 0x0110 */ float4 right;
+  /* 0x0120 */ float4 up;
+  /* 0x0130 */ float4 fwd;
+  /* 0x0140 */ float4 sun;
+  /* 0x0150 */ float4 sunc;
+  /* 0x0160 */ float4 fog;
+  /* 0x0170 */ float4 look;
+  /* 0x0180 */ float4 res;
+  /* 0x0190 */ float4 jit;
+  /* 0x01a0 */ float4 ship;
+  /* 0x01b0 */ float4 misc;
+  /* 0x01c0 */ float4 pil;
+  /* 0x01d0 */ float4 wall;
+  /* 0x01e0 */ float4 art;
+  /* 0x01f0 */ float4 tex;
+  /* 0x0200 */ float4 vol;
+};
+
+struct L {
+  /* 0x0000 */ float4 p;
+  /* 0x0010 */ float4 c;
+  /* 0x0020 */ float4 d;
+};
+
+struct tint_immediate_data_struct {
+  /* 0x0000 */ uint tint_non_constant_zero;
+  /* 0x0004 */ array<uint, 3> tint_storage_buffer_sizes;
+};
+
+struct tint_module_vars_struct {
+  const constant G* g;
+  depth2d<float, access::sample> dt;
+  texture2d<float, access::sample> ga;
+  texture2d<float, access::sample> gn;
+  texture2d<float, access::sample> ge;
+  texture2d<float, access::sample> ao;
+  depth2d_array<float, access::sample> sm;
+  sampler sc;
+  texture3d<float, access::sample> nt;
+  sampler ns;
+  const device array<L, 1>* lights;
+  const device array<float4, 1>* pillars;
+  texture2d<float, access::sample> hist;
+  sampler ls;
+  texture2d<float, access::sample> air;
+  texture3d<float, access::sample> vr;
+  texture3d<float, access::sample> vg;
+  texture3d<float, access::sample> vb;
+  const constant tint_immediate_data_struct* tint_immediate_data;
+};
+
+struct tint_array_lengths_struct {
+  uint tint_array_length_0_2;
+  uint tint_array_length_0_1;
+};
+
+struct V {
+  float4 p;
+  float2 uv;
+};
+
+struct fs_outputs {
+  float4 tint_symbol [[color(0)]];
+};
+
+struct fs_inputs {
+  float2 V_uv [[user(locn0)]];
+};
+
+float ign(float2 p, tint_module_vars_struct tint_module_vars) {
+  float2 const q = (p + (5.588237762451171875f * fmod((*tint_module_vars.g).res.z, 64.0f)));
+  return fract((52.98291778564453125f * fract(dot(q, float2(0.0671105608344078064f, 0.00583714991807937622f)))));
+}
+
+float hash(float n) {
+  return fract((sin((n * 12.98980045318603515625f)) * 43758.546875f));
+}
+
+float hash2(float2 p) {
+  return fract((sin(dot(p, float2(127.09999847412109375f, 311.70001220703125f))) * 43758.546875f));
+}
+
+float3 rayAt(float2 uv, tint_module_vars_struct tint_module_vars) {
+  float2 const v_1 = float2(((uv.x * 2.0f) - 1.0f), (1.0f - (uv.y * 2.0f)));
+  float2 const n = (v_1 - (*tint_module_vars.g).jit.xy);
+  return (((*tint_module_vars.g).fwd.xyz + ((*tint_module_vars.g).right.xyz * n.x)) + ((*tint_module_vars.g).up.xyz * n.y));
+}
+
+float shadowTap9(float3 p, float bias9, tint_module_vars_struct tint_module_vars) {
+  float4x4 const v_2 = (*tint_module_vars.g).sh0;
+  float4 const a = (v_2 * float4(p, 1.0f));
+  if (all((abs(a.xy) < float2(0.97000002861022949219f)))) {
+    return tint_module_vars.sm.sample_compare(tint_module_vars.sc, ((a.xy * float2(0.5f, -0.5f)) + 0.5f), 0, (a.z - bias9), level(0u));
+  }
+  float4x4 const v_3 = (*tint_module_vars.g).sh1;
+  float4 const b = (v_3 * float4(p, 1.0f));
+  if (all((abs(b.xy) < float2(0.98000001907348632812f)))) {
+    float const v_4 = ((b.z - 0.00015999999595806003f) - ((*tint_module_vars.g).jit.w * 0.0000000799999995138f));
+    return tint_module_vars.sm.sample_compare(tint_module_vars.sc, ((b.xy * float2(0.5f, -0.5f)) + 0.5f), 1, v_4, level(0u));
+  }
+  return 1.0f;
+}
+
+float shadow(float3 p, float3 n, float j, bool room9, tint_module_vars_struct tint_module_vars) {
+  float4x4 const v_5 = (*tint_module_vars.g).sh0;
+  float4 const a = (v_5 * float4(p, 1.0f));
+  bool const near = all((abs(a.xy) < float2(0.94999998807907104492f)));
+  float const r = select((*tint_module_vars.g).jit.w, (*tint_module_vars.g).jit.z, near);
+  float const tx = ((2.0f * r) / 3072.0f);
+  float3 const q = ((p + ((n * tx) * select(3.59999990463256835938f, 1.79999995231628417969f, near))) + (((*tint_module_vars.g).sun.xyz * tx) * select(2.59999990463256835938f, 1.0f, near)));
+  bool v_6 = false;
+  if (room9) {
+    v_6 = near;
+  } else {
+    v_6 = false;
+  }
+  bool const shelter9 = v_6;
+  float const grazingB = (1.0f - clamp(dot(n, (*tint_module_vars.g).sun.xyz), 0.0f, 1.0f));
+  float const offsetB = select((1.51999998092651367188f + (grazingB * 1.47000002861022949219f)), 1.0f, room9);
+  float const bias9 = select(0.00020999999833293259f, min(0.00020999999833293259f, ((tx * offsetB) / 18000.0f)), near);
+  float const wide = select(max((tx * 1.39999997615814208984f), select(0.89999997615814208984f, 0.19499999284744262695f, near)), (tx * 1.39999997615814208984f), shelter9);
+  float3 const t = normalize(cross((*tint_module_vars.g).sun.xyz, float3(0.0f, 1.0f, 0.00999999977648258209f)));
+  float3 const b = cross(t, (*tint_module_vars.g).sun.xyz);
+  float s = 0.0f;
+  {
+    int i = 0;
+    while(true) {
+      if ((i < 6)) {
+      } else {
+        break;
+      }
+      float const k = (sqrt(((float(i) + 0.5f) / 6.0f)) * wide);
+      float const an = ((j * 6.28299999237060546875f) + (float(i) * 2.39996004104614257812f));
+      float const v_7 = s;
+      s = (v_7 + shadowTap9(((q + ((t * cos(an)) * k)) + ((b * sin(an)) * k)), bias9, tint_module_vars));
+      {
+        i = as_type<int>((as_type<uint>(i) + 1u));
+      }
+    }
+  }
+  return (s / 6.0f);
+}
+
+float cloudy(float3 d, tint_module_vars_struct tint_module_vars) {
+  float2 const u = (d.xz / (abs(d.y) + 0.11999999731779098511f));
+  float3 const v_8 = float3(((u * float2(0.17000000178813934326f, 0.30000001192092895508f)) + ((*tint_module_vars.g).eye.w * 0.00060000002849847078f)), 0.30000001192092895508f);
+  float4 const a = tint_module_vars.nt.sample(tint_module_vars.ns, v_8, level(0.0f));
+  float3 const v_9 = float3(((u * float2(0.62000000476837158203f, 1.04999995231628417969f)) + ((*tint_module_vars.g).eye.w * 0.00120000005699694157f)), 0.69999998807907104492f);
+  float4 const b = tint_module_vars.nt.sample(tint_module_vars.ns, v_9, level(0.0f));
+  float const v_10 = clamp(((((((a.x * 0.40000000596046447754f) + (a.y * 0.28000000119209289551f)) + (b.x * 0.20000000298023223877f)) + (b.y * 0.11999999731779098511f)) - 0.40000000596046447754f) / 0.21999999880790710449f), 0.0f, 1.0f);
+  return (v_10 * (v_10 * (3.0f - (2.0f * v_10))));
+}
+
+float day(tint_module_vars_struct tint_module_vars) {
+  float const v_11 = clamp((((*tint_module_vars.g).sunc.w - 0.60000002384185791016f) / 0.69999992847442626953f), 0.0f, 1.0f);
+  return (v_11 * (v_11 * (3.0f - (2.0f * v_11))));
+}
+
+float3 skyV(float3 d, tint_module_vars_struct tint_module_vars) {
+  float const y = max(d.y, 0.0f);
+  float const v_12 = clamp(((y - 0.0f) / 0.75f), 0.0f, 1.0f);
+  float const up = powr((v_12 * (v_12 * (3.0f - (2.0f * v_12)))), 0.62000000476837158203f);
+  float const v_13 = clamp(((y - 0.02999999932944774628f) / 0.18999999761581420898f), 0.0f, 1.0f);
+  float const k = (cloudy(d, tint_module_vars) * (v_13 * (v_13 * (3.0f - (2.0f * v_13)))));
+  float const m = max(dot(d, (*tint_module_vars.g).sun.xyz), 0.0f);
+  float const low = (1.0f - (*tint_module_vars.g).fwd.w);
+  float const side = powr(max(dot(normalize((d.xz + float2(0.00009999999747378752f))), normalize((*tint_module_vars.g).sun.xz)), 0.0f), 3.0f);
+  float3 D = mix(mix(float3(0.25299999117851257324f, 0.35100001096725463867f, 0.46200001239776611328f), float3(0.22499999403953552246f, 0.25f, 0.38999998569488525391f), low), mix(float3(0.03999999910593032837f, 0.11599999666213989258f, 0.24199999868869781494f), float3(0.02600000053644180298f, 0.07000000029802322388f, 0.20000000298023223877f), low), up);
+  D = (D + (((float3(0.41999998688697814941f, 0.20000000298023223877f, 0.07000000029802322388f) * low) * side) * exp((-(y) * 6.0f))));
+  D = mix(D, (mix(float3(0.5f, 0.55000001192092895508f, 0.62000000476837158203f), float3(0.56000000238418579102f, 0.43999999761581420898f, 0.41999998688697814941f), low) * (0.72000002861022949219f + (0.5f * m))), (k * 0.80000001192092895508f));
+  float const v_14 = clamp(((m - 0.99954998493194580078f) / 0.00025004148483276367f), 0.0f, 1.0f);
+  D = (D + (float3(1.0f, 0.83999997377395629883f, 0.57999998331069946289f) * (((powr(m, 10.0f) * 0.10000000149011611938f) + (powr(m, 160.0f) * 0.55000001192092895508f)) + ((v_14 * (v_14 * (3.0f - (2.0f * v_14)))) * 14.0f))));
+  float3 N = mix(float3(0.05400000140070915222f, 0.12800000607967376709f, 0.26199999451637268066f), float3(0.01300000026822090149f, 0.03400000184774398804f, 0.09000000357627868652f), powr(y, 0.60000002384185791016f));
+  N = mix(N, ((N * 0.55000001192092895508f) + float3(0.00800000037997961044f, 0.01600000075995922089f, 0.03200000151991844177f)), (k * 0.60000002384185791016f));
+  float3 const v_15 = N;
+  float3 const v_16 = D;
+  float3 const v_17 = mix(v_15, v_16, day(tint_module_vars));
+  return (v_17 * (*tint_module_vars.g).sunc.w);
+}
+
+float3 haze(float3 col, float3 lamp, float3 w, float3 o, float3 d, float T, tint_module_vars_struct tint_module_vars) {
+  float const nt = (1.0f - day(tint_module_vars));
+  float const H = mix(1500.0f, 1000.0f, nt);
+  float const ya = max(o.y, -330.0f);
+  float const yb = max(w.y, -330.0f);
+  float const dy = (ya - yb);
+  float const ea = exp((-(ya) / H));
+  float const den = select((((exp((-(yb) / H)) - ea) * H) / select(dy, 1.0f, (abs(dy) < 2.0f))), ea, (abs(dy) < 2.0f));
+  float a = (((T * (den + 0.10000000149011611938f)) * (*tint_module_vars.g).art.y) * mix(0.00012195121962577105f, 0.0003030303050763905f, nt));
+  a = ((a * a) / (a + mix(0.41999998688697814941f, 0.21999999880790710449f, nt)));
+  float3 const k = exp((-(a) * mix(float3(1.60000002384185791016f, 1.35000002384185791016f, 0.69999998807907104492f), float3(1.12000000476837158203f, 1.0f, 0.86000001430511474609f), nt)));
+  float3 const v_18 = skyV(normalize(float3(d.x, max(d.y, 0.05000000074505805969f), d.z)), tint_module_vars);
+  float3 h = (v_18 * mix(mix(0.66000002622604370117f, 0.56000000238418579102f, (*tint_module_vars.g).fwd.w), 0.93999999761581420898f, nt));
+  float const l = dot(h, float3(0.25f, 0.60000002384185791016f, 0.15000000596046447754f));
+  h = mix(h, mix((l * float3(1.12000000476837158203f, 0.83999997377395629883f, 1.22000002861022949219f)), (l * float3(0.76999998092651367188f, 1.0f, 1.23000001907348632812f)), (*tint_module_vars.g).fwd.w), (mix(0.34000000357627868652f, 0.77999997138977050781f, (*tint_module_vars.g).fwd.w) * (1.0f - nt)));
+  return (((col * k) + (h * (1.0f - k))) + (lamp * powr(k.y, 0.41999998688697814941f)));
+}
+
+float3 cool(float3 c, tint_module_vars_struct tint_module_vars) {
+  if (((*tint_module_vars.g).art.x > 0.5f)) {
+    return mix((c * float3(0.20000000298023223877f, 0.37999999523162841797f, 0.72000002861022949219f)), (c * float3(1.04999995231628417969f, 1.10000002384185791016f, 1.32000005245208740234f)), day(tint_module_vars));
+  }
+  float3 const v_19 = float3(dot(c, float3(0.30000001192092895508f, 0.44999998807907104492f, 0.25f)));
+  float3 const v_20 = (v_19 * mix(float3(0.93000000715255737305f, 1.0f, 1.12999999523162841797f), float3(0.86000001430511474609f, 1.0f, 1.24000000953674316406f), (*tint_module_vars.g).fwd.w));
+  return mix(c, v_20, (day(tint_module_vars) * 0.72000002861022949219f));
+}
+
+float3 sky(float3 d, tint_module_vars_struct tint_module_vars) {
+  if (((*tint_module_vars.g).art.x > 0.5f)) {
+    return skyV(d, tint_module_vars);
+  }
+  float const y = max(d.y, 0.0f);
+  float3 c = mix(float3(0.08500000089406967163f, 0.15000000596046447754f, 0.17499999701976776123f), float3(0.00999999977648258209f, 0.02600000053644180298f, 0.0379999987781047821f), powr(y, 0.36000001430511474609f));
+  float const w = max(dot(normalize((d.xz + float2(0.00009999999747378752f))), normalize((*tint_module_vars.g).sun.xz)), 0.0f);
+  c = (c + ((float3(0.20000000298023223877f, 0.15000000596046447754f, 0.10499999672174453735f) * powr(w, 5.0f)) * exp((-(y) * 7.0f))));
+  float const k = cloudy(d, tint_module_vars);
+  float2 const hit = ((((*tint_module_vars.g).eye.xz + (d.xz * (1500.0f / max(d.y, 0.02999999932944774628f)))) - float2(0.0f, -900.0f)) / 4200.0f);
+  float const lamp = exp(-(dot(hit, hit)));
+  float const v_21 = clamp(((y - 0.0f) / 0.07000000029802322388f), 0.0f, 1.0f);
+  float3 const v_22 = mix(c, (float3(0.01200000010430812836f, 0.01999999955296516418f, 0.02500000037252902985f) + (c * 0.18000000715255737305f)), ((k * 0.92000001668930053711f) * (v_21 * (v_21 * (3.0f - (2.0f * v_21))))));
+  float const v_23 = clamp(((y - 0.0f) / 0.10000000149011611938f), 0.0f, 1.0f);
+  c = (v_22 + ((((float3(0.10499999672174453735f, 0.1620000004768371582f, 0.18000000715255737305f) * lamp) * (1.0f - k)) * (v_23 * (v_23 * (3.0f - (2.0f * v_23))))) * (1.0f - (day(tint_module_vars) * 0.69999998807907104492f))));
+  float const v_24 = clamp(((y - 0.0f) / 0.75f), 0.0f, 1.0f);
+  float3 D = (mix(float3(0.16500000655651092529f, 0.15999999642372131348f, 0.16599999368190765381f), float3(0.03999999910593032837f, 0.05200000107288360596f, 0.07000000029802322388f), (v_24 * (v_24 * (3.0f - (2.0f * v_24))))) + ((float3(0.20000000298023223877f, 0.11500000208616256714f, 0.06199999898672103882f) * powr(w, 4.0f)) * exp((-(y) * 5.0f))));
+  float const v_25 = clamp(((y - 0.03999999910593032837f) / 0.31000000238418579102f), 0.0f, 1.0f);
+  D = (D * (1.0f - (((0.44999998807907104492f * k) * (v_25 * (v_25 * (3.0f - (2.0f * v_25))))) * (1.0f - (*tint_module_vars.g).fwd.w))));
+  if (((*tint_module_vars.g).fwd.w > 0.0f)) {
+    float const v_26 = clamp(((k - 0.0f) / 0.89999997615814208984f), 0.0f, 1.0f);
+    float const v_27 = clamp(((y - 0.01999999955296516418f) / 0.23000000417232513428f), 0.0f, 1.0f);
+    float const wisp = ((v_26 * (v_26 * (3.0f - (2.0f * v_26)))) * (v_27 * (v_27 * (3.0f - (2.0f * v_27)))));
+    float const v_28 = clamp(((y - 0.0f) / 0.62000000476837158203f), 0.0f, 1.0f);
+    float3 B = mix(float3(0.23499999940395355225f, 0.30000001192092895508f, 0.36500000953674316406f), float3(0.03999999910593032837f, 0.09799999743700027466f, 0.21500000357627868652f), (v_28 * (v_28 * (3.0f - (2.0f * v_28)))));
+    B = (B + ((float3(0.15999999642372131348f, 0.11999999731779098511f, 0.07000000029802322388f) * powr(w, 6.0f)) * exp((-(y) * 4.0f))));
+    B = mix(B, float3(0.40000000596046447754f, 0.41999998688697814941f, 0.43999999761581420898f), (wisp * 0.62000000476837158203f));
+    D = mix(D, B, (*tint_module_vars.g).fwd.w);
+  }
+  float3 const v_29 = c;
+  float3 const v_30 = D;
+  float3 const v_31 = mix(v_29, v_30, day(tint_module_vars));
+  return (v_31 * (*tint_module_vars.g).sunc.w);
+}
+
+float od(float3 o, float3 d, float t, tint_module_vars_struct tint_module_vars) {
+  float const H = (*tint_module_vars.g).fog.y;
+  float const k = (d.y / H);
+  float const a = ((*tint_module_vars.g).fog.x * exp((-(max(o.y, -20.0f)) / H)));
+  if ((abs((k * t)) < 0.00100000004749745131f)) {
+    return (a * t);
+  }
+  return ((a * (1.0f - exp(clamp((-(k) * t), -40.0f, 40.0f)))) / k);
+}
+
+float blocked(float3 p, float2 q, tint_module_vars_struct tint_module_vars) {
+  float4 const w = (*tint_module_vars.g).wall;
+  float2 const d = (q - p.xz);
+  float2 const lo = ((float2(-(w.x), (w.y - w.z)) - p.xz) / (d + float2(0.00009999999747378752f)));
+  float2 const hi = ((float2(w.x, (w.y + w.z)) - p.xz) / (d + float2(0.00009999999747378752f)));
+  float2 const a = min(lo, hi);
+  float2 const b = max(lo, hi);
+  float const t0 = max(a.x, a.y);
+  float const t1 = min(b.x, b.y);
+  float const v_32 = (w.w * 0.69999998807907104492f);
+  float const v_33 = clamp(((p.y - v_32) / ((w.w * 1.60000002384185791016f) - v_32)), 0.0f, 1.0f);
+  bool v_34 = false;
+  if ((t0 < t1)) {
+    v_34 = (t1 > 0.0f);
+  } else {
+    v_34 = false;
+  }
+  bool v_35 = false;
+  if (v_34) {
+    v_35 = (t0 < 1.0f);
+  } else {
+    v_35 = false;
+  }
+  return select(1.0f, (0.11999999731779098511f + (0.87999999523162841797f * (v_33 * (v_33 * (3.0f - (2.0f * v_33)))))), v_35);
+}
+
+uint tint_f32_to_u32(float value) {
+  return uint(clamp(value, 0.0f, 4294967040.0f));
+}
+
+float3 core(float3 o, float3 d, float T, float det, tint_array_lengths_struct tint_array_lengths, tint_module_vars_struct tint_module_vars) {
+  float s = 0.0f;
+  float const a = max(dot(d.xz, d.xz), 0.00039999998989515007f);
+  float const ra = sqrt(a);
+  float2 const side = (float2(d.z, -(d.x)) / ra);
+  {
+    uint2 tint_loop_idx = uint2(4294967295u);
+    uint i = 0u;
+    while(true) {
+      if (all((tint_loop_idx == uint2(0u)))) {
+        break;
+      }
+      uint const v_36 = i;
+      if ((v_36 < tint_f32_to_u32((*tint_module_vars.g).misc.y))) {
+      } else {
+        break;
+      }
+      float4 const P = (*tint_module_vars.pillars)[min(i, (tint_array_lengths.tint_array_length_0_2 - 1u))];
+      float2 const q = (o.xz - P.xz);
+      float const t0 = (-(dot(q, d.xz)) / a);
+      bool v_37 = false;
+      if ((t0 <= 0.0f)) {
+        v_37 = true;
+      } else {
+        v_37 = (t0 >= T);
+      }
+      if (v_37) {
+        {
+          uint const tint_low_inc = (tint_loop_idx.x - 1u);
+          tint_loop_idx.x = tint_low_inc;
+          uint const tint_carry = uint((tint_low_inc == 4294967295u));
+          tint_loop_idx.y = (tint_loop_idx.y - tint_carry);
+          i = (i + 1u);
+        }
+        continue;
+      }
+      float2 const c = (q + (d.xz * t0));
+      float const y0 = ((o.y + (d.y * t0)) - P.y);
+      float x = dot(c, side);
+      float const R = ((*tint_module_vars.g).pil.y * (0.41999998688697814941f + min((y0 * 0.01250000018626451492f), 3.20000004768371582031f)));
+      bool v_38 = false;
+      if ((abs(x) > (R * 3.5f))) {
+        v_38 = true;
+      } else {
+        v_38 = (y0 < 0.0f);
+      }
+      if (v_38) {
+        {
+          uint const tint_low_inc = (tint_loop_idx.x - 1u);
+          tint_loop_idx.x = tint_low_inc;
+          uint const tint_carry = uint((tint_low_inc == 4294967295u));
+          tint_loop_idx.y = (tint_loop_idx.y - tint_carry);
+          i = (i + 1u);
+        }
+        continue;
+      }
+      float body = 1.0f;
+      float const v_39 = clamp(((y0 - 8.0f) / 142.0f), 0.0f, 1.0f);
+      float const rise = (v_39 * (v_39 * (3.0f - (2.0f * v_39))));
+      if ((det > 0.5f)) {
+        float3 const v_40 = float3((P.x * 0.13699999451637268066f), ((y0 / 210.0f) - ((*tint_module_vars.g).eye.w * 0.01200000010430812836f)), ((P.x * 0.07100000232458114624f) + (x * 0.00400000018998980522f)));
+        float4 const n = tint_module_vars.nt.sample(tint_module_vars.ns, v_40, level(0.0f));
+        float3 const v_41 = float3(((x * 0.01300000026822090149f) + (P.x * 0.12999999523162841797f)), ((y0 / 85.0f) - ((*tint_module_vars.g).eye.w * 0.02199999988079071045f)), (P.x * 0.07000000029802322388f));
+        float4 const m = tint_module_vars.nt.sample(tint_module_vars.ns, v_41, level(0.0f));
+        x = (x + ((((m.x - 0.5f) * R) * 1.10000002384185791016f) * rise));
+        float const v_42 = clamp(((((((n.x * 0.30000001192092895508f) + (n.y * 0.25f)) + (m.y * 0.25f)) + (m.z * 0.20000000298023223877f)) - 0.21999999880790710449f) / 0.58000004291534423828f), 0.0f, 1.0f);
+        body = mix(1.0f, ((v_42 * (v_42 * (3.0f - (2.0f * v_42)))) * 1.5f), rise);
+      }
+      float const v_43 = s;
+      float const v_44 = clamp(((y0 - 0.0f) / 3.0f), 0.0f, 1.0f);
+      float const v_45 = ((((exp(((-(x) * x) / (R * R))) * body) * (0.15000000596046447754f + (1.60000002384185791016f * exp((-(y0) / 62.0f))))) * exp((-(y0) / (*tint_module_vars.g).pil.z))) * (v_44 * (v_44 * (3.0f - (2.0f * v_44)))));
+      s = (v_43 + ((v_45 * exp((-(od(o, d, t0, tint_module_vars)) * 0.5f))) * P.w));
+      {
+        uint const tint_low_inc = (tint_loop_idx.x - 1u);
+        tint_loop_idx.x = tint_low_inc;
+        uint const tint_carry = uint((tint_low_inc == 4294967295u));
+        tint_loop_idx.y = (tint_loop_idx.y - tint_carry);
+        i = (i + 1u);
+      }
+    }
+  }
+  return (((float3(0.74000000953674316406f, 0.89999997615814208984f, 0.94999998807907104492f) * s) * (*tint_module_vars.g).pil.x) * 0.34000000357627868652f);
+}
+
+float ggx(float3 n, float3 v, float3 l, float r) {
+  float3 const h = normalize((v + l));
+  float const a = max((r * r), 0.01200000010430812836f);
+  float const nh = max(dot(n, h), 0.0f);
+  float const k = (((nh * nh) * ((a * a) - 1.0f)) + 1.0f);
+  float const nv = max(dot(n, v), 0.05000000074505805969f);
+  float const nl = max(dot(n, l), 0.0f);
+  return min((((((a * a) / ((3.14159989356994628906f * k) * k)) * 0.25f) / max(((nl * (1.0f - (a * 0.5f))) + (a * 0.5f)), 0.05000000074505805969f)) / max(((nv * (1.0f - (a * 0.5f))) + (a * 0.5f)), 0.05000000074505805969f)), 60.0f);
+}
+
+int2 tint_v2f32_to_v2i32(float2 value) {
+  return int2(clamp(value, float2(-2147483648.0f), float2(2147483520.0f)));
+}
+
+float4 mirror(float3 p, float3 r, float j, tint_module_vars_struct tint_module_vars) {
+  if (((*tint_module_vars.g).misc.w > 0.5f)) {
+    return float4(0.0f);
+  }
+  float t = (0.60000002384185791016f + (length((p - (*tint_module_vars.g).eye.xyz)) * 0.00400000018998980522f));
+  float pt = 0.0f;
+  {
+    int i = 0;
+    while(true) {
+      if ((i < 24)) {
+      } else {
+        break;
+      }
+      float3 const q = (p + (r * (t * (1.0f + (j * 0.34999999403953552246f)))));
+      float4x4 const v_46 = (*tint_module_vars.g).vp;
+      float4 const c = (v_46 * float4(q, 1.0f));
+      if ((c.w <= 0.5f)) {
+        break;
+      }
+      float2 const nd = (c.xy / c.w);
+      if (any((abs(nd) > float2(0.99000000953674316406f)))) {
+        break;
+      }
+      float2 const uv = ((nd * float2(0.5f, -0.5f)) + 0.5f);
+      int2 const v_47 = tint_v2f32_to_v2i32((uv * (*tint_module_vars.g).res.xy));
+      uint const v_48 = min(0u, (tint_module_vars.dt.get_num_mip_levels() - 1u));
+      uint2 const v_49 = (uint2(tint_module_vars.dt.get_width(v_48), tint_module_vars.dt.get_height(v_48)) - uint2(1u));
+      float const d = tint_module_vars.dt.read(min(uint2(v_47), v_49), v_48);
+      float const z = ((*tint_module_vars.g).res.w / max(d, 0.00000010000000116861f));
+      bool v_50 = false;
+      if ((d > 0.0f)) {
+        v_50 = (c.w > (z + ((0.01999999955296516418f * z) * 0.10000000149011611938f)));
+      } else {
+        v_50 = false;
+      }
+      bool v_51 = false;
+      if (v_50) {
+        v_51 = ((c.w - z) < max(((t - pt) * 2.20000004768371582031f), 1.5f));
+      } else {
+        v_51 = false;
+      }
+      if (v_51) {
+        float const v_52 = clamp(((max(abs(nd.x), abs(nd.y)) - 0.77999997138977050781f) / 0.21000003814697265625f), 0.0f, 1.0f);
+        float const e = (1.0f - (v_52 * (v_52 * (3.0f - (2.0f * v_52)))));
+        float4x4 const v_53 = (*tint_module_vars.g).pvp;
+        float4 const pc = (v_53 * float4(q, 1.0f));
+        if ((pc.w <= 0.5f)) {
+          break;
+        }
+        float2 const pu = (((pc.xy / pc.w) * float2(0.5f, -0.5f)) + 0.5f);
+        float2 const margin9 = min(pu, (float2(1.0f) - pu));
+        float const v_54 = clamp(((min(margin9.x, margin9.y) - 0.00200000009499490261f) / 0.05000000074505805969f), 0.0f, 1.0f);
+        float const safe9 = (v_54 * (v_54 * (3.0f - (2.0f * v_54))));
+        if ((safe9 <= 0.0f)) {
+          break;
+        }
+        float const v_55 = clamp(((((c.w - z) / max(((t - pt) * 2.20000004768371582031f), 1.5f)) - 0.5f) / 0.5f), 0.0f, 1.0f);
+        float const depth9 = (1.0f - (v_55 * (v_55 * (3.0f - (2.0f * v_55)))));
+        return float4(min(tint_module_vars.hist.sample(tint_module_vars.ls, pu, level(0.0f)).xyz, float3(12.0f)), ((e * safe9) * depth9));
+      }
+      pt = t;
+      t = (t * 1.32000005245208740234f);
+      {
+        i = as_type<int>((as_type<uint>(i) + 1u));
+      }
+    }
+  }
+  return float4(0.0f);
+}
+
+float3 bounce(float3 p, float3 n, tint_module_vars_struct tint_module_vars) {
+  float3 const u = ((((p + ((n * (*tint_module_vars.g).vol.w) * 0.75f)) - (*tint_module_vars.g).vol.xyz) / (*tint_module_vars.g).vol.w) / float3(48.0f, 20.0f, 48.0f));
+  float3 const e = min(u, (1.0f - u));
+  float const v_56 = clamp(((min(e.x, min((e.y * 0.60000002384185791016f), e.z)) - 0.0f) / 0.10000000149011611938f), 0.0f, 1.0f);
+  float const f = (v_56 * (v_56 * (3.0f - (2.0f * v_56))));
+  if ((f <= 0.0f)) {
+    return float3(0.0f);
+  }
+  float4 const w = float4(1.0f, n);
+  float const v_57 = dot(tint_module_vars.vr.sample(tint_module_vars.ls, u, level(0.0f)), w);
+  float const v_58 = dot(tint_module_vars.vg.sample(tint_module_vars.ls, u, level(0.0f)), w);
+  return (max(float3(v_57, v_58, dot(tint_module_vars.vb.sample(tint_module_vars.ls, u, level(0.0f)), w)), float3(0.0f)) * f);
+}
+
+float touch(float3 p, float3 n, float z, float j, tint_module_vars_struct tint_module_vars) {
+  float const len = clamp((z * 0.01400000043213367462f), 0.34999999403953552246f, 9.0f);
+  float3 const o = (p + ((n * z) * 0.00109999999403953552f));
+  {
+    int i = 0;
+    while(true) {
+      if ((i < 8)) {
+      } else {
+        break;
+      }
+      float const t = (((float(i) + 0.34999999403953552246f) + (j * 0.64999997615814208984f)) / 8.0f);
+      float3 const q = (o + ((((*tint_module_vars.g).sun.xyz * len) * t) * t));
+      float4x4 const v_59 = (*tint_module_vars.g).vp;
+      float4 const c = (v_59 * float4(q, 1.0f));
+      if ((c.w <= 0.40000000596046447754f)) {
+        break;
+      }
+      float2 const nd = (c.xy / c.w);
+      if (any((abs(nd) > float2(0.99800002574920654297f)))) {
+        break;
+      }
+      int2 const v_60 = tint_v2f32_to_v2i32((((nd * float2(0.5f, -0.5f)) + 0.5f) * (*tint_module_vars.g).res.xy));
+      uint const v_61 = min(0u, (tint_module_vars.dt.get_num_mip_levels() - 1u));
+      uint2 const v_62 = (uint2(tint_module_vars.dt.get_width(v_61), tint_module_vars.dt.get_height(v_61)) - uint2(1u));
+      float const d = tint_module_vars.dt.read(min(uint2(v_60), v_62), v_61);
+      float const gap = (c.w - ((*tint_module_vars.g).res.w / max(d, 0.00000010000000116861f)));
+      bool v_63 = false;
+      if ((d > 0.0f)) {
+        v_63 = (gap > (z * 0.00089999998454004526f));
+      } else {
+        v_63 = false;
+      }
+      bool v_64 = false;
+      if (v_63) {
+        v_64 = (gap < (len * 0.55000001192092895508f));
+      } else {
+        v_64 = false;
+      }
+      if (v_64) {
+        float const v_65 = clamp(((t - 0.55000001192092895508f) / 0.44999998807907104492f), 0.0f, 1.0f);
+        return (1.0f - ((v_65 * (v_65 * (3.0f - (2.0f * v_65)))) * 0.80000001192092895508f));
+      }
+      {
+        i = as_type<int>((as_type<uint>(i) + 1u));
+      }
+    }
+  }
+  return 0.0f;
+}
+
+float rainExposure(float3 p, tint_module_vars_struct tint_module_vars) {
+  return shadowTap9(p, min(0.00020999999833293259f, (((2.0f * (*tint_module_vars.g).jit.z) / 3072.0f) / 18000.0f)), tint_module_vars);
+}
+
+float downpour(float3 o, float3 d, float T, tint_module_vars_struct tint_module_vars) {
+  float s = 0.0f;
+  float const flat0 = length(d.xz);
+  if ((flat0 < 0.18000000715255737305f)) {
+    return 0.0f;
+  }
+  float const a = atan2(d.x, d.z);
+  float const t0 = (*tint_module_vars.g).eye.w;
+  {
+    int i = 0;
+    while(true) {
+      if ((i < 6)) {
+      } else {
+        break;
+      }
+      float const D = (3.20000004768371582031f * powr(1.89999997615814208984f, float(i)));
+      float const t = (D / flat0);
+      if ((t > T)) {
+        break;
+      }
+      float3 const p = (o + (d * t));
+      float const y = (p.y + (t0 * (8.5f + (float(i) * 0.30000001192092895508f))));
+      float const wd = (0.12999999523162841797f + (D * 0.01600000075995922089f));
+      float const x = ((((a * D) + (p.y * 0.07000000029802322388f)) / wd) + (float(i) * 17.299999237060546875f));
+      float const ci = floor(x);
+      float const r = hash(((ci * 1.37000000476837158203f) + (float(i) * 5.09999990463256835938f)));
+      float const len = ((1.5f + (D * 0.05000000074505805969f)) + (1.60000002384185791016f * r));
+      float const yy = ((y / len) + (r * 31.0f));
+      float2 const v_66 = float2(ci, floor(yy));
+      float const hh = hash2((v_66 + (float(i) * 3.0f)));
+      if ((hh < 0.41999998688697814941f)) {
+        {
+          i = as_type<int>((as_type<uint>(i) + 1u));
+        }
+        continue;
+      }
+      float const fy = fract(yy);
+      float const fx = (((fract(x) - 0.5f) - ((hash((hh * 17.0f)) - 0.5f) * 0.60000002384185791016f)) * wd);
+      float const px = (((t * length((*tint_module_vars.g).up.xyz)) * 2.0f) / (*tint_module_vars.g).res.y);
+      float const hw = max((0.00449999980628490448f + (0.00060000002849847078f * D)), (px * 0.55000001192092895508f));
+      if ((abs(fx) > (hw * 2.5f))) {
+        {
+          i = as_type<int>((as_type<uint>(i) + 1u));
+        }
+        continue;
+      }
+      float const v_67 = s;
+      float const v_68 = clamp(((fy - 0.0f) / 0.34999999403953552246f), 0.0f, 1.0f);
+      float const v_69 = clamp(((fy - 1.0f) / -0.39999997615814208984f), 0.0f, 1.0f);
+      float const v_70 = (((((exp(((-(fx) * fx) / (hw * hw))) * (v_68 * (v_68 * (3.0f - (2.0f * v_68))))) * (v_69 * (v_69 * (3.0f - (2.0f * v_69))))) * (0.34999999403953552246f + (0.64999997615814208984f * hash((hh * 7.0f))))) * min(((0.00449999980628490448f / hw) * 2.20000004768371582031f), 1.0f)) * exp((-(D) * 0.01200000010430812836f)));
+      s = (v_67 + (v_70 * rainExposure(p, tint_module_vars)));
+      {
+        i = as_type<int>((as_type<uint>(i) + 1u));
+      }
+    }
+  }
+  float const v_71 = clamp(((flat0 - 0.18000000715255737305f) / 0.26999998092651367188f), 0.0f, 1.0f);
+  return (s * (v_71 * (v_71 * (3.0f - (2.0f * v_71)))));
+}
+
+float4 fs_inner(V v, tint_module_vars_struct tint_module_vars) {
+  tint_array_lengths_struct const v_72 = tint_array_lengths_struct{.tint_array_length_0_2=((*tint_module_vars.tint_immediate_data).tint_storage_buffer_sizes[2u] / 16u), .tint_array_length_0_1=((*tint_module_vars.tint_immediate_data).tint_storage_buffer_sizes[1u] / 48u)};
+  int2 const c = tint_v2f32_to_v2i32(v.p.xy);
+  uint const v_73 = min(0u, (tint_module_vars.dt.get_num_mip_levels() - 1u));
+  uint2 const v_74 = (uint2(tint_module_vars.dt.get_width(v_73), tint_module_vars.dt.get_height(v_73)) - uint2(1u));
+  float const d = tint_module_vars.dt.read(min(uint2(c), v_74), v_73);
+  float3 const ray = rayAt(v.uv, tint_module_vars);
+  float3 const dir = normalize(ray);
+  float const j = ign(v.p.xy, tint_module_vars);
+  float3 col = float3(0.0f);
+  float T = 9000.0f;
+  float3 const o = (*tint_module_vars.g).eye.xyz;
+  if ((d <= 0.0f)) {
+    col = sky(dir, tint_module_vars);
+  } else {
+    float3 const p = (o + (ray * ((*tint_module_vars.g).res.w / d)));
+    T = length((p - o));
+    uint const v_75 = min(0u, (tint_module_vars.ga.get_num_mip_levels() - 1u));
+    uint2 const v_76 = (uint2(tint_module_vars.ga.get_width(v_75), tint_module_vars.ga.get_height(v_75)) - uint2(1u));
+    float4 const A = tint_module_vars.ga.read(min(uint2(c), v_76), v_75);
+    uint const v_77 = min(0u, (tint_module_vars.gn.get_num_mip_levels() - 1u));
+    uint2 const v_78 = (uint2(tint_module_vars.gn.get_width(v_77), tint_module_vars.gn.get_height(v_77)) - uint2(1u));
+    float4 const N = tint_module_vars.gn.read(min(uint2(c), v_78), v_77);
+    uint const v_79 = min(0u, (tint_module_vars.ge.get_num_mip_levels() - 1u));
+    uint2 const v_80 = (uint2(tint_module_vars.ge.get_width(v_79), tint_module_vars.ge.get_height(v_79)) - uint2(1u));
+    float4 const E = tint_module_vars.ge.read(min(uint2(c), v_80), v_79);
+    float3 n = normalize(N.xyz);
+    float rough = N.w;
+    float const v_81 = E.w;
+    uint const v_82 = min(0u, (tint_module_vars.ao.get_num_mip_levels() - 1u));
+    uint2 const v_83 = (uint2(tint_module_vars.ao.get_width(v_82), tint_module_vars.ao.get_height(v_82)) - uint2(1u));
+    float const occ = tint_module_vars.ao.read(min(uint2(c), v_83), v_82).x;
+    float3 const V_1 = -(dir);
+    float3 alb = (A.xyz * (1.0f - v_81));
+    float3 const f0 = mix(float3(0.03999999910593032837f), (A.xyz * 1.39999997615814208984f), v_81);
+    uint const m = tint_f32_to_u32(((A.w * 16.0f) + 0.5f));
+    bool v_84 = false;
+    if (((*tint_module_vars.g).ship.w > 0.00999999977648258209f)) {
+      v_84 = (m != 16u);
+    } else {
+      v_84 = false;
+    }
+    bool v_85 = false;
+    if (v_84) {
+      v_85 = (m != 6u);
+    } else {
+      v_85 = false;
+    }
+    bool v_86 = false;
+    if (v_85) {
+      v_86 = (m != 7u);
+    } else {
+      v_86 = false;
+    }
+    bool v_87 = false;
+    if (v_86) {
+      v_87 = (m != 8u);
+    } else {
+      v_87 = false;
+    }
+    bool v_88 = false;
+    if (v_87) {
+      v_88 = (m != 10u);
+    } else {
+      v_88 = false;
+    }
+    bool v_89 = false;
+    if (v_88) {
+      v_89 = (m != 14u);
+    } else {
+      v_89 = false;
+    }
+    if (v_89) {
+      float3 const gn0 = n;
+      float const v_90 = clamp(((n.y - 0.55000001192092895508f) / 0.37999999523162841797f), 0.0f, 1.0f);
+      float const up = (v_90 * (v_90 * (3.0f - (2.0f * v_90))));
+      float3 const v_91 = (p + (n * 0.18000000715255737305f));
+      float3 const q0 = (v_91 + float3(((j - 0.5f) * 0.69999998807907104492f), 0.11999999731779098511f, ((fract((j * 7.30000019073486328125f)) - 0.5f) * 0.69999998807907104492f)));
+      float const v_92 = (*tint_module_vars.g).ship.w;
+      float const bare = (v_92 * rainExposure(q0, tint_module_vars));
+      float const dist = length((p - o));
+      float const v_93 = clamp(((dist - 60.0f) / 200.0f), 0.0f, 1.0f);
+      float const near = (1.0f - (v_93 * (v_93 * (3.0f - (2.0f * v_93)))));
+      bool v_94 = false;
+      if ((up > 0.0f)) {
+        v_94 = (bare > 0.00999999977648258209f);
+      } else {
+        v_94 = false;
+      }
+      if (v_94) {
+        float3 const v_95 = float3((p.x / 19.0f), 0.31000000238418579102f, (p.z / 47.0f));
+        float4 const a0 = tint_module_vars.nt.sample(tint_module_vars.ns, v_95, level(0.0f));
+        float3 const v_96 = float3((p.x / 4.09999990463256835938f), 0.69999998807907104492f, (p.z / 6.69999980926513671875f));
+        float4 const a1 = tint_module_vars.nt.sample(tint_module_vars.ns, v_96, level(0.0f));
+        float const hard = select(1.0f, 0.34999999403953552246f, (m == 12u));
+        float const film = ((up * bare) * hard);
+        float const v_97 = clamp((((((a0.x * 0.44999998807907104492f) + (a0.y * 0.20000000298023223877f)) + (a1.x * 0.34999999403953552246f)) - 0.43999999761581420898f) / 0.13999998569488525391f), 0.0f, 1.0f);
+        float const v_98 = clamp(((gn0.y - 0.93000000715255737305f) / 0.06499999761581420898f), 0.0f, 1.0f);
+        float const pud = (mix(0.25f, (v_97 * (v_97 * (3.0f - (2.0f * v_97)))), near) * (v_98 * (v_98 * (3.0f - (2.0f * v_98)))));
+        if ((m != 11u)) {
+          alb = (alb * mix(1.0f, mix(0.66000002622604370117f, 0.46000000834465026855f, pud), film));
+          rough = min(rough, mix(rough, mix((0.36000001430511474609f - (0.11999999731779098511f * a1.y)), 0.05999999865889549255f, pud), film));
+          n = normalize(mix(n, float3(0.0f, 1.0f, 0.0f), ((pud * film) * 0.85000002384185791016f)));
+        }
+        if ((dist < 34.0f)) {
+          float2 rn = float2(0.0f);
+          {
+            int i = 0;
+            while(true) {
+              if ((i < 2)) {
+              } else {
+                break;
+              }
+              float const z = (0.55000001192092895508f + (0.31999999284744262695f * float(i)));
+              float2 const g0 = ((p.xz / z) + (float(i) * 7.30000019073486328125f));
+              float2 const gi = floor(g0);
+              float const hh = hash2((gi + (3.09999990463256835938f * float(i))));
+              float const t = fract((((*tint_module_vars.g).eye.w * (1.10000002384185791016f + (0.5f * hh))) + (hh * 9.0f)));
+              float const v_99 = hash((hh * 13.0f));
+              float2 const c0 = (((fract(g0) - 0.5f) - ((float2(v_99, hash((hh * 29.0f))) - 0.5f) * 0.5f)) * z);
+              float const l = length(c0);
+              float const rr = ((t * z) * 0.41999998688697814941f);
+              rn = (rn + ((((c0 / max(l, 0.00400000018998980522f)) * exp(-(powr(((l - rr) / 0.02199999988079071045f), 2.0f)))) * (1.0f - t)) * (1.0f - t)));
+              {
+                i = as_type<int>((as_type<uint>(i) + 1u));
+              }
+            }
+          }
+          float3 const v_100 = n;
+          float const v_101 = clamp(((dist - 12.0f) / 22.0f), 0.0f, 1.0f);
+          n = normalize((v_100 + (((float3(rn.x, 0.0f, rn.y) * 0.5f) * (1.0f - (v_101 * (v_101 * (3.0f - (2.0f * v_101)))))) * film)));
+        }
+      }
+      bool v_102 = false;
+      if ((up < 1.0f)) {
+        v_102 = (m != 11u);
+      } else {
+        v_102 = false;
+      }
+      if (v_102) {
+        float const v_103 = clamp((((n.y + 0.25f) - -0.20000000298023223877f) / 0.5f), 0.0f, 1.0f);
+        float const k = (((*tint_module_vars.g).ship.w * (1.0f - up)) * (v_103 * (v_103 * (3.0f - (2.0f * v_103)))));
+        float3 const v_104 = float3((p.x / 5.30000019073486328125f), (p.y / 61.0f), (p.z / 5.30000019073486328125f));
+        float4 const run = tint_module_vars.nt.sample(tint_module_vars.ns, v_104, level(0.0f));
+        float const v_105 = clamp(((run.x - 0.36000001430511474609f) / 0.25999999046325683594f), 0.0f, 1.0f);
+        alb = (alb * (1.0f - ((0.30000001192092895508f * k) * (v_105 * (v_105 * (3.0f - (2.0f * v_105)))))));
+        rough = mix(rough, min(rough, 0.5f), (k * 0.60000002384185791016f));
+      }
+    }
+    float const v_106 = clamp(((rough - 0.125f) / 0.08499999344348907471f), 0.0f, 1.0f);
+    bool v_107 = false;
+    if ((m == 2u)) {
+      v_107 = true;
+    } else {
+      v_107 = (m == 9u);
+    }
+    bool v_108 = false;
+    if (v_107) {
+      v_108 = (abs(n.y) < 0.34999999403953552246f);
+    } else {
+      v_108 = false;
+    }
+    float const paneReflect9 = select(0.0f, (1.0f - (v_106 * (v_106 * (3.0f - (2.0f * v_106))))), v_108);
+    float3 const glassF9 = mix(f0, float3(0.06400000303983688354f, 0.06899999827146530151f, 0.07599999755620956421f), paneReflect9);
+    float3 const v_109 = (max(float3((1.0f - rough)), glassF9) - glassF9);
+    float3 const fr = (glassF9 + (v_109 * powr((1.0f - max(dot(n, V_1), 0.0f)), 5.0f)));
+    float const nl = max(dot(n, (*tint_module_vars.g).sun.xyz), 0.0f);
+    float const v_110 = shadow(p, n, j, (m == 16u), tint_module_vars);
+    bool v_111 = false;
+    if ((nl > 0.0f)) {
+      v_111 = true;
+    } else {
+      v_111 = (m == 6u);
+    }
+    bool v_112 = false;
+    if (v_111) {
+      v_112 = true;
+    } else {
+      v_112 = (m == 15u);
+    }
+    float s = select(0.0f, v_110, v_112);
+    bool v_113 = false;
+    if (((*tint_module_vars.g).tex.w > 0.0f)) {
+      v_113 = (s > 0.00999999977648258209f);
+    } else {
+      v_113 = false;
+    }
+    bool v_114 = false;
+    if (v_113) {
+      v_114 = (nl > 0.01999999955296516418f);
+    } else {
+      v_114 = false;
+    }
+    bool v_115 = false;
+    if (v_114) {
+      v_115 = (m != 15u);
+    } else {
+      v_115 = false;
+    }
+    bool v_116 = false;
+    if (v_115) {
+      v_116 = (T < 420.0f);
+    } else {
+      v_116 = false;
+    }
+    if (v_116) {
+      float const v_117 = s;
+      float const v_118 = touch(p, n, ((*tint_module_vars.g).res.w / d), j, tint_module_vars);
+      float const v_119 = clamp(((T - 420.0f) / -220.0f), 0.0f, 1.0f);
+      s = (v_117 * (1.0f - (v_118 * (v_119 * (v_119 * (3.0f - (2.0f * v_119)))))));
+    }
+    float3 const sun = ((*tint_module_vars.g).sunc.xyz * (*tint_module_vars.g).sun.w);
+    float3 const v_120 = col;
+    bool v_121 = false;
+    if ((m == 8u)) {
+      v_121 = true;
+    } else {
+      v_121 = (m == 6u);
+    }
+    float3 const v_122 = ((alb / 3.14159989356994628906f) * (nl + select(0.0f, 0.11999999731779098511f, v_121)));
+    float3 const v_123 = ((v_122 + ((fr * ggx(n, V_1, (*tint_module_vars.g).sun.xyz, rough)) * nl)) * sun);
+    float const v_124 = clamp(((nl - 0.02999999932944774628f) / 0.27000001072883605957f), 0.0f, 1.0f);
+    col = (v_120 + ((v_123 * s) * select(1.0f, (v_124 * (v_124 * (3.0f - (2.0f * v_124)))), (m == 12u))));
+    bool v_125 = false;
+    if ((m == 15u)) {
+      v_125 = (alb.y > alb.x);
+    } else {
+      v_125 = false;
+    }
+    bool v_126 = false;
+    if (v_125) {
+      v_126 = (alb.y > alb.z);
+    } else {
+      v_126 = false;
+    }
+    bool v_127 = false;
+    if (v_126) {
+      v_127 = ((*tint_module_vars.g).sun.w > 0.00999999977648258209f);
+    } else {
+      v_127 = false;
+    }
+    if (v_127) {
+      float const through = max(-(dot(n, (*tint_module_vars.g).sun.xyz)), 0.0f);
+      float const backlit = max(dot(dir, (*tint_module_vars.g).sun.xyz), 0.0f);
+      float const scatter = (through * (0.31999999284744262695f + (((0.57999998331069946289f * backlit) * backlit) * backlit)));
+      col = (col + ((((((alb * float3(1.10000002384185791016f, 1.0f, 0.61000001430511474609f)) * scatter) * sun) * s) * occ) / 3.14159989356994628906f));
+    }
+    float3 const hemi = (mix(float3(0.05499999970197677612f, 0.06599999964237213135f, 0.07000000029802322388f), float3(0.11500000208616256714f, 0.18500000238418579102f, 0.21500000357627868652f), ((n.y * 0.5f) + 0.5f)) * (*tint_module_vars.g).sunc.w);
+    if (((*tint_module_vars.g).art.x > 0.5f)) {
+      float3 const v_128 = col;
+      float3 const v_129 = alb;
+      float3 const v_130 = mix(float3(0.01600000075995922089f, 0.03400000184774398804f, 0.07199999690055847168f), float3(0.03400000184774398804f, 0.07800000160932540894f, 0.17000000178813934326f), ((n.y * 0.5f) + 0.5f));
+      float3 const v_131 = mix(float3(0.07599999755620956421f, 0.06700000166893005371f, 0.05700000002980232239f), float3(0.06700000166893005371f, 0.09499999880790710449f, 0.13099999725818634033f), ((n.y * 0.5f) + 0.5f));
+      float3 const v_132 = (v_129 * mix(v_130, v_131, day(tint_module_vars)));
+      col = (v_128 + (((v_132 * (*tint_module_vars.g).sunc.w) * occ) * 1.70000004768371582031f));
+      float const nt = (1.0f - day(tint_module_vars));
+      col = mix(col, (dot(col, float3(0.25f, 0.60000002384185791016f, 0.15000000596046447754f)) * float3(0.56000000238418579102f, 0.89999997615814208984f, 1.62000000476837158203f)), (nt * 0.80000001192092895508f));
+    } else {
+      float3 const v_133 = col;
+      float3 const v_134 = alb;
+      col = (v_133 + (((v_134 * cool(hemi, tint_module_vars)) * occ) * 1.70000004768371582031f));
+    }
+    if (((*tint_module_vars.g).tex.w > 0.0f)) {
+      float3 const v_135 = col;
+      float3 const v_136 = (alb / 3.14159989356994628906f);
+      float3 const v_137 = ((v_136 * bounce(p, n, tint_module_vars)) * sun);
+      col = (v_135 + (((v_137 * (*tint_module_vars.g).tex.w) * 2.29999995231628417969f) * mix(occ, 1.0f, 0.18999999761581420898f)));
+    }
+    float pl = 0.0f;
+    {
+      uint2 tint_loop_idx = uint2(4294967295u);
+      uint i = tint_f32_to_u32((*tint_module_vars.g).misc.y);
+      while(true) {
+        if (all((tint_loop_idx == uint2(0u)))) {
+          break;
+        }
+        if ((i < v_72.tint_array_length_0_2)) {
+        } else {
+          break;
+        }
+        float4 const P = (*tint_module_vars.pillars)[min(i, (v_72.tint_array_length_0_2 - 1u))];
+        float2 const q = (P.xz - p.xz);
+        float const h = max(length(q), 6.0f);
+        float const k = ((max(dot(n.xz, (q / h)), 0.0f) * 1.20000004768371582031f) + (max(n.y, 0.0f) * 0.55000001192092895508f));
+        if ((k <= 0.0f)) {
+          {
+            uint const tint_low_inc_1 = (tint_loop_idx.x - 1u);
+            tint_loop_idx.x = tint_low_inc_1;
+            uint const tint_carry_1 = uint((tint_low_inc_1 == 4294967295u));
+            tint_loop_idx.y = (tint_loop_idx.y - tint_carry_1);
+            i = (i + 1u);
+          }
+          continue;
+        }
+        float const v_138 = pl;
+        pl = (v_138 + ((((k / (h + 14.0f)) * P.w) * blocked(p, P.xz, tint_module_vars)) * exp((-(h) * 0.00060000002849847078f))));
+        {
+          uint const tint_low_inc_1 = (tint_loop_idx.x - 1u);
+          tint_loop_idx.x = tint_low_inc_1;
+          uint const tint_carry_1 = uint((tint_low_inc_1 == 4294967295u));
+          tint_loop_idx.y = (tint_loop_idx.y - tint_carry_1);
+          i = (i + 1u);
+        }
+      }
+    }
+    col = (col + (((((alb * float3(0.69999998807907104492f, 0.89999997615814208984f, 1.0f)) * pl) * (*tint_module_vars.g).pil.x) * 5.19999980926513671875f) * (0.34999999403953552246f + (0.64999997615814208984f * occ))));
+    {
+      uint2 tint_loop_idx = uint2(4294967295u);
+      uint i = select(0u, (max(4u, tint_f32_to_u32((*tint_module_vars.g).misc.x)) - 4u), (m == 16u));
+      while(true) {
+        if (all((tint_loop_idx == uint2(0u)))) {
+          break;
+        }
+        uint const v_139 = i;
+        if ((v_139 < tint_f32_to_u32((*tint_module_vars.g).misc.x))) {
+        } else {
+          break;
+        }
+        L const l = (*tint_module_vars.lights)[min(i, (v_72.tint_array_length_0_1 - 1u))];
+        float3 const q = (l.p.xyz - p);
+        float const r2 = dot(q, q);
+        if ((r2 > (l.p.w * l.p.w))) {
+          {
+            uint const tint_low_inc_2 = (tint_loop_idx.x - 1u);
+            tint_loop_idx.x = tint_low_inc_2;
+            uint const tint_carry_2 = uint((tint_low_inc_2 == 4294967295u));
+            tint_loop_idx.y = (tint_loop_idx.y - tint_carry_2);
+            i = (i + 1u);
+          }
+          continue;
+        }
+        float const r = sqrt(r2);
+        float3 const u = (q / r);
+        float const v_140 = clamp(((dot(-(u), l.d.xyz) - l.d.w) / (min((l.d.w + 0.34999999403953552246f), 1.0f) - l.d.w)), 0.0f, 1.0f);
+        float const cone = (v_140 * (v_140 * (3.0f - (2.0f * v_140))));
+        float const w = (1.0f - (r2 / (l.p.w * l.p.w)));
+        float const nn = max(dot(n, u), 0.0f);
+        float3 const v_141 = col;
+        float3 const v_142 = (alb / 3.14159989356994628906f);
+        col = (v_141 + ((((((((v_142 + (fr * ggx(n, V_1, u, max(rough, 0.11999999731779098511f)))) * nn) * l.c.xyz) * cone) * w) * w) / (r2 + l.c.w)) * (0.40000000596046447754f + (0.60000002384185791016f * occ))));
+        {
+          uint const tint_low_inc_2 = (tint_loop_idx.x - 1u);
+          tint_loop_idx.x = tint_low_inc_2;
+          uint const tint_carry_2 = uint((tint_low_inc_2 == 4294967295u));
+          tint_loop_idx.y = (tint_loop_idx.y - tint_carry_2);
+          i = (i + 1u);
+        }
+      }
+    }
+    bool v_143 = false;
+    if ((p.y < -80.0f)) {
+      v_143 = (p.z < 3080.0f);
+    } else {
+      v_143 = false;
+    }
+    bool v_144 = false;
+    if (v_143) {
+      v_144 = (p.x < -300.0f);
+    } else {
+      v_144 = false;
+    }
+    bool v_145 = false;
+    if (v_144) {
+      v_145 = (p.x > -4700.0f);
+    } else {
+      v_145 = false;
+    }
+    if (v_145) {
+      float const v_146 = clamp(((p.z - 2200.0f) / 660.0f), 0.0f, 1.0f);
+      float const mouth = (v_146 * (v_146 * (3.0f - (2.0f * v_146))));
+      float const v_147 = clamp(((p.z - 2880.0f) / 200.0f), 0.0f, 1.0f);
+      float const v_148 = clamp(((p.y - -216.0f) / 136.0f), 0.0f, 1.0f);
+      float const under = ((1.0f - (v_147 * (v_147 * (3.0f - (2.0f * v_147))))) * (1.0f - (v_148 * (v_148 * (3.0f - (2.0f * v_148))))));
+      float3 const scatter = mix(float3(0.03400000184774398804f, 0.08200000226497650146f, 0.1319999992847442627f), float3(0.15999999642372131348f, 0.10899999737739562988f, 0.07400000095367431641f), mouth);
+      col = (col + ((((under * occ) * scatter) * alb) * (0.60000002384185791016f + (0.44999998807907104492f * max(n.y, 0.0f)))));
+      float const v_149 = clamp(((T - 65.0f) / 615.0f), 0.0f, 1.0f);
+      float const veil = (((under * (v_149 * (v_149 * (3.0f - (2.0f * v_149))))) * (0.23999999463558197021f + (0.31999999284744262695f * mouth))) * (0.40000000596046447754f + (0.60000002384185791016f * day(tint_module_vars))));
+      col = mix(col, (scatter * 0.61000001430511474609f), veil);
+    }
+    bool v_150 = false;
+    if ((rough < 0.46999999880790710449f)) {
+      v_150 = (m != 6u);
+    } else {
+      v_150 = false;
+    }
+    if (v_150) {
+      float3 const v_151 = n;
+      float const v_152 = hash((j + 0.10000000149011611938f));
+      float const v_153 = hash((j + 0.40000000596046447754f));
+      float3 const v_154 = (float3(v_152, v_153, hash((j + 0.69999998807907104492f))) - 0.5f);
+      float3 const rr = normalize(reflect(dir, normalize((v_151 + (((v_154 * rough) * rough) * 0.89999997615814208984f)))));
+      float3 const R = float3(rr.x, abs(rr.y), rr.z);
+      float3 e = sky(R, tint_module_vars);
+      bool v_155 = false;
+      if ((m != 16u)) {
+        v_155 = (rough < 0.25f);
+      } else {
+        v_155 = false;
+      }
+      if (v_155) {
+        float3 const v_156 = e;
+        float3 const v_157 = core(p, R, 2500.0f, 0.0f, v_72, tint_module_vars);
+        e = (v_156 + (v_157 * (1.0f - (rough * 0.89999997615814208984f))));
+      }
+      float const v_158 = clamp(((p.z - 2430.0f) / 550.0f), 0.0f, 1.0f);
+      bool v_159 = false;
+      if ((m == 11u)) {
+        v_159 = (p.y < -260.0f);
+      } else {
+        v_159 = false;
+      }
+      bool v_160 = false;
+      if (v_159) {
+        v_160 = (p.x < 0.0f);
+      } else {
+        v_160 = false;
+      }
+      float const shelter = select(0.0f, (1.0f - (v_158 * (v_158 * (3.0f - (2.0f * v_158))))), v_160);
+      e = mix(e, (float3(0.03400000184774398804f, 0.07500000298023223877f, 0.11200000345706939697f) * (*tint_module_vars.g).sunc.w), (shelter * 0.93999999761581420898f));
+      if ((m == 16u)) {
+        float3 const fill9 = (float3(0.12999999523162841797f, 0.10599999874830245972f, 0.07500000298023223877f) * (0.56000000238418579102f + (0.36000001430511474609f * (*tint_module_vars.g).sunc.w)));
+        e = mix(e, (fill9 * (0.51999998092651367188f + (0.47999998927116394043f * occ))), 0.86000001430511474609f);
+      }
+      bool v_161 = false;
+      if ((m != 16u)) {
+        v_161 = (rr.y < 0.0f);
+      } else {
+        v_161 = false;
+      }
+      if (v_161) {
+        float3 const v_162 = mix(float3(0.01899999938905239105f, 0.02400000020861625671f, 0.02899999916553497314f), float3(0.11200000345706939697f, 0.10400000214576721191f, 0.09300000220537185669f), day(tint_module_vars));
+        float3 const streetB = (v_162 * (*tint_module_vars.g).sunc.w);
+        float const v_163 = clamp(((-(rr.y) - 0.0f) / 0.38999998569488525391f), 0.0f, 1.0f);
+        e = mix(e, (streetB * (0.50999999046325683594f + (0.49000000953674316406f * occ))), (v_163 * (v_163 * (3.0f - (2.0f * v_163)))));
+      }
+      float4 const h = mirror(p, rr, j, tint_module_vars);
+      e = mix(e, h.xyz, h.w);
+      float const v_164 = clamp(((rough - 0.34000000357627868652f) / 0.12999999523162841797f), 0.0f, 1.0f);
+      col = (col + (((e * fr) * mix(1.0f, occ, 0.60000002384185791016f)) * (1.0f - (v_164 * (v_164 * (3.0f - (2.0f * v_164)))))));
+    }
+    if (((*tint_module_vars.g).art.x > 0.5f)) {
+      col = haze(col, E.xyz, p, o, dir, T, tint_module_vars);
+    } else {
+      col = (col + (((E.xyz * (*tint_module_vars.g).look.x) * 0.0f) + E.xyz));
+    }
+  }
+  float2 const hs = float2(uint2(tint_module_vars.air.get_width(0u), tint_module_vars.air.get_height(0u)));
+  float2 const hp = ((v.uv * hs) - 0.5f);
+  float2 const hb = floor(hp);
+  float2 const hf = (hp - hb);
+  float const z = ((*tint_module_vars.g).res.w / max(d, 0.00000099999999747524f));
+  float4 sum = float4(0.0f);
+  float ws = 0.0f;
+  {
+    int i = 0;
+    while(true) {
+      if ((i < 4)) {
+      } else {
+        break;
+      }
+      int2 const q = int2((i & 1), (i >> 1u));
+      int2 const v_165 = as_type<int2>((as_type<uint2>(tint_v2f32_to_v2i32(hb)) + as_type<uint2>(q)));
+      int2 const h = min(max(v_165, int2(0)), as_type<int2>((as_type<uint2>(tint_v2f32_to_v2i32(hs)) - 1u)));
+      float const v_166 = (*tint_module_vars.g).res.w;
+      int2 const v_167 = min(as_type<int2>((as_type<uint2>(h) * 2u)), as_type<int2>((as_type<uint2>(tint_v2f32_to_v2i32((*tint_module_vars.g).res.xy)) - 1u)));
+      uint const v_168 = min(0u, (tint_module_vars.dt.get_num_mip_levels() - 1u));
+      uint2 const v_169 = (uint2(tint_module_vars.dt.get_width(v_168), tint_module_vars.dt.get_height(v_168)) - uint2(1u));
+      float const hz = (v_166 / max(tint_module_vars.dt.read(min(uint2(v_167), v_169), v_168), 0.00000099999999747524f));
+      float2 const b = mix((1.0f - hf), hf, float2(q));
+      float const w = (((b.x * b.y) + 0.00999999977648258209f) / (0.00300000002607703209f + (abs((hz - z)) / max(z, hz))));
+      float4 const v_170 = sum;
+      uint const v_171 = min(0u, (tint_module_vars.air.get_num_mip_levels() - 1u));
+      uint2 const v_172 = (uint2(tint_module_vars.air.get_width(v_171), tint_module_vars.air.get_height(v_171)) - uint2(1u));
+      sum = (v_170 + (tint_module_vars.air.read(min(uint2(h), v_172), v_171) * w));
+      ws = (ws + w);
+      {
+        i = as_type<int>((as_type<uint>(i) + 1u));
+      }
+    }
+  }
+  float4 const A2 = (sum / ws);
+  float3 const v_173 = ((col * A2.w) + A2.xyz);
+  col = (v_173 + core(o, dir, T, 1.0f, v_72, tint_module_vars));
+  if (((*tint_module_vars.g).ship.w > 0.00999999977648258209f)) {
+    float const v_174 = clamp(((T - 80.0f) / 1520.0f), 0.0f, 1.0f);
+    float const veil = ((0.75f * (*tint_module_vars.g).ship.w) * (v_174 * (v_174 * (3.0f - (2.0f * v_174)))));
+    col = mix(col, (dot(col, float3(0.25f, 0.60000002384185791016f, 0.15000000596046447754f)) * float3(0.92000001668930053711f, 1.0f, 1.07000005245208740234f)), veil);
+    float3 const v_175 = col;
+    float3 const v_176 = ((sky(float3(dir.x, 0.34999999403953552246f, dir.z), tint_module_vars) * 0.34000000357627868652f) + float3(0.00499999988824129105f));
+    float3 const v_177 = (v_176 * downpour(o, dir, T, tint_module_vars));
+    col = (v_175 + (v_177 * (*tint_module_vars.g).ship.w));
+  }
+  return float4(max(col, float3(0.0f)), 1.0f);
+}
+
+fragment fs_outputs dawn_entry_point_66696c653a2f2f2066696c653a2f2f(float4 V_p [[position]], fs_inputs inputs [[stage_in]], const constant G* g [[buffer(0)]], depth2d<float, access::sample> dt [[texture(0)]], texture2d<float, access::sample> ga [[texture(1)]], texture2d<float, access::sample> gn [[texture(2)]], texture2d<float, access::sample> ge [[texture(3)]], texture2d<float, access::sample> ao [[texture(4)]], depth2d_array<float, access::sample> sm [[texture(5)]], sampler sc [[sampler(0)]], texture3d<float, access::sample> nt [[texture(6)]], sampler ns [[sampler(1)]], const device array<L, 1>* lights [[buffer(1)]], const device array<float4, 1>* pillars [[buffer(2)]], texture2d<float, access::sample> hist [[texture(7)]], sampler ls [[sampler(2)]], texture2d<float, access::sample> air [[texture(8)]], texture3d<float, access::sample> vr [[texture(9)]], texture3d<float, access::sample> vg [[texture(10)]], texture3d<float, access::sample> vb [[texture(11)]], const constant tint_immediate_data_struct* tint_immediate_data [[buffer(30)]]) {
+  tint_module_vars_struct const tint_module_vars = tint_module_vars_struct{.g=g, .dt=dt, .ga=ga, .gn=gn, .ge=ge, .ao=ao, .sm=sm, .sc=sc, .nt=nt, .ns=ns, .lights=lights, .pillars=pillars, .hist=hist, .ls=ls, .air=air, .vr=vr, .vg=vg, .vb=vb, .tint_immediate_data=tint_immediate_data};
+  fs_outputs tint_wrapper_result = {};
+  tint_wrapper_result.tint_symbol = fs_inner(V{.p=V_p, .uv=inputs.V_uv}, tint_module_vars);
+  return tint_wrapper_result;
+}

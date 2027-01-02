@@ -1,0 +1,325 @@
+{
+  "id": "underworld",
+  "name": "Underworld",
+  "version": 1,
+  "rules": "_rules.json",
+  "matchTargets": [
+    "R020",
+    "R021",
+    "R024"
+  ],
+  "streetSections": [
+    "arterial",
+    "local",
+    "freight",
+    "arcade",
+    "nightLane",
+    "market",
+    "quay",
+    "gallery",
+    "stair",
+    "lift",
+    "ramp",
+    "waterGate"
+  ],
+  "legibility": {
+    "paths": [
+      "Cliff Foot Road",
+      "Mouth Road",
+      "Neon Mile",
+      "Basin Street",
+      "Harbor Ring",
+      "Pawnshop Road"
+    ],
+    "edges": [
+      "retained rock",
+      "basin",
+      "shaft rim"
+    ],
+    "nodes": [
+      "lift yard",
+      "ferry stair",
+      "Sump workshop",
+      "well court"
+    ],
+    "landmarks": [
+      "Lampenstadt sign canyon",
+      "Black Harbour gate",
+      "seven cisterns"
+    ]
+  },
+  "palette": [
+    "slate #273541",
+    "clay #825542",
+    "verdigris #227C79",
+    "neon coral #FC7358"
+  ],
+  "dryRoughness": [
+    0.28,
+    0.92
+  ],
+  "surreal": "R021 · Magritte daylight over local night at a well. R127 stair alignment can take precedence only outside the well view.",
+  "proposedRace": {
+    "stations": [
+      "Mouth Road",
+      "Foundation Road",
+      "Neon Mile",
+      "Basin Street"
+    ],
+    "targetKm": 2.9,
+    "section": "choose a continuous subpath, freight run, rising gallery and tight dock bends",
+    "state": "concept, route IDs and measured length due M1"
+  },
+  "subareas": [
+    {
+      "name": "Mouth",
+      "study": "R020",
+      "blockSpanM": [
+        84.0,
+        124.0
+      ],
+      "plotFrontM": [
+        12.0,
+        25.0
+      ],
+      "plotDepthM": [
+        20.0,
+        36.0
+      ],
+      "bayM": [
+        4.0,
+        6.0
+      ],
+      "setbackM": [
+        2.0,
+        8.0
+      ],
+      "floors": [
+        2.0,
+        6.0
+      ],
+      "grainAndPartyWall": "retain stone piers between cut bays",
+      "grammar": [
+        "cut",
+        "shed"
+      ],
+      "corner": "set repair stall behind corner",
+      "development": {
+        "original": "quarry",
+        "alteration": "lift yard for freight",
+        "replacement": "market occupies unused transfer hall"
+      },
+      "roofUses": [
+        "ducts",
+        "lift motor"
+      ],
+      "tenantAndResident": "mechanic and lift crew",
+      "day": "three blocks from dim gate to repair lane to canopy",
+      "night": "amber doors before neon"
+    },
+    {
+      "name": "Lampenstadt",
+      "study": "R024",
+      "blockSpanM": [
+        66.0,
+        92.0
+      ],
+      "plotFrontM": [
+        8.0,
+        28.0
+      ],
+      "plotDepthM": [
+        18.0,
+        32.0
+      ],
+      "bayM": [
+        3.0,
+        5.0
+      ],
+      "setbackM": [
+        0.0,
+        3.0
+      ],
+      "floors": [
+        9.0,
+        34.0
+      ],
+      "grainAndPartyWall": "stacked clubs and tower cores share fire stairs",
+      "grammar": [
+        "podium",
+        "linked",
+        "wedge"
+      ],
+      "corner": "light upper stair behind open corner",
+      "development": {
+        "original": "exchange",
+        "alteration": "upper clubs share gallery",
+        "replacement": "new tower skips ventilation cut"
+      },
+      "roofUses": [
+        "screened extract",
+        "antenna"
+      ],
+      "tenantAndResident": "late kitchens and night musicians",
+      "day": "cool bounce over shuttered booths",
+      "night": "vertical coral cuts, darker upper homes"
+    },
+    {
+      "name": "Black Harbour",
+      "study": "R021",
+      "blockSpanM": [
+        78.0,
+        118.0
+      ],
+      "plotFrontM": [
+        14.0,
+        38.0
+      ],
+      "plotDepthM": [
+        22.0,
+        48.0
+      ],
+      "bayM": [
+        4.0,
+        7.0
+      ],
+      "setbackM": [
+        2.0,
+        10.0
+      ],
+      "floors": [
+        2.0,
+        8.0
+      ],
+      "grainAndPartyWall": "party warehouses turn toward parallel quay and road",
+      "grammar": [
+        "shed",
+        "row",
+        "court"
+      ],
+      "corner": "stepped ferry threshold",
+      "development": {
+        "original": "boat sheds",
+        "alteration": "shared hoist court",
+        "replacement": "new ferry canopy follows tide line"
+      },
+      "roofUses": [
+        "winch",
+        "roof monitors"
+      ],
+      "tenantAndResident": "chandler and ferry hands",
+      "day": "side daylight catches tide steps",
+      "night": "blue dock line and warm counters"
+    },
+    {
+      "name": "Pillar settlements",
+      "study": "R023",
+      "blockSpanM": [
+        38.0,
+        84.0
+      ],
+      "plotFrontM": [
+        3.0,
+        10.0
+      ],
+      "plotDepthM": [
+        8.0,
+        19.0
+      ],
+      "bayM": [
+        1.8,
+        3.6
+      ],
+      "setbackM": [
+        0.0,
+        2.0
+      ],
+      "floors": [
+        1.0,
+        7.0
+      ],
+      "grainAndPartyWall": "role by access and load, one of lift, hung homes, utility court per pillar",
+      "grammar": [
+        "hung",
+        "cut",
+        "linked"
+      ],
+      "corner": "keep bearing visible",
+      "development": {
+        "original": "rock pier",
+        "alteration": "service collar",
+        "replacement": "braced dwellings added at rated collar only"
+      },
+      "roofUses": [
+        "water tank",
+        "gantry",
+        "stair hut"
+      ],
+      "tenantAndResident": "Sump pawn counter and riggers",
+      "day": "exposed anchor plates and repair lane",
+      "night": "amber ladder light, dim utility yards"
+    },
+    {
+      "name": "Seven wells",
+      "study": "R126",
+      "blockSpanM": [
+        42.0,
+        112.0
+      ],
+      "plotFrontM": [
+        6.0,
+        18.0
+      ],
+      "plotDepthM": [
+        10.0,
+        26.0
+      ],
+      "bayM": [
+        3.0,
+        6.0
+      ],
+      "setbackM": [
+        3.0,
+        12.0
+      ],
+      "floors": [
+        1.0,
+        5.0
+      ],
+      "grainAndPartyWall": "separate cistern roofs outside protected shafts",
+      "grammar": [
+        "cut",
+        "terrace"
+      ],
+      "corner": "frame rain chain at stair turn",
+      "development": {
+        "original": "catchment",
+        "alteration": "chain redirects runoff",
+        "replacement": "new gallery clears overflow route"
+      },
+      "roofUses": [
+        "cistern slab",
+        "grated hatch"
+      ],
+      "tenantAndResident": "pump keeper and filter workshop",
+      "day": "light cone and low reflected fill",
+      "night": "moon opening above lit water stair"
+    }
+  ],
+  "vertical": {
+    "floorY": -316,
+    "roof": "src/land.js caveAt(x,z).roof sampled at footprint extrema, roof vertices, edges and interior grid. Null outside cave rejects cave placement.",
+    "cap": "minimum sampled roof minus 5 m including plant. Reduce whole storeys or change family. Anchor hangers separately, outside routes.",
+    "wells": "CAVE.wells by source order. Preserve all seven voids through every LOD.",
+    "wellTreatments": [
+      "chain court",
+      "slotted cistern",
+      "paired rain stair",
+      "filter beds",
+      "collector bridge",
+      "wet stone oculus",
+      "narrow lift lantern"
+    ],
+    "lighting": "fade exterior over three Mouth blocks. Warm rock bounce at service edges, local mist at water only, preserve dark intervals. Recompute exposure bidirectionally."
+  }
+}

@@ -17,7 +17,12 @@ export const edgeN = x => side(E[0], x), edgeS = x => side(E[1], x), canyon = (x
 // the cave under White Gardens, and the wells that open into it
 const C = { x: -2525, z: 850 }, wave = (x, z) => 70 * Math.sin(x / 210 + 1.3 * Math.sin(z / 260)) + 40 * Math.sin(z / 140 + x / 330);
 export const CAVE = { floor: -316, wells: [[-2308, 2185, 92], [-1276, 1478, 78], [-3150, 2120, 84], [-3420, 1420, 72], [-1047, 2138, 66], [-1900, 2480, 60], [-1730, 1050, 58]], outline: null, dist: (x, z) => { const u = Math.max(Math.abs(x - C.x) - 1330, 0), v = Math.max(C.z - z, 0); return Math.hypot(u, v) - 505 + wave(x, z) * .5; } };
-export const inWell = (x, z, m = 0) => CAVE.wells.some(w => Math.hypot(w[0] - x, w[1] - z) < w[2] * .62 + m), caveAt = (x, z) => { if (x < -4700 || x > -300 || z < 150 || z > edgeN(x) + 40) return null; const d = CAVE.dist(x, z); if (d > 0) return null; const r = Math.min(1, -d / 420); return { floor: CAVE.floor, roof: CAVE.floor + 66 + 196 * Math.sqrt(r) + 14 * Math.sin(x / 90) * Math.sin(z / 75), lip: edgeN(x) }; };
+const mix=t=>t*t*(3-2*t);
+export function caveGround(x,z){
+  const t=Math.max(0,Math.min(1,(z-2960)/130));
+  return CAVE.floor+(-319.9-CAVE.floor)*mix(t);
+}
+export const inWell = (x, z, m = 0) => CAVE.wells.some(w => Math.hypot(w[0] - x, w[1] - z) < w[2] * .62 + m), caveAt = (x, z) => { if (x < -4700 || x > -300 || z < 150 || z > edgeN(x) + 40) return null; const d = CAVE.dist(x, z); if (d > 0) return null; const r = Math.min(1, -d / 420); return { floor: caveGround(x,z), roof: CAVE.floor + 66 + 196 * Math.sqrt(r) + 14 * Math.sin(x / 90) * Math.sin(z / 75), lip: edgeN(x) }; };
 export function height(x, z) { if (Math.abs(x) < 7500 && z > 2600 && z < 6000) { const n = edgeN(x), s = edgeS(x); if (z > n && z < s) return FLOOR; const h = raw(x, z); if (z <= n && z > n - 160) return Math.max(h, raw(x, n - 160) - 4); if (z >= s && z < s + 160) return Math.max(h, raw(x, s + 160) - 4); return h; } return raw(x, z); }
 export const wet = (x, z) => { for (let i = 0; i < POOLS.length; i += 5) if (x > POOLS[i] && x < POOLS[i + 2] && z > POOLS[i + 1] && z < POOLS[i + 3] && POOLS[i + 4] > height(x, z)) return POOLS[i + 4]; return null; };
 // under the Square's valley, the mission quarter and the Gate the ground is laid stone: the land is drawn a little lower there

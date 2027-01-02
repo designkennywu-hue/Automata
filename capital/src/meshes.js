@@ -1,4 +1,4 @@
-import { terrain } from './land.js'; import { DRONE } from './drone-mesh.js'; import { PARTS } from './models.js';
+import { terrain } from './land.js'; import { DRONE } from './drone-mesh.js'; import { PARTS, SPARE } from './models.js';
 // Unit shapes: 1 x 1 footprint centred on x and z, standing from y = 0 to 1.
 const V = [], I = [], M = {};
 function mesh(name, f) { const i0 = I.length, base = V.length / 6; f((a, b, c, d, n) => { const k = V.length / 6; for (const p of d ? [a, b, c, d] : [a, b, c]) V.push(...p, ...(n ? n(p) : normal(a, b, c))); I.push(k, k + 1, k + 2); if (d) I.push(k, k + 2, k + 3); }); M[name] = { first: i0, count: I.length - i0 }; }
@@ -23,7 +23,7 @@ mesh('dronestreak', q => box(q, -.5, 0, -.5, .5, 1, .5));
 // The other drones, straight from the prototype's models, then their dust, aiming dots, landing ring, tyre marks and light trails
 for (const p of PARTS) { const i0 = I.length, k = V.length / 6; for (const v of p.v) V.push(v); for (const i of p.i) I.push(k + i); M[p.name] = { first: i0, count: I.length - i0 }; p.v = p.i = null; }
 const ball = (n, m) => q => { const P = (i, j) => { const a = i / n * 2 * Math.PI, b = j / m * Math.PI; return [Math.sin(a) * Math.sin(b) * .5, .5 - Math.cos(b) * .5, Math.cos(a) * Math.sin(b) * .5]; }; for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) q(P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1), p => { const l = Math.hypot(p[0], p[1] - .5, p[2]) || 1; return [p[0] / l, (p[1] - .5) / l, p[2] / l]; }); };
-mesh('dronegrit', ball(5, 3)); mesh('dronedot', ball(10, 6)); mesh('droneskid', q => box(q, -.11, -.008, -.5, .11, .008, .5)); mesh('dronering', q => { const A = ring(40, .62, 0), B = ring(40, .74, 0); for (let i = 0; i < 40; i++) { q(B[i], B[i + 1], A[i + 1], A[i]); q(A[i], A[i + 1], B[i + 1], B[i]); } });
+mesh('dronegrit', ball(5, 3)); mesh('dronedot', ball(10, 6)); mesh('dronedust', ball(5, 4)); mesh('droneskid', q => box(q, -.11, -.008, -.5, .11, .008, .5)); mesh('dronering', q => { const A = ring(40, .62, 0), B = ring(40, .74, 0); for (let i = 0; i < 40; i++) { q(B[i], B[i + 1], A[i + 1], A[i]); q(A[i], A[i + 1], B[i + 1], B[i]); } });
 // The drone, baked from the prototype's model by bake-drone.mjs
 for (const p of DRONE) { const i0 = I.length, k = V.length / 6, raw = Uint8Array.from(atob(p.data), c => c.charCodeAt(0)), n = p.verts, v = new Int16Array(raw.buffer, 0, n * 6); for (let i = 0; i < n * 6; i++) V.push(v[i] / (i % 6 < 3 ? 25000 : 32000)); for (const i of new Uint16Array(raw.buffer, n * 12)) I.push(k + i); M[p.name] = { first: i0, count: I.length - i0 }; }
 mesh('person', q => { const loop = (n, cx, cz, rx, rz, y) => Array.from({ length: n + 1 }, (_, i) => { const a = i / n * 6.28319; return [cx + Math.sin(a) * rx, y, cz + Math.cos(a) * rz]; }), loft = (n, S) => { for (let k = 0; k + 1 < S.length; k++) { const [a, b] = [S[k], S[k + 1]], A = loop(n, ...a), B = loop(n, ...b); for (let i = 0; i < n; i++) q(A[i], A[i + 1], B[i + 1], B[i], p => { const s = Math.abs(p[1] - a[4]) < 1e-6 ? a : b, nx = (p[0] - s[0]) / (s[2] || .01) ** 2, nz = (p[2] - s[1]) / (s[3] || .01) ** 2, l = Math.hypot(nx, nz) || 1, t = Math.max(-1, Math.min(1, (a[2] - b[2]) / Math.max(b[4] - a[4], .01) * .3)); return [nx / l * (1 - Math.abs(t)), t, nz / l * (1 - Math.abs(t))]; }); } };
@@ -56,9 +56,37 @@ mesh('cyl~', tube(10, .5, .5, true));
 mesh('car~', q => { box(q, -.49, .1, -.5, .49, .58, .5); box(q, -.42, .56, -.14, .42, 1, .36); });
 { const t = terrain(V, I); M.land = { first: t.first, count: t.count }; (t.tiles || []).forEach((q, i) => { M['land' + i] = { first: q.first, count: q.count, at: q.at }; }); }
 // Faces that carry their own surface directions (for roads, the 'direction' holds how far across and how far along).
-export function lay(name, faces) { const i0 = I.length; for (const { P, N } of faces) { const k = V.length / 6; P.forEach((p, i) => V.push(p[0], p[1], p[2], N[i][0], N[i][1], N[i][2])); I.push(k, k + 1, k + 2, k, k + 2, k + 3); } M[name] = { first: i0, count: I.length - i0 }; }
-// Shapes made for one place only: outlines raised from y0 to y1, tops and sides kept apart so each has its own surface.
-// the same, from one flat run of numbers: four corners of six to a face
-export function layRaw(name, a, n) { const i0 = I.length; for (let q = 0; q < n; q += 24) { const k = V.length / 6; for (let j = 0; j < 24; j++) V.push(a[q + j]); I.push(k, k + 1, k + 2); if (a[q + 12] !== a[q + 18] || a[q + 13] !== a[q + 19] || a[q + 14] !== a[q + 20]) I.push(k, k + 2, k + 3); } M[name] = { first: i0, count: I.length - i0 }; }
+// A triangle in a four-corner surface may repeat either B or C after
+// winding correction. Skip its zero-area half before uploading the mesh.
+export function lay(name, faces) {
+  const first=I.length;
+  for(const { P, N } of faces) {
+    const k=V.length/6;
+    const tri=P[1]===P[2] || P[2]===P[3];
+    for(let j=0;j<(tri?3:4);j++) {
+      const i=tri && j===2 ? 3 : j, p=P[i], n=N[i];
+      V.push(p[0],p[1],p[2],n[0],n[1],n[2]);
+    }
+    I.push(k,k+1,k+2);
+    if(!tri) I.push(k,k+2,k+3);
+  }
+  M[name]={first,count:I.length-first};
+}
+export function layRaw(name, a, n) {
+  const first=I.length;
+  for(let q=0;q<n;q+=24) {
+    const k=V.length/6;
+    const tri=(a[q+12]===a[q+18] && a[q+13]===a[q+19] && a[q+14]===a[q+20]) ||
+      (a[q+6]===a[q+12] && a[q+7]===a[q+13] && a[q+8]===a[q+14]);
+    for(let j=q;j<q+24;j+=6) {
+      if(tri && j===q+12) continue;
+      V.push(a[j],a[j+1],a[j+2],a[j+3],a[j+4],a[j+5]);
+    }
+    I.push(k,k+1,k+2);
+    if(!tri) I.push(k,k+2,k+3);
+  }
+  M[name]={first,count:I.length-first};
+}
 export function raise(list, name) { for (const part of ['top', 'side']) mesh(name + part, q => { for (const { poly, y0, y1 } of list) { const n = poly.length; if (part === 'top') for (let i = 1; i + 1 < n; i++) q([poly[0][0], y1, poly[0][1]], [poly[i + 1][0], y1, poly[i + 1][1]], [poly[i][0], y1, poly[i][1]]); else for (let i = 0; i < n; i++) { const a = poly[i], b = poly[(i + 1) % n]; q([b[0], y0, b[1]], [a[0], y0, a[1]], [a[0], y1, a[1]], [b[0], y1, b[1]]); } } }); }
-export const geometry = () => ({ VERTS: new Float32Array(V), INDEX: new Uint32Array(I) }), MESH = M, VERT = V, INDEX = I;
+// the spare stretch at the end is for the fine skin of the drone in use (models.js)
+export const geometry = () => { const v = new Float32Array(V.length + SPARE.points * 6), i = new Uint32Array(I.length + SPARE.corners); v.set(V); i.set(I); return { VERTS: v, INDEX: i, skin: { point: V.length / 6, corner: I.length } }; }, MESH = M, VERT = V, INDEX = I;

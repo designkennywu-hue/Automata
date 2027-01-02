@@ -1,4 +1,6 @@
 // Buildings for the suburbs. Every one is put together from choices, front towards -z, on a floor at height y.
+import { doorPosition, porch, stoop, upperStorey } from './porches.js';
+import { frontage } from './frontage.js';
 export function homes(K, Q, B) {
   const { rnd, pick } = K, PI = Math.PI, jit = B.jit, sh = (c, k) => c.map(v => v * k), ink = [.05, .054, .06], white = [.50, .49, .46], steel = [.36, .37, .375];
   const WALL = [[.46, .44, .39], [.42, .45, .47], [.36, .22, .17], [.44, .38, .29], [.33, .38, .36], [.48, .47, .44], [.40, .30, .22], [.30, .33, .38], [.45, .42, .30]], ROOF = [[.25, .27, .30], [.31, .33, .35], [.36, .19, .12], [.30, .12, .09], [.13, .20, .17], [.12, .125, .14], [.33, .27, .22], [.22, .25, .31]], SIGN = B.SIGN;
@@ -8,18 +10,64 @@ export function homes(K, Q, B) {
   function house(f, y, W, D, e) { // e: which side the drive is on. Returns where the garage door stands.
     const wall = jit(pick(WALL)), tile = jit(pick(ROOF), .15), two = rnd() < .38, h = two ? 5.7 : 3.0, w = Math.min(W - 7.5, rnd(9.5, 14)), d = Math.min(D, rnd(7.5, 9.8)), kind = pick(['long', 'long', 'wing', 'wing', 'cross', 'hip', 'split', 'cape']), mat = rnd() < .3 ? 'brick' : 'plaster', px = -e * (W - 7.5 - w) * .3, pit = rnd(.3, .46), eave = .9;
     f('box', px, y - 2.2, 0, w + .3, 2.5, d + .3, 'raw', [.33, .325, .31]); y += .25;
-    if (kind === 'hip') { f('box', px, y, 0, w, h, d, mat, wall); f('frust', px, y + h - .1, 0, w + 1.4, d * .36, d + 1.4, 'tile', tile); }
+    const site = f.g && frontage(f);
+    const alternative = site && (kind === 'long' || kind === 'hip')
+      && site.roll() < .59 + site.district * .23;
+    const style = alternative && (site.district + site.roll() * 1.08 > 1 ? 'terrace' : 'garden');
+    if (style) upperStorey(f, px, y, w, d, h, e, wall, tile, mat, style);
+    else if (kind === 'hip') { f('box', px, y, 0, w, h, d, mat, wall); f('frust', px, y + h - .1, 0, w + 1.4, d * .36, d + 1.4, 'tile', tile); }
     else if (kind === 'cross') { f('box', px, y, 0, w, h, d, mat, wall); roof(f, px, y + h - .1, 0, w + eave, d * pit, d + 1.2, tile); f('box', px, y, 0, w * .42, h + .4, d + 2.6, mat, wall); roof(f, px, y + h + .2, 0, w * .42 + 1, w * .42 * .55, d + 3.4, tile, true); }
     else if (kind === 'split') { f('box', px - w * .2, y, 0, w * .6, 5.6, d, mat, wall); roof(f, px - w * .2, y + 5.5, 0, w * .6 + eave, d * pit, d + 1.2, tile); f('box', px + w * .28, y, .4, w * .46, 3, d - .8, 'plaster', sh(wall, .9)); roof(f, px + w * .28, y + 2.9, .4, w * .46 + .6, d * pit * .9, d + .2, tile); }
     else if (kind === 'cape') { f('box', px, y, 0, w, 2.9, d, mat, wall); roof(f, px, y + 2.8, 0, w + .7, d * .56, d + 1, tile); for (const q of [-.26, .26]) { f('box', px + q * w, y + 3.3, -d * .25, 1.9, 1.9, 2.4, 'plaster', wall); roof(f, px + q * w, y + 5.1, -d * .23, 2.4, 1, 3, tile, true); } }
     else { f('box', px, y, 0, w, h, d, mat, wall); roof(f, px, y + h - .1, 0, w + eave, d * pit, d + 1.2, tile); if (kind === 'wing') { const q = -e * rnd(.2, .3) * w, a = w * rnd(.34, .44), b = rnd(3, 4.4); f('box', px + q, y, -d / 2 - b / 2 + .4, a, 3, b + .8, 'plaster', sh(wall, 1.05)); roof(f, px + q, y + 2.9, -d / 2 - b / 2 + 1.6, a + .8, a * .42, b + 4, tile, true); } }
-    if (rnd() < .5) f('box', px + rnd(-.3, .3) * w, y + h * .8, d * .16, .9, h * .2 + d * pit + 1, .9, 'brick', [.27, .14, .10]);
-    if (rnd() < .3) { const ph = 2.5; f('box', px, y + ph, -d / 2 - 1.1, w * .6, .2, 2.4, 'tile', tile); for (const q of [-.28, 0, .28]) f('box', px + q * w, y, -d / 2 - 2.1, .16, ph, .16, 'plain', white); f('box', px, y - .2, -d / 2 - 1.1, w * .6, .25, 2.4, 'plain', [.30, .24, .18]); }
-    f('box', px + rnd(-.1, .1) * w, y, -d / 2 - .06, 1.1, 2.1, .16, 'plain', jit(pick([[.25, .04, .03], [.05, .10, .16], [.10, .07, .05], [.45, .44, .41], [.07, .14, .10]])));
-    if (kind === 'long' && rnd() < .3) for (let i = 0; i < 3; i++) f('box', px + (i - 1) * 2.3, y + h + d * pit * .42, -d * .27, 2.1, .16, 1.5, 'hull', [.04, .055, .10]);
-    const gx = e * (W / 2 - 2.6), join = e * (px + e * w / 2) > e * gx - 2.4; if (rnd() < .72) { const gd = 6, gz = rnd() < .6 ? d * .1 : d * .55; f('box', gx, y - 1.5, gz, 3.8, 4.1, gd, 'plain', sh(wall, .95)); roof(f, gx, y + 2.55, gz, 4.3, 1.3, gd + .6, tile, true); f('box', gx, y, gz - gd / 2 - .05, 2.9, 2.2, .14, 'ribs', white); return [gx, gz - gd / 2]; } return [gx, -d * .1]; }
+    if (rnd() < .5) {
+      const u = px + rnd(-.3, .3) * w;
+      const eaves = style ? 2.89 : kind === 'split' ? (u < px ? 5.5 : 2.9) : kind === 'cape' ? 2.8 : h;
+      const height = style === 'terrace' ? (two ? 4 : 1.91) : style === 'garden' ? (two ? 5.3 : 4.27) : d * (kind === 'cape' ? .56 : pit) + .86;
+      f('box', u, y + eaves - .25, d * .16, .89, height + .25, .85, style === 'terrace' ? 'raw' : 'brick', style === 'terrace' ? steel : [.27, .14, .10]);
+    }
+    let patio;
+    if (rnd() < .3) {
+      const ph = 2.5, v = -d / 2 - (kind === 'cross' ? 1.3 : 0);
+      const middle = px + (kind === 'wing' ? e * w * .2 : 0);
+      const span = w * (kind === 'wing' ? .43 : kind === 'cross' ? .39 : .6);
+      patio = { middle, span };
+      f('box', middle, y + ph, v - 1.1, span, .2, 2.4, 'tile', tile);
+      // The third post is against the wall, outside the path to the door.
+      for (const q of [-1, 0, 1]) f('box', middle + (q || -1) * (span / 2 - .14), y, v - (q ? 2.1 : .18), .16, ph, .16, 'plain', white);
+      f('box', middle, y - .2, v - 1.1, span, .22, 2.4, 'plain', [.30, .24, .18]);
+    }
+    const [door, face] = doorPosition(kind, px, d, w, e, rnd(-.1, .1) * w);
+    f('box', door, y, face - .06, 1.1, 2.1, .16, 'plain', jit(pick([[.25, .04, .03], [.05, .10, .16], [.10, .07, .05], [.45, .44, .41], [.07, .14, .10]])));
+    const walk = f.g ? porch(f, y, door, face, style || kind, px, w, d, h, e, patio) : face;
+    if (kind === 'long' && rnd() < .3) for (let i = 0; i < 3; i++) {
+      const high = style ? 3.06 : h + d * pit * .42;
+      const z = style ? -d / 2 + .59 : -d * .27;
+      f('box', px + (i - 1) * 2.3, y + high, z, 2.1, .16, style ? 1.07 : 1.5, 'hull', [.04, .055, .10]);
+    }
+    const gx = e * (W / 2 - 2.6); if (rnd() < .72) { const gd = 6, gz = rnd() < .6 ? d * .1 : d * .55; f('box', gx, y - 1.5, gz, 3.8, 4.1, gd, 'plain', sh(wall, .95)); roof(f, gx, y + 2.55, gz, 4.3, 1.3, gd + .6, tile, true); f('box', gx, y, gz - gd / 2 - .05, 2.9, 2.2, .14, 'ribs', white); return [gx, gz - gd / 2, door, walk, style || kind]; } return [gx, -d * .1, door, walk, style || kind]; }
   // ---- joined houses, one plan stepped and coloured differently along the row
-  function terrace(f, y, n, w, d) { const a = jit(pick(WALL)), b = jit(pick(WALL)), t = jit(pick(ROOF)); for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * w, k = rnd() < .5, h = 6 + (i % 3 === 1 ? .7 : 0), s = (i % 2) * .8; f('box', x, y - 1.5, s, w - .06, h + 1.5, d, i % 2 ? 'plaster' : 'brick', jit(i % 2 ? a : b, .06)); roof(f, x, y + h - .1, s, w + .1, w * .52, d + .9, t, k); f('box', x - w * .25, y, s - d / 2 - .7, 1.7, .25, 1.4, 'stone', white); f('box', x - w * .25, y + .2, s - d / 2 - .06, 1, 2.1, .16, 'plain', jit(pick(SIGN))); f('box', x - w * .25, y + 2.5, s - d / 2 - .6, 1.8, .16, 1.4, 'plain', ink); f('box', x + w / 2, y, s + d / 2 + 4, .12, 1.7, 8, 'ribs', [.22, .17, .12]); } }
+  function terrace(f, y, n, w, d, connect) {
+    const a = jit(pick(WALL)), b = jit(pick(WALL)), t = jit(pick(ROOF));
+    const row = frontage(f), height = row.pick([5.7, 5.95, 6.2]), rhythm = row.pick([2, 3, 4]);
+    for (let i = 0; i < n; i++) {
+      const x = (i - (n - 1) / 2) * w, k = rnd() < .5;
+      const { box, pick: detail, roll } = frontage(f, x);
+      const h = height + (i % rhythm === 1 ? .4 + .42 * roll() : 0), s = i % rhythm === 0 ? .68 : -.14;
+      const v = s - d / 2, u = x + (i % 2 ? 1 : -1) * w * .25;
+      const light = detail([white, steel, [.32, .27, .23]]);
+      f('box', x, y - 1.5, s, w - .06, h + 1.5, d, i % 2 ? 'plaster' : 'brick', jit(i % 2 ? a : b, .06));
+      roof(f, x, y + h - .1, s, w + .1, w * (.37 + roll() * .18), d + .9, t, k);
+      f('box', u, y, v - .7, 1.7, .25, 1.4, 'stone', white);
+      f('box', u, y + .2, v - .06, 1, 2.1, .16, 'plain', jit(pick(SIGN)));
+      f('box', u, y + 2.5, v - .6, 1.8, .16, 1.4, 'plain', ink);
+      f('box', x + w / 2, y, s + d / 2 + 4, .12, 1.7, 8, 'ribs', [.22, .17, .12]);
+      for (const e of [-1, 1]) box(u + e * .55, y + .24, v - .08, .1, 2.26, .2, 'plain', light);
+      box(x, y + h - .22, v - .28, w - .01, .15, .45, 'plain', light, 420);
+      const walk = stoop(f, u, y + .225, v - 1.4, 1.6, .34);
+      connect?.(u, walk);
+    }
+  }
   // ---- the old main street: narrow fronts, each its own height, stuff and crown
   let lastFront = ''; const FRONT = ['brick', 'stone', 'board', 'gabled', 'plaster', 'tall'];
   function shopfront(f, y, w, d, clock) { let k = pick(FRONT.filter(q => q !== lastFront)); lastFront = k; const n = k === 'tall' ? 3 : rnd() < .75 ? 2 : 3, g = 4.1, h = g + n * 3.4 - 1.2, body = { brick: [.33, .15, .10], stone: [.34, .30, .25], board: [.31, .36, .39], gabled: [.45, .38, .24], plaster: [.44, .41, .34], tall: [.36, .19, .13] }[k], c = jit(body, .14), trim = jit(pick([[.07, .15, .12], [.24, .06, .05], [.46, .44, .38], [.10, .11, .13], [.40, .32, .18]])), lx = clock ? w * .5 : 0;

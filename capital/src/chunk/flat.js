@@ -1,6 +1,34 @@
 // The ground under the dense city: low, level land beside the canal. The city makes its own levels.
-export * from '../land.js';
-export const CX = 0, CZ = 6800, LEVEL = 10;
+export * from '../land.js'; import { level, inside, knoll, WATER } from './monument-plan.js'; import { rise, under, SITE } from './ring-hill.js'; import { level as shoreLevel, net as shoreNet } from './cove-plan.js'; 
+// the Square's biome sits where the Square does, because the engine lights its wall by position
+const SQUARE = !!globalThis.location?.search.includes('biome=square');
+export const CX = 0, CZ = SQUARE ? 0 : 6800, LEVEL = SQUARE ? 0 : 10;
+// the Garrison wall's biome is a cliff: low ground in front of it, the plateau behind. WZ is the wall's front line, DEEP how far the built part goes back, RISE its height.
+export const WALLED = !!globalThis.location?.search.includes('biome=wall'), WZ = 6360, DEEP = 260, RISE = 320;
+// a wide biome needs its level ground to reach further
+export const REACH = { now: globalThis.location?.search.match(/biome=(towers|square|wall|monument|under)/) ? 2700 : 760 };
 const sm = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
-export function height(x, z) { const r = Math.hypot(x - CX, z - CZ); return LEVEL + 90 * sm((r - 2300) / 3500) * (.5 + .5 * Math.sin(x / 700 + 1.3 * Math.sin(z / 900))); }
-export function terrain(V, I) { const axis = c => { const a = []; for (let v = -6500; v <= 6500; v += Math.abs(v) < 1300 ? 100 : 130) a.push(c + v); return a; }, xs = axis(CX), zs = axis(CZ), base = V.length / 6, first = I.length, w = xs.length; for (const z of zs) for (const x of xs) V.push(x, height(x, z) - (Math.hypot(x - CX, z - CZ) < 760 ? .7 : 0), z, 0, 1, 0); for (let j = 0; j + 1 < zs.length; j++) for (let i = 0; i + 1 < w; i++) { const a = base + j * w + i; I.push(a, a + w, a + 1, a + 1, a + w, a + w + 1); } return { first, count: I.length - first }; }
+const brink = x => WZ - DEEP + sm((Math.abs(x) - 2300) / 600) * (90 * Math.sin(x / 260) + 60 * Math.sin(x / 97));
+// behind the wall everything is built up from the real ground: a wide pit, and a valley that runs on out of it
+const PITS = [[1350, WZ - 1900], [430, WZ - 3400]], sunk = (x, z) => PITS.some(([u, v]) => Math.abs(x) < u && z > v);
+// the Monument city has a river, its tributary and hills: their shape comes from its plan
+export const RIVERED = !!globalThis.location?.search.includes('biome=monument');
+// the Old Town stands on a level floor with the vineyard hills climbing to the west of it
+export const RINGED = !!globalThis.location?.search.includes('biome=oldtown');
+// the Coastal City is a headland with a flooded cove, beaches either side and an old crater inland
+export const COASTAL = !!globalThis.location?.search.includes('biome=coast');
+const slopes = (u, v) => { const r = Math.hypot(u, v * 1.1), out = sm((r - 215) / 420), roll = Math.sin(u / 173 + 1.2 * Math.sin(v / 211)) * .5 + .5, west = Math.max(0, -u - 190 + 70 * Math.sin(v / 260)); return out * (3 + 9 * roll) + 330 * sm(west / 2300) * (.62 + .38 * Math.sin(v / 610 + 1.7 * Math.sin(u / 830))) + 34 * sm((r - 1700) / 2600) * roll; };
+const vines = (u, v) => { const y = rise(u, v), on = v < SITE.z - SITE.v0 && v > SITE.z - SITE.v1 && u > SITE.u0 && u < SITE.u1; return on ? y : slopes(u, v) + y; }, bed = (u, v) => slopes(u, v) + under(u, v);
+// a fine net close by, a coarse one far off; under the town it lies just below the paving
+function farm(V, I) { const axis = [0]; for (let v = 0, s; v < 6500; v += s) { s = v < 280 ? 5 : v < 700 ? 20 : v < 1500 ? 50 : 125; axis.push(v + s); } const L = [...axis.slice(1).map(q => -q).reverse(), ...axis], w = L.length, base = V.length / 6, first = I.length; for (const v of L) for (const u of L) { const y = bed(u, v), a = (bed(u + 4, v) - bed(u - 4, v)) / 8, b = (bed(u, v + 4) - bed(u, v - 4)) / 8, l = Math.hypot(a, 1, b); V.push(CX + u, LEVEL + y - (Math.hypot(u, v * 1.1) < 200 ? .3 : v < -100 && v > -400 && Math.abs(u) < 230 ? .08 : 0), CZ + v, -a / l, 1 / l, -b / l); } for (let j = 0; j + 1 < w; j++) for (let i = 0; i + 1 < w; i++) { const a = base + j * w + i; I.push(a, a + w, a + 1, a + 1, a + w, a + w + 1); } return { first, count: I.length - first }; }
+// The Under City is a closed cave: its rock is a mesh of its own, and the flat ground is the water in it.
+export const DUG = !!globalThis.location?.search.includes('biome=under');
+export function height(x, z) { if (DUG) return LEVEL; if (COASTAL) return LEVEL + shoreLevel(x - CX, CZ - z); if (RINGED) return LEVEL + vines(x - CX, z - CZ); if (RIVERED) return LEVEL + Math.max(WATER, level(x - CX, CZ - z)); // things rest on the water, not on its floor
+  if (WALLED && z < brink(x)) return sunk(x, z) ? LEVEL : LEVEL + RISE - .7 + 60 * sm((brink(x) - z - 1500) / 3000) * (.5 + .5 * Math.sin(x / 700)); const r = Math.hypot(x - CX, z - CZ); return LEVEL + 90 * sm((r - 2300) / 3500) * (.5 + .5 * Math.sin(x / 700 + 1.3 * Math.sin(z / 900))); }
+// its ground is a fine net; near the banks it lies as low as anything beside it, so that it never shows through the banks laid over it
+function banks(V, I) { const line = (a, b) => { const o = []; for (let v = -6500; v < a; v += 130) o.push(v); for (let v = a; v < b; v += 20) o.push(v); for (let v = b; v <= 6500; v += 130) o.push(v); return o; }, xs = line(-1500, 2300), vs = line(-1800, 1800), w = xs.length, base = V.length / 6, first = I.length, gap = (a, i) => Math.max(a[Math.min(a.length - 1, i + 1)] - a[i], a[i] - a[Math.max(0, i - 1)], 20);
+  const Y = vs.flatMap((v, j) => xs.map((u, i) => { let y = level(u, v); const du = gap(xs, i), dv = gap(vs, j); if (inside(u, v) > -1.5 * Math.max(du, dv)) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) y = Math.min(y, level(u + a * du, v + b * dv)); return y - (v < -1700 && y > 0 ? 0 : knoll(u, v) > 0 ? 1.6 : .7); }));
+  vs.forEach((v, j) => xs.forEach((u, i) => { const i0 = Math.max(0, i - 1), i1 = Math.min(w - 1, i + 1), j0 = Math.max(0, j - 1), j1 = Math.min(vs.length - 1, j + 1), a = (Y[j * w + i1] - Y[j * w + i0]) / (xs[i1] - xs[i0]), b = (Y[j1 * w + i] - Y[j0 * w + i]) / (vs[j1] - vs[j0]), l = Math.hypot(a, 1, b); V.push(CX + u, LEVEL + Y[j * w + i], CZ - v, -a / l, 1 / l, b / l); }));
+  for (let j = 0; j + 1 < vs.length; j++) for (let i = 0; i + 1 < w; i++) { const a = base + j * w + i; I.push(a, a + 1, a + w, a + 1, a + w + 1, a + w); } return { first, count: I.length - first }; }
+export function terrain(V, I) { if (DUG) { const first = I.length, i = V.length / 6; for (const [x, z] of [[-2, -2], [2, -2], [-2, 2], [2, 2]]) V.push(CX + x, LEVEL - 60, CZ + z, 0, 1, 0); I.push(i, i + 1, i + 2, i + 1, i + 3, i + 2); return { first, count: 6 }; }
+  if (COASTAL) return shoreNet(V, I, CX, LEVEL, CZ); if (RIVERED) return banks(V, I); if (RINGED) return farm(V, I); const axis = c => { const a = []; for (let v = -6500; v <= 6500; v += Math.abs(v) < 1300 ? 100 : 130) a.push(c + v); return a; }, lines = (a, at) => [...a.filter(c => at.every(k => Math.abs(c - k) > 20)), ...at.flatMap(k => [k - 1, k + 1])].sort((p, q) => p - q), xs = WALLED ? lines(axis(CX), [-1350, -430, 430, 1350]) : axis(CX), zs = WALLED ? lines(axis(CZ), [WZ - DEEP, WZ - 1900, WZ - 3400]) : axis(CZ), base = V.length / 6, first = I.length, w = xs.length; for (const z of zs) for (const x of xs) V.push(x, height(x, z) - (Math.hypot(x - CX, z - CZ) < REACH.now ? .7 : 0), z, 0, 1, 0); for (let j = 0; j + 1 < zs.length; j++) for (let i = 0; i + 1 < w; i++) { const a = base + j * w + i; I.push(a, a + w, a + 1, a + 1, a + w, a + w + 1); } return { first, count: I.length - first }; }

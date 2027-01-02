@@ -3,7 +3,7 @@
 import { cells, edges, area, middle, cut, holds, inset, nearEdge, spanOf } from '../fabric.js'; import { raw as height, outline, CX, CZ } from './land.js';
 const made = new Map(); export const now = { town: null }; export function theTown(seed = 7) { if (!made.has(seed)) { let s = seed * 104729 + 71; const rnd = (a = 1, b) => { s = (s * 16807) % 2147483647; const r = s / 2147483647; return b === undefined ? r * a : a + r * (b - a); }; made.set(seed, town(outline, rnd, CX, CZ)); } return now.town = made.get(seed); }
 export const RULE = { block: 6400, shortest: 17, main: { half: 6.2, walk: 3.4, grade: .06 }, lane: { half: 3.5, walk: 2.1, grade: .095 } };
-export function town(outline, rnd, cx, cz, { rule: R = RULE, land = height, weave = { bend: .75, loose: .2, turn: .2 }, ragged = true, share = .55, four = 0, ready, routes, hubAt, along = () => 1, pin = () => false } = {}) {
+export function town(outline, rnd, cx, cz, { rule: R = RULE, land = height, weave = { bend: .75, loose: .2, turn: .2 }, ragged = true, share = .55, four = 0, expand, ready, routes, hubAt, along = () => 1, pin = () => false } = {}) {
   // ---- streets
   // ready: cells already drawn by someone else, sharing their borders. pin: corners that must stay where they are.
   const raw = ready || cells(outline, R.block, rnd, weave), ph = [rnd(6.28), rnd(6.28)], V = [], id = (p) => { for (let i = 0; i < V.length; i++) if (Math.hypot(V[i].x - p[0], V[i].z - p[1]) < .6) return i; V.push({ x: p[0], z: p[1] }); return V.length - 1; };
@@ -24,6 +24,8 @@ export function town(outline, rnd, cx, cz, { rule: R = RULE, land = height, weav
   // routes: the wide roads asked for, each a list of points; the ends go to the edge of town, 'hub' to its middle
   if (routes) for (const pts of routes) { const by = (l, p) => l.reduce((b, i) => Math.hypot(V[i].x - p[0], V[i].z - p[1]) < Math.hypot(V[b].x - p[0], V[b].z - p[1]) ? i : b), v = pts.map((p, k) => p === 'hub' ? hub : by(k && k < pts.length - 1 ? used : rim, p)), o = [v[0]]; for (let k = 0; k + 1 < v.length; k++) o.push(...way(v[k], v[k + 1]).slice(1)); for (let i = 0; i + 1 < o.length; i++) E.get(key(o[i], o[i + 1])).kind = 'main'; paths.push(o); }
   else for (const a of [t0 + .65, t0 + 2.3, t0 + 3.9, t0 + 5.3]) gates.push(nearest(a)); if (!routes) for (const [s, t] of [[gates[0], gates[2]], [gates[1], gates[3]]]) for (const [p, q] of [[s, hub], [hub, t]]) { const w = way(p, q); ways.push(w); for (let i = 0; i + 1 < w.length; i++) E.get(key(w[i], w[i + 1])).kind = 'main'; }
+  const originalBlocks=C.length;
+  expand?.({V,E,C,at,used,key,gates,cx,cz});
   // ---- heights: ask the land, then ease until no street is steeper than its rule. The market place is level.
   const square = C.map((c, i) => i).filter(i => C[i].includes(hub)).reduce((b, i) => { const s = q => Math.abs(Math.abs(area(C[q].map(v => [V[v].x, V[v].z]))) - 4600); return b < 0 || s(i) < s(b) ? i : b; }, -1);
   for (const v of V) v.y = land(v.x, v.z); for (let n = 0; n < 900; n++) { const m = C[square].reduce((s, i) => s + V[i].y, 0) / C[square].length; for (const i of C[square]) V[i].y += (m - V[i].y) * .5; for (const e of E.values()) { const d = V[e.b].y - V[e.a].y, g = R[e.kind].grade * .97 * e.l; if (Math.abs(d) > g) { const k = (Math.abs(d) - g) / 2 * Math.sign(d); V[e.a].y += k; V[e.b].y -= k; } } }
@@ -36,5 +38,5 @@ export function town(outline, rnd, cx, cz, { rule: R = RULE, land = height, weav
   const last = [...E.values()].filter(e => e.cells.length === 1).map(e => { const c = C[e.cells[0]], i = c.indexOf(e.a), f = c[(i + 1) % c.length] === e.b ? [e.a, e.b] : [e.b, e.a], A = V[f[0]], B = V[f[1]], l = Math.hypot(B.x - A.x, B.z - A.z); return { a: f[0], b: f[1], A, B, l, o: [(B.z - A.z) / l, -(B.x - A.x) / l] }; }), miter = new Map(); for (const e of last) { const n = last.find(q => q.a === e.b), d = 1 + e.o[0] * n.o[0] + e.o[1] * n.o[1]; miter.set(e.b, [(e.o[0] + n.o[0]) / Math.max(d, .35), (e.o[1] + n.o[1]) / Math.max(d, .35)]); }
   const away = (x, z) => { if (P.some(c => holds(c.p, x, z))) return 0; let m = 1e9; for (const { A, B, l } of last) { const t = Math.min(1, Math.max(0, ((x - A.x) * (B.x - A.x) + (z - A.z) * (B.z - A.z)) / l / l)); m = Math.min(m, Math.hypot(x - A.x - (B.x - A.x) * t, z - A.z - (B.z - A.z) * t)); } return m; };
   const lean = (x, z) => { if (Math.hypot(x - cx, z - cz) > 600) return 0; let m = 1e9, d = 0; for (const { A, B, l } of last) { const t = Math.min(1, Math.max(0, ((x - A.x) * (B.x - A.x) + (z - A.z) * (B.z - A.z)) / l / l)), px = A.x + (B.x - A.x) * t, pz = A.z + (B.z - A.z) * t, q = Math.hypot(x - px, z - pz); if (q < m) { m = q; d = A.y + (B.y - A.y) * t - land(px, pz); } } const k = Math.min(1, Math.max(0, (m - 20) / 130)); return d * (1 - k * k * (3 - 2 * k)); };
-  return { V, C, E, P, lean, at, hub, gates, ways, paths, square, used, last, miter, away };
+  return { originalBlocks, V, C, E, P, lean, at, hub, gates, ways, paths, square, used, last, miter, away };
 }

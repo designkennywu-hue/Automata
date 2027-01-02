@@ -1,0 +1,22 @@
+// Disposable two-crown lighting probe. Never enter this page in the biome list.
+import {mkdirSync,mkdtempSync,writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {snapshot} from './junction-block-base.mjs';
+import {hold,json,read,digest,save,replaceOnce,src} from './idle-city-base.mjs';
+import {guarded} from './ward-ledger-stage.mjs';
+const base=json('/tmp/astra-b30/lamps/built.json'),folder='/tmp/astra-b31/red';
+hold();
+assert.equal(digest(base.pages+'/city.html'),base.hash);
+assert.equal(base.hash,json(src+'/chunk/shots/city/B30/paper-check.json').candidate);
+mkdirSync(folder,{recursive:true});
+const dir=mkdtempSync(folder+'/probe-'),root=snapshot(dir,base.root),pages=dir+'/pages';
+const file=root+'/src/chunk/interiors.js',before=read(file);
+assert(before.includes('for(const id of [102102,102103])'));
+writeFileSync(file,replaceOnce(before,'D.set([.167,.383,.118],off+8);','D.set([1,.001,.001],off+8);'));
+mkdirSync(pages);
+await guarded(['chunk/build.mjs','city',pages],{cwd:root});
+const terms=base.terms.filter(k=>/^paper[23]0-/.test(k));
+assert.equal(terms.length,4);
+const command='node chunk/look.mjs city /tmp/astra-b31/red/live pages='+pages+' seed=8 size=1920x1080 rain=off passes=1 fixed=1 '+terms.join(' ');
+save(folder+'/built.json',{dir,root,pages,terms,command,control:base.hash,hash:digest(pages+'/city.html')});
+console.log(command);

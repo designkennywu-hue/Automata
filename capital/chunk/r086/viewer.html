@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capital • R086 Station forecourt</title>
+<style>
+*{box-sizing:border-box}body{background:#101719;color:#eef2ec;font:14px system-ui;margin:0;text-align:center}
+header,nav,main,label{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+header{padding:13px;font-weight:600}small,footer{color:#9eb4b5;font:12px monospace}
+main{gap:8px;flex-wrap:nowrap;--w:min(47vw,calc((100dvh - 155px)*.76))}
+figure{margin:0;width:var(--w);position:relative;aspect-ratio:1174/1544}
+main:has(#photo[hidden]){--w:min(96vw,calc((100dvh - 155px)*.76))}
+img,canvas{width:100%;height:100%;position:absolute;inset:0}
+#view{touch-action:none;cursor:grab;background:linear-gradient(122deg,#a9d5f2,#fcf8ed 68%)}
+#ref{pointer-events:none;clip-path:inset(0 100% 0 0)}
+figcaption{position:absolute;top:10px;left:10px;padding:5px 9px;color:white;letter-spacing:1px;background:#142126db;border-radius:4px;font-size:10px}
+nav{padding:12px 8px}button{border:1px solid #486064;border-radius:6px;background:#1e2b2f;color:#edf5f2;padding:7px 11px;cursor:pointer}
+button:hover{background:#3a5558}input{accent-color:#e4ae60;width:96px}footer{padding:0 12px 10px;line-height:1.7}
+#home{background:#ffcd89;color:#15212a}
+</style>
+<header><small>CAPITAL  /  R086</small> Station forecourt <small>01</small></header>
+<main>
+<figure id="photo"><img src="SOURCE_IMAGE" alt="Original port concept"><figcaption>REFERENCE</figcaption></figure>
+<figure><canvas id="view"></canvas><img id="ref" src="SOURCE_IMAGE" alt=""><canvas id="plan" width="640" height="842" hidden></canvas><figcaption>3D STUDY</figcaption></figure>
+</main>
+<nav><button id="home">Reset view</button><button id="street">Street</button><button id="arch">Bridge</button><button id="planBtn">Grid plan</button><button id="pair">Compare</button><label>Wipe<input id="mix" type="range" value="0"></label></nav>
+<footer>Drag to look · WASD move · Q/E descend / climb · Shift boost · R reset<br><span id="info"></span></footer>
+<script>BUNDLE_CODE</script></html>

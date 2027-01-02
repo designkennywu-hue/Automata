@@ -1,0 +1,210 @@
+{
+  "id": "industrial",
+  "name": "Canal Industrial",
+  "version": 1,
+  "rules": "_rules.json",
+  "matchTargets": [
+    "R078",
+    "R008",
+    "R084"
+  ],
+  "streetSections": [
+    "expressway",
+    "ramp",
+    "ring",
+    "arterial",
+    "freight",
+    "local",
+    "wade",
+    "quay",
+    "stair",
+    "gallery",
+    "waterGate"
+  ],
+  "legibility": {
+    "paths": [
+      "quay bypass",
+      "dam service road",
+      "dry tram return"
+    ],
+    "edges": [
+      "pressure wall",
+      "flood line"
+    ],
+    "nodes": [
+      "transfer court",
+      "crane foot",
+      "dry refuge"
+    ],
+    "landmarks": [
+      "drowned factory hall",
+      "dam penstocks",
+      "broken tram arcade"
+    ]
+  },
+  "palette": [
+    "iron oxide #944928",
+    "zinc #777F82",
+    "reed #637957",
+    "work amber #E9A731"
+  ],
+  "dryRoughness": [
+    0.35,
+    0.9
+  ],
+  "surreal": "R078 · Beksiński scale at the eroded turbine enclosure. Keep aprons quiet.",
+  "proposedRace": {
+    "stations": [
+      "freight arterial",
+      "upper bypass",
+      "switchyard bend",
+      "dry tram return"
+    ],
+    "targetKm": 3.3,
+    "section": "long acceleration, banked ramp, slow crane bend away from flood",
+    "state": "concept, route IDs and measured length due M1"
+  },
+  "subareas": [
+    {
+      "name": "Freight",
+      "study": "R008",
+      "blockSpanM": [
+        110.0,
+        230.0
+      ],
+      "plotFrontM": [
+        24.0,
+        72.0
+      ],
+      "plotDepthM": [
+        42.0,
+        112.0
+      ],
+      "bayM": [
+        6.0,
+        10.0
+      ],
+      "setbackM": [
+        12.0,
+        30.0
+      ],
+      "floors": [
+        1.0,
+        4.0
+      ],
+      "grainAndPartyWall": "independent trussed sheds with shared rail apron",
+      "grammar": [
+        "shed",
+        "linked"
+      ],
+      "corner": "cut back for truck sweep",
+      "development": {
+        "original": "transit shed",
+        "alteration": "cold wing for perishables",
+        "replacement": "rail gantry replaces obsolete bay"
+      },
+      "roofUses": [
+        "monitors",
+        "crane rail",
+        "vents"
+      ],
+      "tenantAndResident": "customs broker and night dispatcher",
+      "day": "colour by cargo destination",
+      "night": "pools of apron light"
+    },
+    {
+      "name": "Undercity at dam",
+      "study": "R007",
+      "blockSpanM": [
+        60.0,
+        122.0
+      ],
+      "plotFrontM": [
+        5.0,
+        17.0
+      ],
+      "plotDepthM": [
+        11.0,
+        33.0
+      ],
+      "bayM": [
+        2.4,
+        5.0
+      ],
+      "setbackM": [
+        1.0,
+        6.0
+      ],
+      "floors": [
+        2.0,
+        7.0
+      ],
+      "grainAndPartyWall": "service towers carry hung dwellings, keep pipe access free",
+      "grammar": [
+        "hung",
+        "shed"
+      ],
+      "corner": "scrap counter under transfer beam",
+      "development": {
+        "original": "pressure house",
+        "alteration": "hung worker rooms",
+        "replacement": "new pump bypass leaves drowned hall"
+      },
+      "roofUses": [
+        "pressure relief",
+        "maintenance gantry"
+      ],
+      "tenantAndResident": "valve repair and shift households",
+      "day": "green spray near outlets only",
+      "night": "yellow task lamps lead to workshop"
+    },
+    {
+      "name": "Drowned Lauf",
+      "study": "R084",
+      "blockSpanM": [
+        48.0,
+        100.0
+      ],
+      "plotFrontM": [
+        5.0,
+        14.0
+      ],
+      "plotDepthM": [
+        14.0,
+        34.0
+      ],
+      "bayM": [
+        2.5,
+        4.0
+      ],
+      "setbackM": [
+        0.0,
+        3.0
+      ],
+      "floors": [
+        1.0,
+        4.0
+      ],
+      "grainAndPartyWall": "party walls continue below water, raised entry on dry side",
+      "grammar": [
+        "row",
+        "court",
+        "linked"
+      ],
+      "corner": "boardwalk widens above lost tram stop",
+      "development": {
+        "original": "tram shops",
+        "alteration": "raised sill after flood",
+        "replacement": "new dry stair across two plots"
+      },
+      "roofUses": [
+        "boat winch",
+        "escape stair",
+        "reed garden"
+      ],
+      "tenantAndResident": "boat builder and displaced households",
+      "day": "half-submerged bays with depth posts",
+      "night": "refuge court beacon, no light below flood"
+    }
+  ]
+}

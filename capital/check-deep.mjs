@@ -1,21 +1,129 @@
-// Does the sunken city hold together inside the Capital? Builds the whole Capital once and measures.  node check-deep.mjs
-import { build } from 'esbuild'; import { dirname, join } from 'path'; import { fileURLToPath } from 'url'; import { mkdtempSync } from 'fs'; import { tmpdir } from 'os';
-const here = dirname(fileURLToPath(import.meta.url)), out = join(mkdtempSync(join(tmpdir(), 'deep-')), 't.mjs'); await build({ stdin: { contents: "export * from './square.js'; export { PLAN } from './city.js'; export { DEEP } from './deep.js'; export { holds } from './fabric.js';", resolveDir: join(here, 'src') }, bundle: true, format: 'esm', outfile: out }); const { buildSquare, PLAN, DEEP, holds } = await import(out);
-const t0 = Date.now(), w = buildSquare(7, true), sec = (Date.now() - t0) / 1000, D = w.plan.deep; let fails = 0; const ok = (n, v, x = '') => { if (!v) fails++; console.log(`${v ? 'pass' : 'FAIL'}  ${n}${x !== '' ? '  ' + x : ''}`); };
-const box = ([x, z, a, L, d], k = 1) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => { const u = i * L / 2 * k, v = j * d / 2 * k, c = Math.cos(a), t = Math.sin(a); return [x + u * c + v * t, z + v * c - u * t]; }), hit = (A, B) => { for (const [p, q] of [[A, B], [B, A]]) for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], n = [b[1] - a[1], a[0] - b[0]], f = r => r.map(v => v[0] * n[0] + v[1] * n[1]), u = f(p), v = f(q); if (Math.max(...u) <= Math.min(...v) || Math.max(...v) <= Math.min(...u)) return false; } return true; };
-let nan = 0; for (let i = 0; i < w.data.length; i++) if (!Number.isFinite(w.data[i])) nan++; ok('no broken numbers', !nan, nan); ok('traffic lines sane', w.traffic.tables.every(t => t.L > 0 && t.pts.every(Number.isFinite)) && w.traffic.movers.every(m => w.traffic.tables[m.path]));
-{ const n = {}; for (const m of w.traffic.movers) n[m.mesh] = (n[m.mesh] || 0) + 1; ok('every car has a shape to draw', w.draws.filter(d => d.mover).every(d => d.count === n[d.mesh]) && w.draws.filter(d => d.mover).length === Object.keys(n).length); }
-const quay = w.plan.routes.find(p => p.name === 'Quay'), legs = Array.from({ length: 12 }, (_, k) => 3160 + 212 * k).filter(z => Math.abs(z - PLAN.canal(0)) >= 100).map(z => box([0, z, 0, 192, 26]));
-for (const [name, S] of Object.entries(D.banks)) { const { H, T, P, log } = S, B = log.plots.map(p => box(p, .985)), cell = new Map(); let over = 0, road = 0, street = 0, wet = 0, leg = 0, under = 0, far = 0; log.plots.forEach(([x, z], i) => { const k = Math.floor(x / 80) * 10007 + Math.floor(z / 80); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const j of cell.get(k + a * 10007 + b) || []) if (hit(B[i], B[j])) over++; cell.has(k) ? cell.get(k).push(i) : cell.set(k, [i]);
-    if (B[i].some(p => H.near(p[0], p[1], 0))) road++; if (B[i].some(p => { const c = S.cellAt(...p); return !c || !holds(c.kerb, ...p); })) street++; if (B[i].some(p => Math.abs(p[1] - PLAN.canal(p[0])) < 210)) wet++; if (legs.some(l => hit(l, B[i]))) leg++; if (quay.xz.some(p => Math.hypot(p[0] - x, p[1] - z) < 90 && B[i].some(q => Math.hypot(p[0] - q[0], p[1] - q[1]) < quay.half + 1))) under++; if (B[i].some(p => p[1] < 3190 || p[1] > 5410 || Math.abs(p[0]) > 3095)) far++; });
-  ok(name + ': buildings', B.length > 5000, B.length); for (const [n, v] of Object.entries({ 'overlapping each other': over, 'under a fast road': road, 'in a street': street, 'in the canal wall': wet, 'on the avenue legs': leg, 'under the quay road': under, 'in the cliffs': far })) ok(`${name}: none ${n}`, !v, v);
-  { const bare = P.filter(c => !c.held && c.mood !== 'park' && !log.plots.some(p => holds(c.lot, p[0], p[1]))); ok(name + ': no empty blocks', !bare.length, bare.map(c => c.m.map(Math.round)).join(' | ')); }
-  ok(name + ': no leg of the avenue in a street', legs.every(l => l.every(p => { const c = S.cellAt(...p); return !c || holds(c.kerb, ...p); })));
-  ok(name + ': junction whole', H.X.length === 1 && !H.dropped.length && H.X[0].lines.length >= 5, H.X[0]?.kind + ' ' + H.X[0]?.lines.length); { let g = 0, k = 0; for (const L of H.lines) { for (let i = 1; i < L.y.length; i++) g = Math.max(g, Math.abs(L.y[i] - L.y[i - 1]) / (L.s[i] - L.s[i - 1]) / { way: .05, ramp: .093, rail: .034, ring: .001 }[L.kind]); for (const O of H.lines) if (O !== L) L.xz.forEach((p, i) => { if (Math.abs(p[1] - 4300) > 1090) return; const q = H.project(O, p); if (q.end || Math.abs(q.off) > O.half + L.half - .5) return; const d = Math.abs(H.high(O, q.s) - L.y[i]); if (d > .4 && d < 6.6) k = Math.max(k, 6.6 - d); }); } ok(name + ': slopes', g <= 1, g.toFixed(2) + ' ' + H.lines.filter(L => L.s.some((v, i) => i && !(v > L.s[i - 1]))).map(L => L.name + ' ' + L.s.length)); ok(name + ': headroom', !k, k.toFixed(1)); }
-  const ends = H.lines.filter(L => L.kind === 'way' || L.kind === 'rail').flatMap(L => [L.xz[0], L.xz.at(-1)]); ok(name + ': every fast line ends inside rock or stone', ends.every(([x, z]) => z < 2998 || z > 5602 || Math.abs(z - PLAN.canal(x)) < 48), ends.length);
-  const seen = new Set([T.used[0]]), Q = [T.used[0]]; while (Q.length) for (const e of T.at[Q.pop()]) for (const v of [e.a, e.b]) if (!seen.has(v)) { seen.add(v); Q.push(v); } ok(name + ': all streets connect', seen.size === T.used.length, T.used.length + ' corners'); }
-// anything else of the Capital standing on the new streets
-{ const S = Object.values(D.banks), seen = {}; let n = 0; for (const [m, x, y, z, r, a, h, b, mat] of w.whole) { if (y > -250 || y + h < -318 || h < 2 || a > 400 || b > 400 || Math.abs(x) > 3050 || z < 3225 || z > 5375) continue; const c = S.map(s => s.cellAt(x, z)).find(Boolean); if (!c || holds(c.kerb, x, z)) continue; if (Math.max(a, b) < 6 || mat === 'vehicle' || y > -314) continue; n++; const k = m + ' ' + mat + ' ' + [a, h, b].map(v => v.toFixed(0)); seen[k] = [...(seen[k] || []), [Math.round(x), Math.round(z)]]; } console.log('      large things standing in a street:', n, JSON.stringify(Object.entries(seen).slice(0, 6).map(([k, v]) => [k, v.length, v[0]]))); }
-{ const L = D.banks.south.H.B, S = D.banks.south.H; let m = 99; quay.xz.forEach((p, i) => { for (const O of S.lines) { const q = S.project(O, p); if (!q.end && Math.abs(q.off) < O.half + quay.half) m = Math.min(m, Math.abs(quay.y[i] - S.high(O, q.s))); } }); ok('quay road passes clear of the fast roads', m > 6.6, m.toFixed(1)); }
-console.log('      quay road height at x', [-3000, -2000, -1500, -1000, -500, 0, 500].map(x => x + ': ' + Math.round(quay.y[quay.xz.findIndex(p => p[0] > x)])).join(', '));
-console.log('      copies', w.copies, 'draws', w.draws.length, 'seconds', sec, 'places', D.places.length); process.exit(fails ? 1 : 0);
+// Run with node check-deep.mjs. Use the current baked city, including meshes
+// emitted by the surrounding Capital, rather than the retired two-bank map.
+import assert from 'node:assert/strict';
+import {buildSquare} from './src/square.js';
+import {PLAN} from './src/city.js';
+import {planDeep} from './src/canalcity.js';
+import {corridors, civicWalks, joinBoulevards, reserveDecks} from './src/canal-plan.js';
+import {roadReserve} from './src/road-reserve.js';
+import {pylons} from './src/canal-structures.js';
+
+const strip=roadReserve();
+strip.add([-10,0,-1],[10,0,-1],[10,0,1],[-10,0,1]);
+assert(strip.overlaps(0,3,Math.PI/2,12,1)); // crosses with all corners outside
+assert(!strip.overlaps(0,3,0,12,1));
+assert(strip.overlaps(11,2,Math.PI/4,1,4));
+assert(!strip.overlaps(11,2,-Math.PI/4,1,4));
+const lane={w:5,p:[[-40,0],[40,0]],blind:true};
+assert.equal(joinBoulevards([lane],[{p:[[45,-50],[45,50]],half:3}],()=>false).length,0);
+const cut=civicWalks([lane],[{x:0,z:0,r:10}]);
+assert.equal(cut.length,3);
+assert.deepEqual(cut[0].p.at(-1),[-14,0]);
+assert.deepEqual(cut[1].p[0],[14,0]);
+assert.deepEqual(cut[2].p[0],cut[2].p.at(-1));
+
+const city=planDeep(PLAN.canal,PLAN.floor);
+const main=corridors(city.roads,[],{lines:[]}).ground;
+assert(city.joins.length>1500);
+for(const j of city.joins) {
+  assert(main.contains(...j.point));
+  assert(!(j.end && j.street.blind));
+}
+assert.equal(city.H.tight.length,0);
+assert(city.H.lines.length>0 && city.H.screws.length===2);
+for(const line of city.H.lines) {
+  assert(line.y.every(Number.isFinite) && line.y.length===line.xz.length);
+  assert(line.s.every((s,i)=>!i || s>line.s[i-1]));
+}
+for(const z of city.legs) assert(!city.corridors.blocked(0,z,0,194,26,1));
+for(const [z,xs] of city.slim) for(const x of xs) assert(!city.corridors.blocked(x,z,0,11,11,1));
+const w=buildSquare(7,true), deep=w.plan.deep, {tables,movers}=w.traffic;
+assert(w.data.every(Number.isFinite));
+assert(tables.every(t=>t.L>0 && t.pts.every(Number.isFinite)));
+const shapes={};
+for(const m of movers) {
+  assert(tables[m.path]);
+  shapes[m.mesh]=(shapes[m.mesh]||0)+1;
+}
+const draws=w.draws.filter(d=>d.mover);
+assert(draws.every(d=>d.count===shapes[d.mesh]) && draws.length===Object.keys(shapes).length);
+for(const {x,z,a,width,depth,kind} of deep.supports)
+  assert(!city.corridors.blocked(x,z,a,width,depth,1),kind+' pier '+[x,z]);
+for(const [x] of pylons) for(const e of [-1,1])
+  assert(deep.supports.some(q=>q.kind==='pylon' && Math.abs(q.x-x)<130 && e*(q.z-PLAN.canal(q.x))>50));
+for(const spot of Object.values(city.spots).filter(s=>s.w))
+  assert(deep.supports.some(q=>q.kind==='tower' && Math.hypot(q.x-spot.x,q.z-spot.z)<spot.w));
+assert(deep.supports.some(q=>q.kind==='pump'));
+
+// Independent of placement decisions, check final street-height volumes.
+// Ignore small furnishings, vehicles, thin skins and overhead spans.
+const hits=[];
+let checked=0;
+for(const [mesh,x,y,z,a,u,h,v,mat] of w.whole) {
+  if(y>PLAN.floor+6 || y+h<PLAN.floor+2 || Math.abs(x)>7500 || z<3000 || z>5600 ||
+    u<2 || v<2 || h<3 || mat==='vehicle' || mat==='leaf') continue;
+  checked++;
+  if(city.corridors.ground.overlaps(x,z,a,u-.2,v-.2)) hits.push([mesh,mat,x,z,u,h,v]);
+}
+console.log({checked,conflicts:hits.length,joins:city.joins.length,supports:deep.supports.length,refitted:deep.log.refitted});
+assert(checked>10000);
+assert.equal(hits.length,0,JSON.stringify(hits.slice(0,10)));
+
+// Reserve the travelled width, excluding the parapet and lamp sockets.
+// Reject intrusion between pavement and 4.6 m, even from a different level.
+const lanes=roadReserve(), obstructions=[];
+reserveDecks(lanes,city.H,-.7);
+let elevatedChecked=0, signs=0;
+for(const [mesh,x,y,z,a,width,h,depth,mat] of w.whole) {
+  if(!city.inside(x,z)) continue;
+  if(mat==='shopSign') signs++;
+  if(y+h<PLAN.floor+2 || y>150 || h<1.3 || width<.6 || depth<.6 ||
+     width>2000 || mat==='vehicle') continue;
+  elevatedChecked++;
+  if(lanes.overlaps(x,z,a,width,depth,0,y-4.6,y+h-.15))
+    obstructions.push([mesh,mat,x,y,z,width,h,depth]);
+}
+console.log({elevatedChecked,obstructions:obstructions.length,signs});
+assert(elevatedChecked>10000 && signs>1000);
+assert.equal(obstructions.length,0,JSON.stringify(obstructions.slice(0,8)));
+
+// A ramp may share its parent at the nose, never as the grade separates.
+for(const l of city.H.lines.filter(l=>l.kind==='ramp' && l.drop)) {
+  const parent=l.from||l.to;
+  l.xz.forEach((point,i)=>{
+    const q=city.H.project(parent,point);
+    if(q.end || Math.abs(q.off)>parent.half+l.half-.3) return;
+    const delta=Math.abs(l.y[i]-city.H.high(parent,q.s));
+    assert(delta<=1 || delta>=7.6,'diverging decks overlap at '+point);
+  });
+}
+
+// Canal east freight yard. Both opposing service lanes must reach the road,
+// including the one that used to stop eleven metres short of the asphalt.
+for(const [x,z] of [[2400,4677.2],[2435,4679.7]]) {
+  const s=city.streets.find(s=>s.p.some(p=>p[0]===x && p[1]===z));
+  assert(s && [s.p[0],s.p.at(-1)].some(([u,v])=>Math.hypot(u-2419,v-4679)<9 && main.contains(u,v)));
+}
+for(const [x,z,, ,arms] of city.corridors.nodes) {
+  for(const a of arms) for(const b of arms)
+    if(a!==b) assert(a.dx*b.dx+a.dz*b.dz<Math.cos(Math.PI/6),'overlapping fork '+[x,z]);
+}
+const routes=tables.filter(t=>t.boulevard);
+assert(routes.length>1);
+let points=0;
+for(const {closed,pts} of routes) {
+  assert(closed);
+  assert.deepEqual(pts.slice(0,3),pts.slice(-3));
+  for(let i=3;i<pts.length;i+=3){
+    const x=pts[i-3],z=pts[i-1],dx=pts[i]-x,dz=pts[i+2]-z,len=Math.hypot(dx,dz);
+    assert(len>0);
+    const next=i+3<pts.length ? i+3 : 3;
+    assert(dx*(pts[next]-pts[i])+dz*(pts[next+2]-pts[i+2])>0,'traffic doubles back at '+[x,z]);
+    for(let j=0;j<len;j++) for(const offset of [-1.3,0,1.3]) {
+      const u=x+(dx*j-dz*offset)/len,v=z+(dz*j+dx*offset)/len;
+      assert(main.contains(u,v),'off road '+[u,v]);
+      points++;
+    }
+  }
+}
+console.log({routes:routes.length,points});

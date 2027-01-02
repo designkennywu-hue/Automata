@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Maia · Automata</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body,canvas{margin:0;width:100%;height:100%;display:block;overflow:hidden;background:#162128;color:#eff4ee;font:15px system-ui}
+#wait{position:fixed;inset:0;display:grid;place-content:center;background:radial-gradient(ellipse at top,#315861,#12191e 80%)}
+#wait[hidden],body.framed #wait{display:none}
+article{padding:34px 42px;width:min(390px,70vw);border:1px solid #cadad637;border-radius:22px;background:#bfd4dd10;box-shadow:0 22px 45px #030c112d}
+small{letter-spacing:.28em;font-weight:600;color:#afe6ce}h1{font-weight:450;font-size:36px;letter-spacing:-.03em;margin:.5em 0}progress{accent-color:#9be1c4;width:100%;height:6px}
+</style></head><body><canvas id="c" tabindex="0"></canvas>
+<div id="wait"><article><small>AUTOMATA &nbsp; / &nbsp; MAIA</small><h1>Castle Junction</h1><progress max="100" value="0"></progress><p id="message">Opening the map</p></article></div>
+<nav hidden id="views"></nav><nav hidden id="drones"></nav><button hidden id="hour">Day</button>
+<script>
+if(window.parent!==window)document.body.className='framed';
+window.maia={ready:false,failed:null,progress:0};
+window.alertFailure=e=>{const reason=String(e?.message||e);if(parent!==window)parent.postMessage({type:'maia-error'},location.origin);maia.failed=reason;maia.ready=false;document.querySelector('#message').textContent='Could not start Maia. '+reason;document.querySelector('#wait').hidden=false};
+addEventListener('error',e=>alertFailure(e.error||e.message));
+addEventListener('unhandledrejection',e=>alertFailure(e.reason));
+</script><script>/*BUNDLE*/</script></body></html>

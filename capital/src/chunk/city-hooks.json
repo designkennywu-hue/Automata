@@ -1,0 +1,3005 @@
+{
+  "schema": "astra.cleanup/1",
+  "biome": "city",
+  "mapSeed": 8,
+  "scope": "Optional cleanup trials only. Coordinates in metres. Yaw in radians. Stops are unloaded returns from the registered service. No tool, carrying or charge simulation.",
+  "variants": [
+    {
+      "jobSeed": 1,
+      "rooms": [
+        {
+          "id": "city-party-1950-69311",
+          "title": "House party cleanup",
+          "use": "Residential cleanup",
+          "job": "Sort bottles, recover the keepsake and mop the spill.",
+          "threshold": {
+            "role": "threshold",
+            "x": 195.07396,
+            "y": 10.27,
+            "z": 6931.57921
+          },
+          "origin": {
+            "x": 195.23091,
+            "y": 10.27,
+            "z": 6935.02848
+          },
+          "yaw": -3.05557,
+          "service": {
+            "id": "city-7-locker",
+            "role": "locker",
+            "x": 200.36919,
+            "y": 10.19,
+            "z": 6927.33856,
+            "radius": 1.03212
+          },
+          "camera": "jobParty",
+          "shift": 0,
+          "seed": 1,
+          "story": "Karaoke ended when someone dropped a microphone and knocked over the fruit punch.",
+          "zones": [
+            {
+              "id": "table",
+              "material": "wood"
+            },
+            {
+              "id": "floor",
+              "material": "parquet"
+            },
+            {
+              "id": "counter",
+              "material": "stone"
+            },
+            {
+              "id": "recycling",
+              "material": "metal"
+            },
+            {
+              "id": "loggia",
+              "material": "tile"
+            }
+          ],
+          "items": [
+            {
+              "id": "chair-0",
+              "kind": "chair",
+              "zone": "floor",
+              "u": -3.06,
+              "v": 2.54,
+              "y": 0,
+              "action": "restore",
+              "destination": {
+                "u": -2.62,
+                "v": 2.05
+              }
+            },
+            {
+              "id": "chair-1",
+              "kind": "chair",
+              "zone": "floor",
+              "u": -1.72,
+              "v": 2.74,
+              "y": 0,
+              "action": "restore",
+              "destination": {
+                "u": -1.74,
+                "v": 2.05
+              }
+            },
+            {
+              "id": "tea",
+              "kind": "cup",
+              "zone": "table",
+              "u": -1.79,
+              "v": 1.27,
+              "y": 0.495,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "second",
+              "kind": "cup",
+              "zone": "table",
+              "u": -1.56,
+              "v": 1.519,
+              "y": 0.495,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "microphone",
+              "kind": "microphone",
+              "zone": "floor",
+              "u": -1.862,
+              "v": 2.152,
+              "y": 0,
+              "action": "restore",
+              "destination": {
+                "u": -3.519,
+                "v": 1.62
+              }
+            },
+            {
+              "id": "leftovers",
+              "kind": "food",
+              "zone": "table",
+              "u": -2.55,
+              "v": 1.099,
+              "y": 0.495,
+              "action": "scrape"
+            },
+            {
+              "id": "drink-0",
+              "kind": "bottle",
+              "zone": "table",
+              "u": -2.73,
+              "v": 1.481,
+              "y": 0.495,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "drink-1",
+              "kind": "bottle",
+              "zone": "table",
+              "u": -2.49,
+              "v": 1.562,
+              "y": 0.495,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "drink-2",
+              "kind": "bottle",
+              "zone": "table",
+              "u": -2.26,
+              "v": 1.481,
+              "y": 0.495,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "ring",
+              "kind": "keepsake",
+              "zone": "table",
+              "u": -1.724,
+              "v": 1.044,
+              "y": 0.495,
+              "action": "recover",
+              "fragile": true
+            },
+            {
+              "id": "puddle",
+              "kind": "spill",
+              "zone": "floor",
+              "u": -2.47,
+              "v": 2.18,
+              "y": 0,
+              "action": "mop"
+            },
+            {
+              "id": "tipped",
+              "kind": "tumbler",
+              "zone": "floor",
+              "u": -2.397,
+              "v": 2.002,
+              "y": 0,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "empty",
+              "kind": "bottle",
+              "zone": "floor",
+              "u": -2.706,
+              "v": 2.255,
+              "y": 0,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "prep-cup",
+              "kind": "cup",
+              "zone": "counter",
+              "u": 3.033,
+              "v": 0.253,
+              "y": 0.908,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "sink-stack",
+              "kind": "dirty dishes",
+              "zone": "counter",
+              "u": 3.401,
+              "v": 0.636,
+              "y": 0.723,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "prep-bottle",
+              "kind": "bottle",
+              "zone": "counter",
+              "u": 3.012,
+              "v": 0.833,
+              "y": 0.908,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "bowl",
+              "kind": "punch bowl",
+              "zone": "counter",
+              "u": 3.376,
+              "v": -0.201,
+              "y": 0.925,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "orange-juice",
+              "kind": "spill",
+              "zone": "floor",
+              "u": 2.653,
+              "v": 0.502,
+              "y": 0,
+              "action": "mop"
+            },
+            {
+              "id": "juice-box",
+              "kind": "carton",
+              "zone": "floor",
+              "u": 2.724,
+              "v": 0.211,
+              "y": 0,
+              "action": "collect"
+            },
+            {
+              "id": "orange-0",
+              "kind": "food waste",
+              "zone": "floor",
+              "u": 2.39,
+              "v": 0.128,
+              "y": 0,
+              "action": "collect"
+            },
+            {
+              "id": "orange-1",
+              "kind": "food waste",
+              "zone": "floor",
+              "u": 2.683,
+              "v": -0.181,
+              "y": 0,
+              "action": "collect"
+            },
+            {
+              "id": "orange-2",
+              "kind": "food waste",
+              "zone": "floor",
+              "u": 2.502,
+              "v": -0.296,
+              "y": 0,
+              "action": "collect"
+            },
+            {
+              "id": "outside-cup",
+              "kind": "cup",
+              "zone": "loggia",
+              "u": 3.426,
+              "v": 2.367,
+              "y": 0.686,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "outdoor-plates",
+              "kind": "dirty dishes",
+              "zone": "loggia",
+              "u": 3.491,
+              "v": 2.801,
+              "y": 0.686,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "outdoor-drink",
+              "kind": "bottle",
+              "zone": "loggia",
+              "u": 3.737,
+              "v": 2.56,
+              "y": 0.686,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "crate-0",
+              "kind": "bottle",
+              "zone": "loggia",
+              "u": 3.458,
+              "v": 1.463,
+              "y": 0.067,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "crate-1",
+              "kind": "bottle",
+              "zone": "loggia",
+              "u": 3.661,
+              "v": 1.463,
+              "y": 0.067,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "crate-2",
+              "kind": "bottle",
+              "zone": "loggia",
+              "u": 3.458,
+              "v": 1.665,
+              "y": 0.067,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "crate-3",
+              "kind": "bottle",
+              "zone": "loggia",
+              "u": 3.661,
+              "v": 1.665,
+              "y": 0.067,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "crate-4",
+              "kind": "bottle",
+              "zone": "loggia",
+              "u": 3.458,
+              "v": 1.867,
+              "y": 0.067,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "balcony-punch",
+              "kind": "spill",
+              "zone": "loggia",
+              "u": 2.768,
+              "v": 2.049,
+              "y": 0.012,
+              "action": "mop"
+            },
+            {
+              "id": "outside-carton",
+              "kind": "carton",
+              "zone": "loggia",
+              "u": 2.782,
+              "v": 2.38,
+              "y": 0.012,
+              "action": "collect"
+            },
+            {
+              "id": "wet-napkin",
+              "kind": "used napkin",
+              "zone": "loggia",
+              "u": 2.481,
+              "v": 2.811,
+              "y": 0.012,
+              "action": "collect"
+            },
+            {
+              "id": "fruit-plate",
+              "kind": "dirty dishes",
+              "zone": "loggia",
+              "u": 2.833,
+              "v": 2.953,
+              "y": 0.012,
+              "action": "collect",
+              "fragile": true
+            }
+          ],
+          "stops": [
+            {
+              "id": "table",
+              "u": -0.225,
+              "v": 1.785,
+              "route": [
+                [
+                  -5.78,
+                  7.22
+                ],
+                [
+                  -0.112,
+                  7.22
+                ],
+                [
+                  -0.14,
+                  4.22
+                ],
+                [
+                  0,
+                  2.54
+                ],
+                [
+                  -0.225,
+                  1.785
+                ]
+              ],
+              "offset": 0.30032,
+              "rise": 0.08
+            },
+            {
+              "id": "chairs",
+              "u": -0.1,
+              "v": 2.16,
+              "route": [
+                [
+                  -5.78,
+                  7.22
+                ],
+                [
+                  -0.112,
+                  7.22
+                ],
+                [
+                  -0.14,
+                  4.22
+                ],
+                [
+                  0,
+                  2.54
+                ],
+                [
+                  -0.1,
+                  2.16
+                ]
+              ],
+              "offset": 0.30014,
+              "rise": 0.08
+            },
+            {
+              "id": "recycling",
+              "u": 0.965,
+              "v": 1.756,
+              "route": [
+                [
+                  -5.78,
+                  7.22
+                ],
+                [
+                  -0.112,
+                  7.22
+                ],
+                [
+                  -0.14,
+                  4.22
+                ],
+                [
+                  0,
+                  2.54
+                ],
+                [
+                  0.965,
+                  1.756
+                ]
+              ],
+              "offset": 0.3005,
+              "rise": 0.08
+            },
+            {
+              "id": "counter",
+              "u": 1.572,
+              "v": 0.727,
+              "route": [
+                [
+                  -5.78,
+                  7.22
+                ],
+                [
+                  -0.112,
+                  7.22
+                ],
+                [
+                  -0.14,
+                  4.22
+                ],
+                [
+                  0,
+                  2.54
+                ],
+                [
+                  1.572,
+                  0.727
+                ]
+              ],
+              "offset": 0.30047,
+              "rise": 0.08
+            },
+            {
+              "id": "loggia",
+              "u": 2.214,
+              "v": 2.152,
+              "route": [
+                [
+                  -5.78,
+                  7.22
+                ],
+                [
+                  -0.112,
+                  7.22
+                ],
+                [
+                  -0.14,
+                  4.22
+                ],
+                [
+                  0,
+                  2.54
+                ],
+                [
+                  2.214,
+                  2.152
+                ]
+              ],
+              "offset": 0.30049,
+              "rise": 0.08
+            }
+          ]
+        },
+        {
+          "id": "city-quick-1676-65072",
+          "title": "Express kitchen",
+          "use": "Fast food",
+          "job": "Separate glassware, load the washer and clean the prep line.",
+          "threshold": {
+            "role": "threshold",
+            "x": 167.3199,
+            "y": 10.27,
+            "z": 6506.77962
+          },
+          "origin": {
+            "x": 166.01946,
+            "y": 10.27,
+            "z": 6503.55947
+          },
+          "yaw": 0.49853,
+          "service": {
+            "id": "city-6-charge",
+            "role": "charge",
+            "x": 175.22703,
+            "y": 10.19,
+            "z": 6508.38426,
+            "radius": 1.36629
+          },
+          "camera": "jobTray",
+          "shift": 0,
+          "seed": 1,
+          "story": "The noon noodle rush left broth, chopsticks and a stack of red bowls on the landing.",
+          "items": [
+            {
+              "id": "broth",
+              "kind": "food",
+              "zone": "return",
+              "u": -1.73,
+              "v": -0.347,
+              "y": 1.13241,
+              "action": "scrape",
+              "destination": "bin"
+            },
+            {
+              "id": "stack",
+              "kind": "bowls",
+              "zone": "return",
+              "u": -1.73,
+              "v": -0.347,
+              "y": 1.046,
+              "action": "collect",
+              "destination": "rinse"
+            },
+            {
+              "id": "small",
+              "kind": "bowl",
+              "zone": "return",
+              "u": -1.494,
+              "v": -0.316,
+              "y": 1.046,
+              "action": "collect",
+              "destination": "rinse"
+            },
+            {
+              "id": "landing",
+              "kind": "dirty bowls",
+              "zone": "rinse",
+              "u": -1.4925,
+              "v": -2.908,
+              "y": 0.933,
+              "action": "rinse",
+              "destination": "washer"
+            },
+            {
+              "id": "basket",
+              "kind": "wash basket",
+              "zone": "washer",
+              "u": -2.793,
+              "v": -2.967,
+              "y": 0.915,
+              "action": "load",
+              "destination": "rack"
+            },
+            {
+              "id": "dry",
+              "kind": "clean plates",
+              "zone": "rack",
+              "u": -3.497,
+              "v": -2.967,
+              "y": 0.94454,
+              "action": "store",
+              "destination": "shelf"
+            },
+            {
+              "id": "trim-0",
+              "kind": "food",
+              "zone": "prep",
+              "u": 1.707,
+              "v": -0.853,
+              "y": 1.105,
+              "action": "clear",
+              "destination": "bin"
+            },
+            {
+              "id": "trim-1",
+              "kind": "food",
+              "zone": "prep",
+              "u": 1.794,
+              "v": -0.853,
+              "y": 1.105,
+              "action": "clear",
+              "destination": "bin"
+            },
+            {
+              "id": "trim-2",
+              "kind": "food",
+              "zone": "prep",
+              "u": 1.881,
+              "v": -0.853,
+              "y": 1.105,
+              "action": "clear",
+              "destination": "bin"
+            },
+            {
+              "id": "oil",
+              "kind": "grease",
+              "zone": "grill",
+              "u": 2.453,
+              "v": -2.307,
+              "y": 0.001,
+              "action": "degrease"
+            }
+          ],
+          "zones": [
+            {
+              "id": "return",
+              "material": "tray"
+            },
+            {
+              "id": "bin",
+              "material": "steel"
+            },
+            {
+              "id": "rinse",
+              "material": "steel"
+            },
+            {
+              "id": "washer",
+              "material": "steel"
+            },
+            {
+              "id": "rack",
+              "material": "plastic"
+            },
+            {
+              "id": "shelf",
+              "material": "steel"
+            },
+            {
+              "id": "prep",
+              "material": "wood"
+            },
+            {
+              "id": "grill",
+              "material": "tile"
+            }
+          ],
+          "stops": [
+            {
+              "id": "return",
+              "u": -1.29,
+              "v": 0.65,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  0.65
+                ],
+                [
+                  -1.29,
+                  0.65
+                ]
+              ],
+              "offset": 0.30464,
+              "rise": 0.08
+            },
+            {
+              "id": "bin",
+              "u": -1.46,
+              "v": -1.8,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  -1.8
+                ],
+                [
+                  -1.46,
+                  -1.8
+                ]
+              ],
+              "offset": 0.30463,
+              "rise": 0.08
+            },
+            {
+              "id": "rinse",
+              "u": -2.08,
+              "v": -1.8,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  -1.8
+                ],
+                [
+                  -2.08,
+                  -1.8
+                ]
+              ],
+              "offset": 0.30464,
+              "rise": 0.08
+            },
+            {
+              "id": "washer",
+              "u": -2.79,
+              "v": -1.8,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  -1.8
+                ],
+                [
+                  -2.79,
+                  -1.8
+                ]
+              ],
+              "offset": 0.30464,
+              "rise": 0.08
+            },
+            {
+              "id": "rack",
+              "u": -2.86,
+              "v": -1.8,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  -1.8
+                ],
+                [
+                  -2.86,
+                  -1.8
+                ]
+              ],
+              "offset": 0.30465,
+              "rise": 0.08
+            },
+            {
+              "id": "shelf",
+              "u": -2.92,
+              "v": -1.8,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  -1.8
+                ],
+                [
+                  -2.92,
+                  -1.8
+                ]
+              ],
+              "offset": 0.30465,
+              "rise": 0.08
+            },
+            {
+              "id": "prep",
+              "u": 1.58,
+              "v": -1.77,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  -1.77
+                ],
+                [
+                  1.58,
+                  -1.77
+                ]
+              ],
+              "offset": 0.30463,
+              "rise": 0.08
+            },
+            {
+              "id": "grill",
+              "u": 2.48,
+              "v": -1.77,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  -1.77
+                ],
+                [
+                  2.48,
+                  -1.77
+                ]
+              ],
+              "offset": 0.30463,
+              "rise": 0.08
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "jobSeed": 2,
+      "rooms": [
+        {
+          "id": "city-party-1950-69311",
+          "title": "House party cleanup",
+          "use": "Residential cleanup",
+          "job": "Sort bottles, recover the keepsake and mop the spill.",
+          "threshold": {
+            "role": "threshold",
+            "x": 195.07396,
+            "y": 10.27,
+            "z": 6931.57921
+          },
+          "origin": {
+            "x": 195.23091,
+            "y": 10.27,
+            "z": 6935.02848
+          },
+          "yaw": -3.05557,
+          "service": {
+            "id": "city-7-locker",
+            "role": "locker",
+            "x": 200.36919,
+            "y": 10.19,
+            "z": 6927.33856,
+            "radius": 1.03212
+          },
+          "camera": "jobParty",
+          "shift": 0,
+          "seed": 2,
+          "story": "Birthday guests tore open gifts, left a cake half served and spilled tea on the rug.",
+          "zones": [
+            {
+              "id": "table",
+              "material": "wood"
+            },
+            {
+              "id": "floor",
+              "material": "parquet"
+            },
+            {
+              "id": "counter",
+              "material": "stone"
+            },
+            {
+              "id": "recycling",
+              "material": "metal"
+            },
+            {
+              "id": "rug",
+              "material": "carpet"
+            },
+            {
+              "id": "loggia",
+              "material": "tile"
+            }
+          ],
+          "items": [
+            {
+              "id": "chair-0",
+              "kind": "chair",
+              "zone": "floor",
+              "u": -2.812,
+              "v": 2.93,
+              "y": 0,
+              "action": "restore",
+              "destination": {
+                "u": -2.62,
+                "v": 2.05
+              }
+            },
+            {
+              "id": "chair-1",
+              "kind": "chair",
+              "zone": "floor",
+              "u": -3.06,
+              "v": 2.32,
+              "y": 0,
+              "action": "restore",
+              "destination": {
+                "u": -1.74,
+                "v": 2.05
+              }
+            },
+            {
+              "id": "tea",
+              "kind": "cup",
+              "zone": "table",
+              "u": -2.801,
+              "v": 1.27,
+              "y": 0.495,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "second",
+              "kind": "cup",
+              "zone": "table",
+              "u": -1.814,
+              "v": 1.519,
+              "y": 0.495,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "wrap-0",
+              "kind": "gift wrap",
+              "zone": "rug",
+              "u": -1.562,
+              "v": 2.596,
+              "y": 0.012,
+              "action": "collect"
+            },
+            {
+              "id": "wrap-1",
+              "kind": "gift wrap",
+              "zone": "rug",
+              "u": -1.458,
+              "v": 2.066,
+              "y": 0.012,
+              "action": "collect"
+            },
+            {
+              "id": "wrap-2",
+              "kind": "gift wrap",
+              "zone": "rug",
+              "u": -2.259,
+              "v": 2.669,
+              "y": 0.012,
+              "action": "collect"
+            },
+            {
+              "id": "leftovers",
+              "kind": "food",
+              "zone": "table",
+              "u": -2.37,
+              "v": 1.193,
+              "y": 0.495,
+              "action": "scrape"
+            },
+            {
+              "id": "slice",
+              "kind": "food",
+              "zone": "table",
+              "u": -1.975,
+              "v": 1.193,
+              "y": 0.495,
+              "action": "scrape"
+            },
+            {
+              "id": "drink-0",
+              "kind": "bottle",
+              "zone": "table",
+              "u": -2.801,
+              "v": 1.481,
+              "y": 0.495,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "drink-1",
+              "kind": "bottle",
+              "zone": "table",
+              "u": -2.603,
+              "v": 1.562,
+              "y": 0.495,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "drink-2",
+              "kind": "bottle",
+              "zone": "table",
+              "u": -2.06,
+              "v": 1.481,
+              "y": 0.495,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "ring",
+              "kind": "keepsake",
+              "zone": "table",
+              "u": -1.643,
+              "v": 1.069,
+              "y": 0.495,
+              "action": "recover",
+              "fragile": true
+            },
+            {
+              "id": "puddle",
+              "kind": "spill",
+              "zone": "rug",
+              "u": -1.932,
+              "v": 2.306,
+              "y": 0.012,
+              "action": "blot"
+            },
+            {
+              "id": "tipped",
+              "kind": "tumbler",
+              "zone": "rug",
+              "u": -1.859,
+              "v": 2.128,
+              "y": 0.012,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "empty",
+              "kind": "bottle",
+              "zone": "rug",
+              "u": -2.168,
+              "v": 2.381,
+              "y": 0.012,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "prep-cup",
+              "kind": "cup",
+              "zone": "counter",
+              "u": 3.033,
+              "v": 0.253,
+              "y": 0.908,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "sink-stack",
+              "kind": "dirty dishes",
+              "zone": "counter",
+              "u": 3.401,
+              "v": 0.636,
+              "y": 0.723,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "prep-bottle",
+              "kind": "bottle",
+              "zone": "counter",
+              "u": 3.012,
+              "v": 0.833,
+              "y": 0.908,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "cake-box",
+              "kind": "pastry carton",
+              "zone": "counter",
+              "u": 3.405,
+              "v": -0.201,
+              "y": 0.93,
+              "action": "collect"
+            },
+            {
+              "id": "tea-plate",
+              "kind": "dirty dishes",
+              "zone": "floor",
+              "u": 2.658,
+              "v": 0.642,
+              "y": 0,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "icing",
+              "kind": "used napkin",
+              "zone": "floor",
+              "u": 2.549,
+              "v": 0.337,
+              "y": 0,
+              "action": "collect"
+            },
+            {
+              "id": "tea-floor",
+              "kind": "spill",
+              "zone": "floor",
+              "u": 2.576,
+              "v": -0.012,
+              "y": 0,
+              "action": "mop"
+            },
+            {
+              "id": "milk",
+              "kind": "carton",
+              "zone": "floor",
+              "u": 2.658,
+              "v": 0.112,
+              "y": 0,
+              "action": "collect"
+            },
+            {
+              "id": "outside-cup",
+              "kind": "cup",
+              "zone": "loggia",
+              "u": 3.426,
+              "v": 2.367,
+              "y": 0.686,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "outdoor-plates",
+              "kind": "dirty dishes",
+              "zone": "loggia",
+              "u": 3.491,
+              "v": 2.801,
+              "y": 0.686,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "outdoor-drink",
+              "kind": "bottle",
+              "zone": "loggia",
+              "u": 3.737,
+              "v": 2.56,
+              "y": 0.686,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "cake-paper",
+              "kind": "used napkin",
+              "zone": "loggia",
+              "u": 3.701,
+              "v": 2.963,
+              "y": 0.686,
+              "action": "collect"
+            },
+            {
+              "id": "tissue-box",
+              "kind": "empty gift box",
+              "zone": "loggia",
+              "u": 3.534,
+              "v": 1.71,
+              "y": 0.012,
+              "action": "collect"
+            },
+            {
+              "id": "balcony-tea",
+              "kind": "spill",
+              "zone": "loggia",
+              "u": 2.796,
+              "v": 2.471,
+              "y": 0.012,
+              "action": "mop"
+            },
+            {
+              "id": "outside-carton",
+              "kind": "carton",
+              "zone": "loggia",
+              "u": 2.963,
+              "v": 2.159,
+              "y": 0.012,
+              "action": "collect"
+            },
+            {
+              "id": "balcony-ribbon",
+              "kind": "used napkin",
+              "zone": "loggia",
+              "u": 2.452,
+              "v": 2.697,
+              "y": 0.012,
+              "action": "collect"
+            }
+          ],
+          "stops": [
+            {
+              "id": "table",
+              "u": -0.225,
+              "v": 1.785,
+              "route": [
+                [
+                  -5.78,
+                  7.22
+                ],
+                [
+                  -0.112,
+                  7.22
+                ],
+                [
+                  -0.14,
+                  4.22
+                ],
+                [
+                  0,
+                  2.54
+                ],
+                [
+                  -0.225,
+                  1.785
+                ]
+              ],
+              "offset": 0.30032,
+              "rise": 0.08
+            },
+            {
+              "id": "chairs",
+              "u": -0.1,
+              "v": 2.16,
+              "route": [
+                [
+                  -5.78,
+                  7.22
+                ],
+                [
+                  -0.112,
+                  7.22
+                ],
+                [
+                  -0.14,
+                  4.22
+                ],
+                [
+                  0,
+                  2.54
+                ],
+                [
+                  -0.1,
+                  2.16
+                ]
+              ],
+              "offset": 0.30014,
+              "rise": 0.08
+            },
+            {
+              "id": "recycling",
+              "u": 0.965,
+              "v": 1.756,
+              "route": [
+                [
+                  -5.78,
+                  7.22
+                ],
+                [
+                  -0.112,
+                  7.22
+                ],
+                [
+                  -0.14,
+                  4.22
+                ],
+                [
+                  0,
+                  2.54
+                ],
+                [
+                  0.965,
+                  1.756
+                ]
+              ],
+              "offset": 0.3005,
+              "rise": 0.08
+            },
+            {
+              "id": "counter",
+              "u": 1.572,
+              "v": 0.727,
+              "route": [
+                [
+                  -5.78,
+                  7.22
+                ],
+                [
+                  -0.112,
+                  7.22
+                ],
+                [
+                  -0.14,
+                  4.22
+                ],
+                [
+                  0,
+                  2.54
+                ],
+                [
+                  1.572,
+                  0.727
+                ]
+              ],
+              "offset": 0.30047,
+              "rise": 0.08
+            },
+            {
+              "id": "loggia",
+              "u": 2.214,
+              "v": 2.152,
+              "route": [
+                [
+                  -5.78,
+                  7.22
+                ],
+                [
+                  -0.112,
+                  7.22
+                ],
+                [
+                  -0.14,
+                  4.22
+                ],
+                [
+                  0,
+                  2.54
+                ],
+                [
+                  2.214,
+                  2.152
+                ]
+              ],
+              "offset": 0.30049,
+              "rise": 0.08
+            }
+          ]
+        },
+        {
+          "id": "city-quick-1676-65072",
+          "title": "Express kitchen",
+          "use": "Fast food",
+          "job": "Separate glassware, load the washer and clean the prep line.",
+          "threshold": {
+            "role": "threshold",
+            "x": 167.3199,
+            "y": 10.27,
+            "z": 6506.77962
+          },
+          "origin": {
+            "x": 166.01946,
+            "y": 10.27,
+            "z": 6503.55947
+          },
+          "yaw": 0.49853,
+          "service": {
+            "id": "city-6-charge",
+            "role": "charge",
+            "x": 175.22703,
+            "y": 10.19,
+            "z": 6508.38426,
+            "radius": 1.36629
+          },
+          "camera": "jobTray",
+          "shift": 0,
+          "seed": 2,
+          "story": "A drinks reception sent a rack of tumblers and two fragile cordials back after the washer was loaded.",
+          "items": [
+            {
+              "id": "glass-0",
+              "kind": "glass",
+              "zone": "return",
+              "u": -1.756,
+              "v": -0.422,
+              "y": 1.055,
+              "action": "separate",
+              "destination": "rinse",
+              "fragile": true
+            },
+            {
+              "id": "glass-1",
+              "kind": "glass",
+              "zone": "return",
+              "u": -1.756,
+              "v": -0.272,
+              "y": 1.055,
+              "action": "separate",
+              "destination": "rinse",
+              "fragile": true
+            },
+            {
+              "id": "bottle",
+              "kind": "bottle",
+              "zone": "return",
+              "u": -1.509,
+              "v": -0.393,
+              "y": 1.046,
+              "action": "collect",
+              "destination": "bin"
+            },
+            {
+              "id": "carafe-0",
+              "kind": "bottle",
+              "zone": "rinse",
+              "u": -1.6115,
+              "v": -3.107,
+              "y": 0.976,
+              "action": "separate",
+              "destination": "washer",
+              "fragile": true
+            },
+            {
+              "id": "carafe-2",
+              "kind": "bottle",
+              "zone": "rinse",
+              "u": -1.3735,
+              "v": -3.107,
+              "y": 0.976,
+              "action": "separate",
+              "destination": "washer",
+              "fragile": true
+            },
+            {
+              "id": "tumblers",
+              "kind": "cups",
+              "zone": "rinse",
+              "u": -1.4925,
+              "v": -2.967,
+              "y": 0.976,
+              "action": "separate",
+              "destination": "washer",
+              "fragile": true
+            },
+            {
+              "id": "basket",
+              "kind": "wash basket",
+              "zone": "washer",
+              "u": -2.793,
+              "v": -2.967,
+              "y": 0.915,
+              "action": "wash",
+              "destination": "rack"
+            },
+            {
+              "id": "dry",
+              "kind": "clean plates",
+              "zone": "rack",
+              "u": -3.497,
+              "v": -2.967,
+              "y": 0.94454,
+              "action": "store",
+              "destination": "shelf"
+            },
+            {
+              "id": "trim-0",
+              "kind": "food",
+              "zone": "prep",
+              "u": 1.417,
+              "v": -0.853,
+              "y": 1.105,
+              "action": "clear",
+              "destination": "bin"
+            },
+            {
+              "id": "trim-1",
+              "kind": "food",
+              "zone": "prep",
+              "u": 1.504,
+              "v": -0.853,
+              "y": 1.105,
+              "action": "clear",
+              "destination": "bin"
+            },
+            {
+              "id": "trim-2",
+              "kind": "food",
+              "zone": "prep",
+              "u": 1.591,
+              "v": -0.853,
+              "y": 1.105,
+              "action": "clear",
+              "destination": "bin"
+            },
+            {
+              "id": "trim-3",
+              "kind": "food",
+              "zone": "prep",
+              "u": 1.417,
+              "v": -0.725,
+              "y": 1.105,
+              "action": "clear",
+              "destination": "bin"
+            },
+            {
+              "id": "oil",
+              "kind": "grease",
+              "zone": "grill",
+              "u": 2.278,
+              "v": -2.307,
+              "y": 0.001,
+              "action": "degrease"
+            }
+          ],
+          "zones": [
+            {
+              "id": "return",
+              "material": "tray"
+            },
+            {
+              "id": "bin",
+              "material": "steel"
+            },
+            {
+              "id": "rinse",
+              "material": "steel"
+            },
+            {
+              "id": "washer",
+              "material": "steel"
+            },
+            {
+              "id": "rack",
+              "material": "plastic"
+            },
+            {
+              "id": "shelf",
+              "material": "steel"
+            },
+            {
+              "id": "prep",
+              "material": "wood"
+            },
+            {
+              "id": "grill",
+              "material": "tile"
+            }
+          ],
+          "stops": [
+            {
+              "id": "return",
+              "u": -1.29,
+              "v": 0.65,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  0.65
+                ],
+                [
+                  -1.29,
+                  0.65
+                ]
+              ],
+              "offset": 0.30464,
+              "rise": 0.08
+            },
+            {
+              "id": "bin",
+              "u": -1.46,
+              "v": -1.8,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  -1.8
+                ],
+                [
+                  -1.46,
+                  -1.8
+                ]
+              ],
+              "offset": 0.30463,
+              "rise": 0.08
+            },
+            {
+              "id": "rinse",
+              "u": -2.08,
+              "v": -1.8,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  -1.8
+                ],
+                [
+                  -2.08,
+                  -1.8
+                ]
+              ],
+              "offset": 0.30464,
+              "rise": 0.08
+            },
+            {
+              "id": "washer",
+              "u": -2.79,
+              "v": -1.8,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  -1.8
+                ],
+                [
+                  -2.79,
+                  -1.8
+                ]
+              ],
+              "offset": 0.30464,
+              "rise": 0.08
+            },
+            {
+              "id": "rack",
+              "u": -2.86,
+              "v": -1.8,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  -1.8
+                ],
+                [
+                  -2.86,
+                  -1.8
+                ]
+              ],
+              "offset": 0.30465,
+              "rise": 0.08
+            },
+            {
+              "id": "shelf",
+              "u": -2.92,
+              "v": -1.8,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  -1.8
+                ],
+                [
+                  -2.92,
+                  -1.8
+                ]
+              ],
+              "offset": 0.30465,
+              "rise": 0.08
+            },
+            {
+              "id": "prep",
+              "u": 1.58,
+              "v": -1.77,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  -1.77
+                ],
+                [
+                  1.58,
+                  -1.77
+                ]
+              ],
+              "offset": 0.30463,
+              "rise": 0.08
+            },
+            {
+              "id": "grill",
+              "u": 2.48,
+              "v": -1.77,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  -1.77
+                ],
+                [
+                  2.48,
+                  -1.77
+                ]
+              ],
+              "offset": 0.30463,
+              "rise": 0.08
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "jobSeed": 3,
+      "rooms": [
+        {
+          "id": "city-party-1950-69311",
+          "title": "House party cleanup",
+          "use": "Residential cleanup",
+          "job": "Sort bottles, recover the keepsake and mop the spill.",
+          "threshold": {
+            "role": "threshold",
+            "x": 195.07396,
+            "y": 10.27,
+            "z": 6931.57921
+          },
+          "origin": {
+            "x": 195.23091,
+            "y": 10.27,
+            "z": 6935.02848
+          },
+          "yaw": -3.05557,
+          "service": {
+            "id": "city-7-locker",
+            "role": "locker",
+            "x": 200.36919,
+            "y": 10.19,
+            "z": 6927.33856,
+            "radius": 1.03212
+          },
+          "camera": "jobParty",
+          "shift": 0,
+          "seed": 3,
+          "story": "A late hotpot supper left sauce on the parquet, dim sum in open trays and a trolley to clear.",
+          "zones": [
+            {
+              "id": "table",
+              "material": "wood"
+            },
+            {
+              "id": "floor",
+              "material": "parquet"
+            },
+            {
+              "id": "counter",
+              "material": "stone"
+            },
+            {
+              "id": "recycling",
+              "material": "metal"
+            },
+            {
+              "id": "cart",
+              "material": "wood"
+            },
+            {
+              "id": "loggia",
+              "material": "tile"
+            }
+          ],
+          "items": [
+            {
+              "id": "chair-0",
+              "kind": "chair",
+              "zone": "floor",
+              "u": -2.89,
+              "v": 2.293,
+              "y": 0,
+              "action": "restore",
+              "destination": {
+                "u": -2.62,
+                "v": 2.05
+              }
+            },
+            {
+              "id": "chair-1",
+              "kind": "chair",
+              "zone": "floor",
+              "u": -2.28,
+              "v": 2.793,
+              "y": 0,
+              "action": "restore",
+              "destination": {
+                "u": -1.74,
+                "v": 2.05
+              }
+            },
+            {
+              "id": "tea",
+              "kind": "cup",
+              "zone": "table",
+              "u": -1.79,
+              "v": 1.27,
+              "y": 0.664,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "second",
+              "kind": "cup",
+              "zone": "table",
+              "u": -1.56,
+              "v": 1.519,
+              "y": 0.664,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "cart-cup-0",
+              "kind": "cup",
+              "zone": "cart",
+              "u": -3.602,
+              "v": 1.641,
+              "y": 0.822,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "cart-cup-1",
+              "kind": "cup",
+              "zone": "cart",
+              "u": -3.389,
+              "v": 1.641,
+              "y": 0.822,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "cart-steamer",
+              "kind": "basket",
+              "zone": "cart",
+              "u": -3.48,
+              "v": 1.262,
+              "y": 0.822,
+              "action": "collect"
+            },
+            {
+              "id": "leftovers",
+              "kind": "food",
+              "zone": "table",
+              "u": -2.322,
+              "v": 1.146,
+              "y": 0.664,
+              "action": "scrape"
+            },
+            {
+              "id": "tray",
+              "kind": "food",
+              "zone": "table",
+              "u": -1.871,
+              "v": 1.146,
+              "y": 0.664,
+              "action": "scrape"
+            },
+            {
+              "id": "drink-0",
+              "kind": "bottle",
+              "zone": "table",
+              "u": -2.85,
+              "v": 1.481,
+              "y": 0.664,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "drink-1",
+              "kind": "bottle",
+              "zone": "table",
+              "u": -2.572,
+              "v": 1.562,
+              "y": 0.664,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "drink-2",
+              "kind": "bottle",
+              "zone": "table",
+              "u": -2.36,
+              "v": 1.481,
+              "y": 0.664,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "ring",
+              "kind": "keepsake",
+              "zone": "table",
+              "u": -1.544,
+              "v": 1.056,
+              "y": 0.664,
+              "action": "recover",
+              "fragile": true
+            },
+            {
+              "id": "puddle",
+              "kind": "spill",
+              "zone": "floor",
+              "u": -1.584,
+              "v": 2.167,
+              "y": 0,
+              "action": "mop"
+            },
+            {
+              "id": "tipped",
+              "kind": "tumbler",
+              "zone": "floor",
+              "u": -1.511,
+              "v": 1.989,
+              "y": 0,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "empty",
+              "kind": "bottle",
+              "zone": "floor",
+              "u": -1.82,
+              "v": 2.242,
+              "y": 0,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "prep-cup",
+              "kind": "cup",
+              "zone": "counter",
+              "u": 3.033,
+              "v": 0.253,
+              "y": 0.908,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "sink-stack",
+              "kind": "dirty dishes",
+              "zone": "counter",
+              "u": 3.401,
+              "v": 0.636,
+              "y": 0.723,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "prep-bottle",
+              "kind": "bottle",
+              "zone": "counter",
+              "u": 3.012,
+              "v": 0.833,
+              "y": 0.908,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "steamer",
+              "kind": "bamboo steamer",
+              "zone": "counter",
+              "u": 3.376,
+              "v": -0.201,
+              "y": 0.925,
+              "action": "collect"
+            },
+            {
+              "id": "saucer",
+              "kind": "dirty dishes",
+              "zone": "counter",
+              "u": 3.305,
+              "v": 0.23,
+              "y": 0.927,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "broth",
+              "kind": "spill",
+              "zone": "floor",
+              "u": 2.514,
+              "v": 0.287,
+              "y": 0,
+              "action": "mop"
+            },
+            {
+              "id": "wipes",
+              "kind": "used napkin",
+              "zone": "floor",
+              "u": 2.689,
+              "v": -0.259,
+              "y": 0,
+              "action": "collect"
+            },
+            {
+              "id": "stick-0",
+              "kind": "chopstick",
+              "zone": "floor",
+              "u": 2.359,
+              "v": 0.644,
+              "y": 0,
+              "action": "collect"
+            },
+            {
+              "id": "stick-2",
+              "kind": "chopstick",
+              "zone": "floor",
+              "u": 2.469,
+              "v": 0.644,
+              "y": 0,
+              "action": "collect"
+            },
+            {
+              "id": "stock",
+              "kind": "carton",
+              "zone": "floor",
+              "u": 2.698,
+              "v": 0.521,
+              "y": 0,
+              "action": "collect"
+            },
+            {
+              "id": "outside-cup",
+              "kind": "cup",
+              "zone": "loggia",
+              "u": 3.426,
+              "v": 2.367,
+              "y": 0.686,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "outdoor-plates",
+              "kind": "dirty dishes",
+              "zone": "loggia",
+              "u": 3.491,
+              "v": 2.801,
+              "y": 0.686,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "outdoor-drink",
+              "kind": "bottle",
+              "zone": "loggia",
+              "u": 3.737,
+              "v": 2.56,
+              "y": 0.686,
+              "action": "recycle",
+              "fragile": true,
+              "destination": "recycling"
+            },
+            {
+              "id": "crate-0",
+              "kind": "dirty dishes",
+              "zone": "loggia",
+              "u": 3.526,
+              "v": 1.525,
+              "y": 0.067,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "crate-1",
+              "kind": "dirty dishes",
+              "zone": "loggia",
+              "u": 3.526,
+              "v": 1.815,
+              "y": 0.067,
+              "action": "collect",
+              "fragile": true
+            },
+            {
+              "id": "balcony-sauce",
+              "kind": "spill",
+              "zone": "loggia",
+              "u": 2.583,
+              "v": 2.764,
+              "y": 0.012,
+              "action": "mop"
+            },
+            {
+              "id": "outside-carton",
+              "kind": "carton",
+              "zone": "loggia",
+              "u": 2.436,
+              "v": 2.854,
+              "y": 0.012,
+              "action": "collect"
+            },
+            {
+              "id": "packing-paper",
+              "kind": "used napkin",
+              "zone": "loggia",
+              "u": 2.911,
+              "v": 2.364,
+              "y": 0.012,
+              "action": "collect"
+            },
+            {
+              "id": "bun-0",
+              "kind": "food waste",
+              "zone": "loggia",
+              "u": 2.406,
+              "v": 2.216,
+              "y": 0.012,
+              "action": "collect"
+            },
+            {
+              "id": "bun-1",
+              "kind": "food waste",
+              "zone": "loggia",
+              "u": 2.576,
+              "v": 1.919,
+              "y": 0.012,
+              "action": "collect"
+            },
+            {
+              "id": "bun-2",
+              "kind": "food waste",
+              "zone": "loggia",
+              "u": 2.871,
+              "v": 2.084,
+              "y": 0.012,
+              "action": "collect"
+            }
+          ],
+          "stops": [
+            {
+              "id": "table",
+              "u": -0.225,
+              "v": 1.785,
+              "route": [
+                [
+                  -5.78,
+                  7.22
+                ],
+                [
+                  -0.112,
+                  7.22
+                ],
+                [
+                  -0.14,
+                  4.22
+                ],
+                [
+                  0,
+                  2.54
+                ],
+                [
+                  -0.225,
+                  1.785
+                ]
+              ],
+              "offset": 0.30032,
+              "rise": 0.08
+            },
+            {
+              "id": "chairs",
+              "u": -0.1,
+              "v": 2.16,
+              "route": [
+                [
+                  -5.78,
+                  7.22
+                ],
+                [
+                  -0.112,
+                  7.22
+                ],
+                [
+                  -0.14,
+                  4.22
+                ],
+                [
+                  0,
+                  2.54
+                ],
+                [
+                  -0.1,
+                  2.16
+                ]
+              ],
+              "offset": 0.30014,
+              "rise": 0.08
+            },
+            {
+              "id": "recycling",
+              "u": 0.965,
+              "v": 1.756,
+              "route": [
+                [
+                  -5.78,
+                  7.22
+                ],
+                [
+                  -0.112,
+                  7.22
+                ],
+                [
+                  -0.14,
+                  4.22
+                ],
+                [
+                  0,
+                  2.54
+                ],
+                [
+                  0.965,
+                  1.756
+                ]
+              ],
+              "offset": 0.3005,
+              "rise": 0.08
+            },
+            {
+              "id": "counter",
+              "u": 1.572,
+              "v": 0.727,
+              "route": [
+                [
+                  -5.78,
+                  7.22
+                ],
+                [
+                  -0.112,
+                  7.22
+                ],
+                [
+                  -0.14,
+                  4.22
+                ],
+                [
+                  0,
+                  2.54
+                ],
+                [
+                  1.572,
+                  0.727
+                ]
+              ],
+              "offset": 0.30047,
+              "rise": 0.08
+            },
+            {
+              "id": "loggia",
+              "u": 2.214,
+              "v": 2.152,
+              "route": [
+                [
+                  -5.78,
+                  7.22
+                ],
+                [
+                  -0.112,
+                  7.22
+                ],
+                [
+                  -0.14,
+                  4.22
+                ],
+                [
+                  0,
+                  2.54
+                ],
+                [
+                  2.214,
+                  2.152
+                ]
+              ],
+              "offset": 0.30049,
+              "rise": 0.08
+            }
+          ]
+        },
+        {
+          "id": "city-quick-1676-65072",
+          "title": "Express kitchen",
+          "use": "Fast food",
+          "job": "Separate glassware, load the washer and clean the prep line.",
+          "threshold": {
+            "role": "threshold",
+            "x": 167.3199,
+            "y": 10.27,
+            "z": 6506.77962
+          },
+          "origin": {
+            "x": 166.01946,
+            "y": 10.27,
+            "z": 6503.55947
+          },
+          "yaw": 0.49853,
+          "service": {
+            "id": "city-6-charge",
+            "role": "charge",
+            "x": 175.22703,
+            "y": 10.19,
+            "z": 6508.38426,
+            "radius": 1.36629
+          },
+          "camera": "jobTray",
+          "shift": 0,
+          "seed": 3,
+          "story": "A clogged sink interrupted degreasing. The stockpot is soaking, the pan came back dirty and oil reached the tiles.",
+          "items": [
+            {
+              "id": "pan",
+              "kind": "pan",
+              "zone": "return",
+              "u": -1.671,
+              "v": -0.315,
+              "y": 1.046,
+              "action": "degrease",
+              "destination": "rinse"
+            },
+            {
+              "id": "pot",
+              "kind": "stockpot",
+              "zone": "rinse",
+              "u": -1.5215,
+              "v": -2.967,
+              "y": 0.933,
+              "action": "degrease",
+              "destination": "washer"
+            },
+            {
+              "id": "cloth",
+              "kind": "cloth",
+              "zone": "rinse",
+              "u": -1.5335,
+              "v": -2.749,
+              "y": 0.933,
+              "action": "collect",
+              "destination": "bin"
+            },
+            {
+              "id": "basket",
+              "kind": "wash basket",
+              "zone": "washer",
+              "u": -2.793,
+              "v": -2.967,
+              "y": 0.915,
+              "action": "load",
+              "destination": "rack"
+            },
+            {
+              "id": "dry",
+              "kind": "clean plates",
+              "zone": "rack",
+              "u": -3.497,
+              "v": -2.967,
+              "y": 0.94454,
+              "action": "store",
+              "destination": "shelf"
+            },
+            {
+              "id": "trim-0",
+              "kind": "food",
+              "zone": "prep",
+              "u": 1.707,
+              "v": -0.853,
+              "y": 1.105,
+              "action": "clear",
+              "destination": "bin"
+            },
+            {
+              "id": "trim-1",
+              "kind": "food",
+              "zone": "prep",
+              "u": 1.794,
+              "v": -0.853,
+              "y": 1.105,
+              "action": "clear",
+              "destination": "bin"
+            },
+            {
+              "id": "trim-2",
+              "kind": "food",
+              "zone": "prep",
+              "u": 1.881,
+              "v": -0.853,
+              "y": 1.105,
+              "action": "clear",
+              "destination": "bin"
+            },
+            {
+              "id": "trim-3",
+              "kind": "food",
+              "zone": "prep",
+              "u": 1.707,
+              "v": -0.725,
+              "y": 1.105,
+              "action": "clear",
+              "destination": "bin"
+            },
+            {
+              "id": "trim-4",
+              "kind": "food",
+              "zone": "prep",
+              "u": 1.794,
+              "v": -0.725,
+              "y": 1.105,
+              "action": "clear",
+              "destination": "bin"
+            },
+            {
+              "id": "oil",
+              "kind": "grease",
+              "zone": "grill",
+              "u": 2.69,
+              "v": -2.307,
+              "y": 0.001,
+              "action": "degrease"
+            }
+          ],
+          "zones": [
+            {
+              "id": "return",
+              "material": "tray"
+            },
+            {
+              "id": "bin",
+              "material": "steel"
+            },
+            {
+              "id": "rinse",
+              "material": "steel"
+            },
+            {
+              "id": "washer",
+              "material": "steel"
+            },
+            {
+              "id": "rack",
+              "material": "plastic"
+            },
+            {
+              "id": "shelf",
+              "material": "steel"
+            },
+            {
+              "id": "prep",
+              "material": "wood"
+            },
+            {
+              "id": "grill",
+              "material": "tile"
+            }
+          ],
+          "stops": [
+            {
+              "id": "return",
+              "u": -1.29,
+              "v": 0.65,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  0.65
+                ],
+                [
+                  -1.29,
+                  0.65
+                ]
+              ],
+              "offset": 0.30464,
+              "rise": 0.08
+            },
+            {
+              "id": "bin",
+              "u": -1.46,
+              "v": -1.8,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  -1.8
+                ],
+                [
+                  -1.46,
+                  -1.8
+                ]
+              ],
+              "offset": 0.30463,
+              "rise": 0.08
+            },
+            {
+              "id": "rinse",
+              "u": -2.08,
+              "v": -1.8,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  -1.8
+                ],
+                [
+                  -2.08,
+                  -1.8
+                ]
+              ],
+              "offset": 0.30464,
+              "rise": 0.08
+            },
+            {
+              "id": "washer",
+              "u": -2.79,
+              "v": -1.8,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  -1.8
+                ],
+                [
+                  -2.79,
+                  -1.8
+                ]
+              ],
+              "offset": 0.30464,
+              "rise": 0.08
+            },
+            {
+              "id": "rack",
+              "u": -2.86,
+              "v": -1.8,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  -1.8
+                ],
+                [
+                  -2.86,
+                  -1.8
+                ]
+              ],
+              "offset": 0.30465,
+              "rise": 0.08
+            },
+            {
+              "id": "shelf",
+              "u": -2.92,
+              "v": -1.8,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  -1.8
+                ],
+                [
+                  -2.92,
+                  -1.8
+                ]
+              ],
+              "offset": 0.30465,
+              "rise": 0.08
+            },
+            {
+              "id": "prep",
+              "u": 1.58,
+              "v": -1.77,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  -1.77
+                ],
+                [
+                  1.58,
+                  -1.77
+                ]
+              ],
+              "offset": 0.30463,
+              "rise": 0.08
+            },
+            {
+              "id": "grill",
+              "u": 2.48,
+              "v": -1.77,
+              "route": [
+                [
+                  5.78,
+                  8.64
+                ],
+                [
+                  -0.318,
+                  8.64
+                ],
+                [
+                  -0.3975,
+                  4.22
+                ],
+                [
+                  0,
+                  2.45
+                ],
+                [
+                  0,
+                  -1.77
+                ],
+                [
+                  2.48,
+                  -1.77
+                ]
+              ],
+              "offset": 0.30463,
+              "rise": 0.08
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+// A bare sandy yard to look at models in: seed 901 adobe, 902 terracotta, 903 landmarks, 904 street life. Models stand in rows of six facing the camera (south), one after another in the order of their KITS.
+import { MESH, VERT, INDEX, lay } from '../meshes.js'; import { CX, CZ, LEVEL } from './flat.js'; import { shapes, brick } from './cove-kit.js'; import { stand, TINTS, CLOTHS, MATS, KIND } from './cove-parts.js'; import { LANES as LIT } from './monument-lanes.js';
+import { adobe, SIMPLE as S1 } from './cove-adobe.js'; import { terra, SIMPLE as S2 } from './cove-terra.js'; import { marks, SIMPLE as S3 } from './cove-marks.js'; import { life, SIMPLE as S4 } from './cove-life.js';
+export function room(seed, finish) {
+  shapes(); LIT.lamps.length = 0; const K = [adobe, terra, marks, life][seed - 901](), step = [30, 46, 190, 6][seed - 901], by = {}, W = 6, Y = LEVEL + 700; // high over the city, out of the haze and the land
+  const put = (mesh, x, y, z, w, h, d, mat, col, o = {}) => { if (!MESH[mesh]) throw new Error('no mesh ' + mesh); (by[[mesh, Math.floor(x / 60), Math.floor(z / 60), o.near || 4200, 60].join('@')] ??= []).push(x, y, z, o.rot || 0, w, h, d, MATS[mat] + (mesh === 'box' ? 0 : 16), ...col, o.seed ?? .5); };
+  const names = Object.keys(K); put('box', CX, Y - 2, CZ, 4000, 2, 4000, 'field', [.5, .5, .5], { seed: KIND.road + .3 });
+  names.forEach((n, i) => { const st = n.match(/^[a-z]+/)[0], T = TINTS[st] || TINTS.market, x = CX + (i % W - W / 2 + .5) * step, z = CZ - Math.floor(i / W) * step; stand(put, K[n], x, Y, z, 0, { wall: T[i % T.length], cloth: CLOTHS[i % CLOTHS.length], seed: (i * .37) % 1 }); });
+  const out = finish(by, { tables: [], movers: [], stats: { people: 0, rock: 0 } }); Object.assign(out.simple, S1, S2, S3, S4); const rows = Math.ceil(names.length / W), look = (yaw, pitch, dist, fov = 46, mood = 'day', dx = 0) => ({ x: CX + dx, y: Y + step * .15, z: CZ - (rows - 1) * step / 2, dist, yaw, pitch, fov, mood }), R = step * W;
+  out.shots = { poster: look(0, 16, R * .95), above: look(20, 48, R * 1.1), side: look(55, 14, R * .9), night: look(0, 14, R * .95, 46, 'night') };
+  // one close picture of each model: 'm-' + its name, and 'e-' + its name at eye height in the street
+  names.forEach((n, i) => { const x = CX + (i % W - W / 2 + .5) * step, z = CZ - Math.floor(i / W) * step; out.shots['m-' + n] = { x, y: Y + step * .18, z, dist: step * 1.1, yaw: 28, pitch: 14, fov: 46, mood: 'day' }; out.shots['e-' + n] = { x: x + step * .12, y: Y + 1.7, z: z + step * .42, dist: 0, yaw: 14, pitch: -9, fov: 64, mood: 'day' }; }); return out;
+}

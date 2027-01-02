@@ -1,110 +1,198 @@
 {
- "version": "0.0.1",
- "configurations": [
-  {
-   "name": "combat-test",
-   "runtimeExecutable": "python3",
-   "runtimeArgs": [
-    "-m",
-    "http.server",
-    "8765",
-    "--bind",
-    "127.0.0.1",
-    "--directory",
-    "prototype"
-   ],
-   "port": 8765
-  },
-  {
-   "name": "ink-world",
-   "runtimeExecutable": "python3",
-   "runtimeArgs": [
-    "-m",
-    "http.server",
-    "8766",
-    "--bind",
-    "127.0.0.1",
-    "--directory",
-    "world"
-   ],
-   "port": 8766
-  },
-  {
-   "name": "capital",
-   "runtimeExecutable": "node",
-   "runtimeArgs": [
-    "capital/cap.mjs",
-    "serve"
-   ],
-   "port": 8791
-  },
-  {
-   "name": "neighbourhood",
-   "runtimeExecutable": "node",
-   "runtimeArgs": [
-    "capital/chunk/cap.mjs",
-    "serve"
-   ],
-   "port": 8792
-  },
-  {
-   "name": "drone",
-   "runtimeExecutable": "python3",
-   "runtimeArgs": [
-    "-m",
-    "http.server",
-    "8768",
-    "--bind",
-    "127.0.0.1",
-    "--directory",
-    "drone"
-   ],
-   "port": 8768
-  },
-  {
-   "name": "atlas",
-   "runtimeExecutable": "node",
-   "runtimeArgs": [
-    "atlas/atlas.mjs",
-    "serve"
-   ],
-   "port": 8793
-  },
-  {
-   "name": "blueprint",
-   "runtimeExecutable": "node",
-   "runtimeArgs": [
-    "capital/blueprint/serve.mjs"
-   ],
-   "port": 8794
-  },
-  {
-   "name": "street",
-   "runtimeExecutable": "python3",
-   "runtimeArgs": [
-    "-m",
-    "http.server",
-    "8796",
-    "--bind",
-    "127.0.0.1",
-    "--directory",
-    "capital/street"
-   ],
-   "port": 8796
-  },
-  {
-   "name": "skeleton",
-   "runtimeExecutable": "python3",
-   "runtimeArgs": [
-    "-m",
-    "http.server",
-    "8797",
-    "--bind",
-    "127.0.0.1",
-    "--directory",
-    "capital/skeleton"
-   ],
-   "port": 8797
-  }
- ]
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "combat-test",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "prototype"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "ink-world",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8766",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "world"
+      ],
+      "port": 8766
+    },
+    {
+      "name": "capital",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "capital/cap.mjs",
+        "serve"
+      ],
+      "port": 8791
+    },
+    {
+      "name": "neighbourhood",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "capital/chunk/cap.mjs",
+        "serve"
+      ],
+      "port": 8792
+    },
+    {
+      "name": "drone",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8768",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "drone"
+      ],
+      "port": 8768
+    },
+    {
+      "name": "atlas",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "atlas/atlas.mjs",
+        "serve"
+      ],
+      "port": 8793
+    },
+    {
+      "name": "blueprint",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "capital/blueprint/serve.mjs"
+      ],
+      "port": 8794
+    },
+    {
+      "name": "street",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8796",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "capital/street"
+      ],
+      "port": 8796
+    },
+    {
+      "name": "skeleton",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8797",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "capital/skeleton"
+      ],
+      "port": 8797
+    },
+    {
+      "name": "live-log",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "Plan/collab/log/live-log.mjs"
+      ],
+      "port": 8799
+    },
+    {
+      "name": "build-log",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "Plan/collab/log/build-log.mjs"
+      ],
+      "port": 8801
+    },
+    {
+      "name": "ui",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "ui/serve.mjs"
+      ],
+      "port": 8800
+    },
+    {
+      "name": "maia-ground-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "maia/preview79/serve.mjs"
+      ],
+      "port": 8803
+    },
+    {
+      "name": "maia-hill-test",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "maia/preview80/serve.mjs"
+      ],
+      "port": 8804
+    },
+    {
+      "name": "maia-exchange-test",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "maia/exchange/serve.mjs"
+      ],
+      "port": 8805
+    },
+    {
+      "name": "maia-whole-test",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "maia/whole/serve.mjs"
+      ],
+      "port": 8806
+    },
+    {
+      "name": "maia-detail-test",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "maia/detail/serve.mjs"
+      ],
+      "port": 8807
+    },
+    {
+      "name": "maia-render-test",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "maia/render-test/serve.mjs"
+      ],
+      "port": 8808
+    },
+    {
+      "name": "maia-lots-test",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "maia/lots/serve.mjs"
+      ],
+      "port": 8809
+    },
+    {
+      "name": "maia-city",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "maia/city/serve.mjs"
+      ],
+      "port": 8810
+    }
+  ]
 }

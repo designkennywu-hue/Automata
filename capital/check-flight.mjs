@@ -1,0 +1,91 @@
+import assert from 'node:assert/strict';
+import { freeFlight } from './src/free-flight.js';
+
+function camera() {
+  const cam={x:0,y:0,z:0,yaw:0,pitch:40,dist:900,fov:42};
+  const goal={...cam}, keys=new Set();
+  const fly=freeFlight(cam,goal,keys,()=>({eye:[10,3,9],right:[1,0,0],fwd:[0,0,-1]}),()=>0,()=>{});
+  return {cam,goal,keys,fly};
+}
+const {cam,goal,keys,fly}=camera();
+fly.step(.1);
+assert.equal(cam.dist,900);
+fly.enter();
+assert.deepEqual([cam.x,cam.y,cam.z,cam.dist],[10,3,9,0]);
+fly.look(-600,-900);
+assert.deepEqual([cam.yaw,cam.pitch],[45,-27.5]);
+fly.look(-600,-900);
+assert.deepEqual([cam.x,cam.y,cam.z,cam.yaw,cam.pitch],[10,3,9,90,-89.9]);
+keys.add('KeyW');
+fly.step(.1);
+assert(cam.x<10 && cam.y===3 && Math.abs(cam.z-9)<1e-9);
+keys.clear();
+for(const shift of ['ShiftLeft','ShiftRight']) {
+  const old=cam.y;
+  keys.add(shift);
+  for(let i=0;i<10;i++) fly.step(.1);
+  assert(cam.y<old && cam.y<0);
+  keys.add('Space');
+  const held=cam.y;
+  fly.step(.1);
+  assert.equal(cam.y,held);
+  keys.delete(shift);
+  fly.step(.1);
+  assert(cam.y>held);
+  keys.clear();
+}
+assert.deepEqual(cam,goal);
+const v=fly.speed();
+keys.add('ControlRight');
+assert.equal(fly.speed(),5*v);
+fly.wheel(-100,true);
+assert(fly.speed()>5*v);
+keys.clear();
+const before=cam.z;
+fly.wheel(-100,false);
+assert(cam.z<before);
+function travelled(frames,diagonal) {
+  const {keys,cam,fly}=camera();
+  keys.add('KeyW');
+  if(diagonal) keys.add('KeyD');
+  for(let i=0;i<frames;i++) fly.step(1/frames);
+  return Math.hypot(cam.x-10,cam.z-9);
+}
+assert(Math.abs(travelled(30,false)-travelled(144,true))<1e-8);
+const fast=camera();
+fast.fly.enter();
+fast.keys.add('KeyW');
+fast.keys.add('KeyF');
+for(let i=0;i<60;i++) fast.fly.step(1/60);
+assert(Math.abs(9-fast.cam.z-1530)<1e-6);
+fast.keys.clear();
+fast.keys.add('ShiftLeft');
+fast.cam.y=400;
+for(let i=0;i<60 && fast.cam.y>0;i++) fast.fly.step(1/60);
+assert(fast.cam.y<=0 && fast.fly.speed()===300);
+fast.keys.add('AltLeft');
+assert.equal(fast.fly.speed(),8);
+fast.keys.clear();
+fast.cam.y=2000;
+fast.keys.add('ControlLeft');
+assert.equal(fast.fly.speed(),10000);
+console.log('Free flight and developer speed checks passed');
+const steer=camera();
+steer.fly.enter();
+const aim=(key,axis,sign)=>{
+  const old=steer.cam[axis];
+  steer.keys.add(key);
+  steer.fly.step(.1);
+  steer.keys.clear();
+  assert.equal((steer.cam[axis]-old)*sign,7.5);
+  assert.deepEqual([steer.cam.x,steer.cam.y,steer.cam.z],[10,3,9]);
+};
+aim('ArrowLeft','yaw',1);
+aim('ArrowRight','yaw',-1);
+aim('ArrowUp','pitch',-1);
+aim('ArrowDown','pitch',1);
+steer.keys.add('ArrowRight');
+steer.keys.add('KeyW');
+steer.fly.step(.1);
+assert(steer.cam.x>10 && steer.cam.z<9 && steer.cam.y===3);
+console.log('Arrow steering checks passed');

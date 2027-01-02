@@ -1,0 +1,418 @@
+{
+  "version": 1,
+  "units": "metres, degrees, km/h",
+  "seed": 31,
+  "stage": "M0 targets only",
+  "sectionConvention": "Symmetric kerb and footway are per side. Shared width is the whole pedestrian path. Arcade is on the parcel. Overhang never enters carriageway. Sign ranges are heights, outside clear path. At least 5 m clear under any deck or cave overhang over a route. No vehicle access to shared paths except separately validated transfers.",
+  "sections": {
+    "expressway": {
+      "designKmh": 100,
+      "lanes": 6,
+      "laneWidthM": 3.4,
+      "carriagewayM": 20.4,
+      "sharedM": 0,
+      "kerbEachM": 0,
+      "footwayEachM": 0,
+      "arcadeBehindFootwayM": 0,
+      "overhangM": 0,
+      "signZoneAboveWalkM": [
+        5.5,
+        7
+      ],
+      "minClearanceM": 5,
+      "above": "gantries clear of future links",
+      "below": "beam, bearings, piers outside lower streets",
+      "day": "pale parapet and shadow seam",
+      "night": "amber exits and low reflectors"
+    },
+    "ramp": {
+      "designKmh": 60,
+      "lanes": 1,
+      "laneWidthM": 3.6,
+      "carriagewayM": 3.6,
+      "sharedM": 0,
+      "kerbEachM": 0,
+      "footwayEachM": 0,
+      "arcadeBehindFootwayM": 0,
+      "overhangM": 0,
+      "signZoneAboveWalkM": [
+        5.5,
+        7
+      ],
+      "minClearanceM": 5,
+      "above": "open merge sightline",
+      "below": "transfer beam then abutment",
+      "day": "taper and gore",
+      "night": "directional edge studs"
+    },
+    "arterial": {
+      "designKmh": 60,
+      "lanes": 4,
+      "laneWidthM": 3.4,
+      "carriagewayM": 13.6,
+      "sharedM": 0,
+      "kerbEachM": 0.2,
+      "footwayEachM": 3.7,
+      "arcadeBehindFootwayM": 0,
+      "overhangM": 1,
+      "signZoneAboveWalkM": [
+        3.2,
+        5
+      ],
+      "minClearanceM": 5,
+      "above": "occasional deck, keep crossing visible",
+      "below": "drain, transit sleeve",
+      "day": "paired trees at far side of crossings",
+      "night": "light the stop bar and destination corner"
+    },
+    "local": {
+      "designKmh": 30,
+      "lanes": 2,
+      "laneWidthM": 3.1,
+      "carriagewayM": 6.2,
+      "sharedM": 0,
+      "kerbEachM": 0.18,
+      "footwayEachM": 1.9,
+      "arcadeBehindFootwayM": 0,
+      "overhangM": 0.8,
+      "signZoneAboveWalkM": [
+        3,
+        4.5
+      ],
+      "minClearanceM": 5,
+      "above": "balconies behind kerb",
+      "below": "combined service trench",
+      "day": "doors and side drains",
+      "night": "low address lights"
+    },
+    "arcade": {
+      "designKmh": 30,
+      "lanes": 2,
+      "laneWidthM": 3.2,
+      "carriagewayM": 6.4,
+      "sharedM": 0,
+      "kerbEachM": 0.2,
+      "footwayEachM": 2.4,
+      "arcadeBehindFootwayM": 3,
+      "overhangM": 1.4,
+      "signZoneAboveWalkM": [
+        3.3,
+        6
+      ],
+      "minClearanceM": 5,
+      "above": "gallery, column line within plot",
+      "below": "shop drainage",
+      "day": "continuous shade punctured by stairs",
+      "night": "shop spill and perpendicular blade signs"
+    },
+    "nightLane": {
+      "designKmh": 0,
+      "lanes": 0,
+      "laneWidthM": 0,
+      "carriagewayM": 0,
+      "sharedM": 3,
+      "kerbEachM": 0,
+      "footwayEachM": 0,
+      "arcadeBehindFootwayM": 0,
+      "overhangM": 0.35,
+      "signZoneAboveWalkM": [
+        2.8,
+        4.6
+      ],
+      "minClearanceM": 2.7,
+      "above": "vent runs above sightline",
+      "below": "grease traps",
+      "day": "shutters and rear deliveries",
+      "night": "open kitchen bays, dark home stairs"
+    },
+    "market": {
+      "designKmh": 0,
+      "lanes": 0,
+      "laneWidthM": 0,
+      "carriagewayM": 0,
+      "sharedM": 5,
+      "kerbEachM": 0,
+      "footwayEachM": 0,
+      "arcadeBehindFootwayM": 0,
+      "overhangM": 1,
+      "signZoneAboveWalkM": [
+        3,
+        4.8
+      ],
+      "minClearanceM": 2.7,
+      "above": "canopy below gallery",
+      "below": "wash channel",
+      "day": "produce tables, middle clear",
+      "night": "short warm light pools at stalls"
+    },
+    "quay": {
+      "designKmh": 0,
+      "lanes": 0,
+      "laneWidthM": 0,
+      "carriagewayM": 0,
+      "sharedM": 4.2,
+      "kerbEachM": 0,
+      "footwayEachM": 0,
+      "arcadeBehindFootwayM": 0,
+      "overhangM": 0.6,
+      "signZoneAboveWalkM": [
+        3.1,
+        4.2
+      ],
+      "minClearanceM": 2.7,
+      "above": "occasional bridge landing",
+      "below": "retaining wall and flood shelf",
+      "day": "dry lip and wet stone",
+      "night": "edge lights on dry side"
+    },
+    "stair": {
+      "designKmh": 0,
+      "lanes": 0,
+      "laneWidthM": 0,
+      "carriagewayM": 0,
+      "sharedM": 2.6,
+      "kerbEachM": 0,
+      "footwayEachM": 0,
+      "arcadeBehindFootwayM": 0,
+      "overhangM": 0,
+      "signZoneAboveWalkM": [
+        2.8,
+        3.4
+      ],
+      "minClearanceM": 2.7,
+      "above": "repeat landing at change in direction",
+      "below": "stringers or cut stone",
+      "day": "edge contrast and continuous handrail",
+      "night": "low riser light"
+    },
+    "gallery": {
+      "designKmh": 0,
+      "lanes": 0,
+      "laneWidthM": 0,
+      "carriagewayM": 0,
+      "sharedM": 3.4,
+      "kerbEachM": 0,
+      "footwayEachM": 0,
+      "arcadeBehindFootwayM": 0,
+      "overhangM": 0.4,
+      "signZoneAboveWalkM": [
+        3,
+        4
+      ],
+      "minClearanceM": 2.7,
+      "above": "open or hung gallery",
+      "below": "spandrel on two real bearings",
+      "day": "parallax between upper and lower doors",
+      "night": "lit far landing"
+    },
+    "freight": {
+      "designKmh": 30,
+      "lanes": 2,
+      "laneWidthM": 3.7,
+      "carriagewayM": 7.4,
+      "sharedM": 0,
+      "kerbEachM": 0.25,
+      "footwayEachM": 1.8,
+      "arcadeBehindFootwayM": 0,
+      "overhangM": 0.5,
+      "signZoneAboveWalkM": [
+        3.6,
+        5
+      ],
+      "minClearanceM": 5,
+      "above": "gantry outside truck swept path",
+      "below": "wheel trench and drain",
+      "day": "numbered loading doors",
+      "night": "apron pools and dim storage rows"
+    },
+    "wade": {
+      "designKmh": 10,
+      "lanes": 2,
+      "laneWidthM": 3,
+      "carriagewayM": 6,
+      "sharedM": 0,
+      "kerbEachM": 0.15,
+      "footwayEachM": 1.8,
+      "arcadeBehindFootwayM": 0,
+      "overhangM": 0,
+      "signZoneAboveWalkM": [
+        3,
+        4
+      ],
+      "minClearanceM": 5,
+      "above": "flood datum on old shop bays",
+      "below": "crowned slab, adjacent raised boardwalk",
+      "day": "wet tram seam",
+      "night": "paired blue depth markers"
+    },
+    "waterGate": {
+      "designKmh": 0,
+      "lanes": 0,
+      "laneWidthM": 0,
+      "carriagewayM": 0,
+      "sharedM": 4.5,
+      "kerbEachM": 0,
+      "footwayEachM": 0,
+      "arcadeBehindFootwayM": 0,
+      "overhangM": 0,
+      "signZoneAboveWalkM": [
+        3.2,
+        4.2
+      ],
+      "minClearanceM": 2.7,
+      "above": "dry bypass under lock lintel",
+      "below": "gate sill and culvert",
+      "day": "reflected high light",
+      "night": "blue navigation lamps"
+    },
+    "lift": {
+      "designKmh": 0,
+      "lanes": 0,
+      "laneWidthM": 0,
+      "carriagewayM": 0,
+      "sharedM": 4.5,
+      "kerbEachM": 0,
+      "footwayEachM": 0,
+      "arcadeBehindFootwayM": 0,
+      "overhangM": 0,
+      "signZoneAboveWalkM": [
+        3,
+        4
+      ],
+      "minClearanceM": 2.7,
+      "above": "headhouse and sheave",
+      "below": "counterweight pit",
+      "day": "numbered landing portals",
+      "night": "vertical amber telltales"
+    },
+    "ring": {
+      "designKmh": 30,
+      "lanes": 2,
+      "laneWidthM": 3.4,
+      "carriagewayM": 6.8,
+      "sharedM": 0,
+      "kerbEachM": 0,
+      "footwayEachM": 0,
+      "arcadeBehindFootwayM": 0,
+      "overhangM": 0,
+      "signZoneAboveWalkM": [
+        5.5,
+        7
+      ],
+      "minClearanceM": 5,
+      "above": "clear circular sightline",
+      "below": "radial caps clear of exit roads",
+      "day": "continuous outer parapet and distinct exit nose",
+      "night": "low amber rail interrupted at each exit"
+    }
+  },
+  "roadRules": {
+    "maxGradePct": 6,
+    "maxRampGradePct": 8,
+    "minimumDeckHeadroomM": 5,
+    "expresswayExtraM": {
+      "median": 1.8,
+      "outerShoulderEach": 1,
+      "parapetEach": 0.5
+    },
+    "minimumRadiusMByKmh": {
+      "100": 440,
+      "60": 160,
+      "30": 45,
+      "10": 12
+    },
+    "bankPct": [
+      0,
+      6
+    ],
+    "stoppingSightMByKmh": {
+      "100": 190,
+      "60": 85,
+      "30": 35,
+      "10": 10
+    },
+    "notes": "Design starting values, validate with both vehicles. Ease bank and vertical profile across shared stations. If it cannot fit, reroute or declare lower design class upstream. No silent downgrade.",
+    "junctions": {
+      "expressway": "split or merge at an explicit ramp. Preserve a through lane beyond weaving.",
+      "arterial": "align crosswalk with far footway. Stop line upstream. Keep corners clear.",
+      "local": "T into continuous far kerb or shared threshold, no residual spur.",
+      "shared": "flush gateway with bollards beyond turning path. Mark destination on blind lanes."
+    },
+    "rampExtraM": {
+      "shoulderEach": 1.2,
+      "parapetEach": 0.5,
+      "drainEach": 0.4
+    },
+    "fastDeckWidthsM": {
+      "expressway": 25.2,
+      "ramp": 7.8,
+      "ring": 10.8
+    },
+    "ringExtraM": {
+      "shoulderEach": 1.1,
+      "parapetEach": 0.5,
+      "drainEach": 0.4
+    }
+  },
+  "parcelPipeline": [
+    "inherit stable district, use, edge IDs, elevation, real ring and neighbours",
+    "subtract street reserves, portal sightlines, pier feet, utilities and legal setbacks",
+    "walk public edge by bay count. Cut on inward normals to rear access or medial seam",
+    "clip offset wings to residual polygon. Return unusable slivers to court or adjacent plot",
+    "fit one public entrance and service path. Share party wall cores. Test roof, access and all projections",
+    "seed by stable parcel ID and alteration generation. Retry near duplicates using another feasible grammar."
+  ],
+  "grammars": {
+    "wedge": "Turn short bays around a clipped point. Place stair on broad end and a public niche at tip.",
+    "court": "Cut open-air polygon behind front wing. Pierce a service passage through the shallow side.",
+    "linked": "Keep two real lots and cross only between load-bearing landing bays.",
+    "podium": "Wrap concourse with shallow shops. Pull tower inside bearing lines and step away from plaza.",
+    "terrace": "Step on retained contours with drains and shared stairs. Never raise whole block.",
+    "row": "Repeat party walls along real frontage. Alternate rear yards and service stairs.",
+    "shed": "Span from edge trusses to rear gantry. Reserve swept apron before selecting bay count.",
+    "cut": "Subtract galleries from rock shell, preserve load path and ventilation shaft.",
+    "hung": "Attach to verified frame or rock sockets with hangers and protected maintenance access."
+  },
+  "landUse": {
+    "home": "small repeated bays, recessed doors, laundry balconies, tiled stair hut",
+    "trade": "broad lower opening, side stair, projecting sign rail, rear extract hood",
+    "office": "long modular windows, recessed lobby, setback plant screen",
+    "industry": "high doors, opaque lower wall, sawtooth monitors, loading canopy",
+    "civic": "deep public threshold, legible through passage, restrained upper bays"
+  },
+  "lod": [
+    {
+      "m": [
+        0,
+        5
+      ],
+      "ppm": 512,
+      "keep": "15–30 cm recess, shutters, cables, AC, drain, tactile band, chamfer, stall, scooter, puddle and decal"
+    },
+    {
+      "m": [
+        5,
+        40
+      ],
+      "ppm": 256,
+      "keep": "instanced bays, rails, balcony depth, layered signs, signals, roof equipment and awnings"
+    },
+    {
+      "m": [
+        40,
+        200
+      ],
+      "keep": "block proxy with openings, stair landings, stepped roof and structural supports"
+    },
+    {
+      "m": [
+        200,
+        null
+      ],
+      "keep": "resident silhouette, canal piers, gate profile, cave glow, through voids"
+    }
+  ],
+  "surface": "Cavity AO at seams. Dry roughness per district. Reduce only wet exposed faces by 0.18 to a floor of 0.15. Seed edge wear by age and touch. Concentrate grime in lower 1.2 m. Run streaks down from actual outlets.",
+  "composition": "Hash bay layout, silhouette, roof functions and block voids separately from colour. Reject exact composite repeats within 200 m across tile seams. At most one strong surreal device per view. Rank by projected area, suppress secondary emphasis.",
+  "travel": "One continuous race line per district plus a linked cross-layer run. Closed roads and pedestrian-only paths are excluded from timed lines. Test both directions in isolated replay respecting direction on live lanes."
+}

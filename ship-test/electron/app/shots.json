@@ -1,0 +1,98 @@
+[
+ {
+  "name": "street-day",
+  "x": 155.704811,
+  "y": 11.55,
+  "z": 6887.638345,
+  "dist": 0,
+  "yaw": -91.276577,
+  "pitch": -6,
+  "fov": 72,
+  "mood": "day",
+  "indoor": 0
+ },
+ {
+  "name": "street-night",
+  "x": 155.704811,
+  "y": 11.55,
+  "z": 6887.638345,
+  "dist": 0,
+  "yaw": -91.276577,
+  "pitch": -6,
+  "fov": 72,
+  "mood": "night",
+  "indoor": 0
+ },
+ {
+  "name": "junctions",
+  "x": 57,
+  "y": 28,
+  "z": 6842,
+  "dist": 330,
+  "yaw": 125,
+  "pitch": 44,
+  "fov": 48,
+  "mood": "day",
+  "indoor": true
+ },
+ {
+  "name": "above",
+  "x": 0,
+  "y": 20,
+  "z": 6800,
+  "dist": 1300,
+  "yaw": 180,
+  "pitch": 78,
+  "fov": 42,
+  "mood": "day",
+  "indoor": true
+ },
+ {
+  "name": "market",
+  "x": 255,
+  "y": 14,
+  "z": 6478,
+  "dist": 110,
+  "yaw": 30,
+  "pitch": 15,
+  "fov": 52,
+  "mood": "day",
+  "indoor": true
+ },
+ {
+  "name": "underpass",
+  "x": -353,
+  "y": 11.61,
+  "z": 6506,
+  "dist": 0,
+  "yaw": -89,
+  "pitch": -10,
+  "fov": 59,
+  "mood": "day",
+  "indoor": true
+ },
+ {
+  "name": "shops",
+  "x": 260.65840120470705,
+  "y": 12.570000305175782,
+  "z": 6983.861641893093,
+  "dist": 0,
+  "yaw": -44.23089500276457,
+  "pitch": -13,
+  "fov": 85,
+  "mood": "day",
+  "indoor": 0
+ },
+ {
+  "name": "city-night",
+  "x": 57,
+  "y": 28,
+  "z": 6842,
+  "dist": 330,
+  "yaw": 125,
+  "pitch": 44,
+  "fov": 48,
+  "mood": "night",
+  "indoor": true
+ }
+]

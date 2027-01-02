@@ -1,0 +1,28 @@
+// B29 · lower only the non-structural ramp infill. Keep jambs and beam.
+import assert from 'node:assert/strict';
+import {writeFileSync,mkdirSync,mkdtempSync} from 'node:fs';
+import {join} from 'node:path';
+import {snapshot} from './junction-block-base.mjs';
+import {digest,json,hold,save,src} from './idle-city-base.mjs';
+import {guarded} from './ward-ledger-stage.mjs';
+import {inventory} from './quarter-fleet.mjs';
+hold();
+const base='/tmp/astra-b29/keeper',prev=json('/tmp/astra-b28/blocks/built.json');
+assert.equal(prev.hash,json(src+'/chunk/shots/wall/B28/checks.json').after.page);
+assert.equal(digest(prev.pages+'/city.html'),prev.hash);
+assert.deepEqual(inventory(prev.folder),inventory(join(src,'..')));
+mkdirSync(base,{recursive:true});
+const folder=mkdtempSync(base+'/opening-'),root=snapshot(folder,prev.root),pages=join(folder,'pages');
+const file=root+'/src/chunk/exchange.json',m=json(file),boxes=m.groups.gx07Finish.boxes;
+const index=1095,old={...boxes[index]};
+assert.deepEqual(old,{x:154.24,X:155.5,v:-1047.1,V:-1046.96,y:.85,h:5.4,mat:'fx_cast'});
+assert.equal(boxes[1093].h,5.4);assert.equal(boxes[1073].h,5.4);
+boxes[index].h=1.95;
+writeFileSync(file,JSON.stringify(m)+'\n');
+const proof=json(file);proof.groups.gx07Finish.boxes[index]=old;
+assert.deepEqual(proof,json(prev.root+'/src/chunk/exchange.json'));
+mkdirSync(pages);
+await guarded(['chunk/build.mjs','city',pages],{cwd:root});
+const meta={folder,root,pages,hash:digest(pages+'/city.html'),control:prev.hash,index,old,lower:boxes[index]};
+save(base+'/built.json',meta);
+console.log(meta.pages,meta.hash);

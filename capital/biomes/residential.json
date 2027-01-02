@@ -1,0 +1,206 @@
+{
+  "id": "residential",
+  "name": "Canal Residential",
+  "version": 1,
+  "rules": "_rules.json",
+  "matchTargets": [
+    "R060",
+    "R011",
+    "R013"
+  ],
+  "streetSections": [
+    "arterial",
+    "local",
+    "arcade",
+    "nightLane",
+    "stair",
+    "gallery",
+    "quay",
+    "market"
+  ],
+  "legibility": {
+    "paths": [
+      "old boulevard",
+      "orchard stair",
+      "moat lane"
+    ],
+    "edges": [
+      "orchard retaining wall",
+      "shrine woods"
+    ],
+    "nodes": [
+      "packing court",
+      "inn landing"
+    ],
+    "landmarks": [
+      "Water Palace",
+      "Feldkirch spillway"
+    ]
+  },
+  "palette": [
+    "cedar #76492D",
+    "lime #D7D4BA",
+    "sage #728962",
+    "basalt #454343"
+  ],
+  "dryRoughness": [
+    0.45,
+    0.86
+  ],
+  "surreal": "R060 · Chongqing stacking across planted landings at the orchard only.",
+  "proposedRace": {
+    "stations": [
+      "old boulevard",
+      "orchard switchback",
+      "packing court bypass",
+      "moat collector"
+    ],
+    "targetKm": 2.1,
+    "section": "straight approach, terraced hairpin and narrow return",
+    "state": "concept, route IDs and measured length due M1"
+  },
+  "subareas": [
+    {
+      "name": "Old apartments",
+      "study": "R003",
+      "blockSpanM": [
+        55.0,
+        105.0
+      ],
+      "plotFrontM": [
+        5.0,
+        13.0
+      ],
+      "plotDepthM": [
+        16.0,
+        32.0
+      ],
+      "bayM": [
+        2.5,
+        4.0
+      ],
+      "setbackM": [
+        0.0,
+        2.0
+      ],
+      "floors": [
+        4.0,
+        8.0
+      ],
+      "grainAndPartyWall": "narrow joined walk-ups with shared back drains",
+      "grammar": [
+        "row",
+        "wedge",
+        "court"
+      ],
+      "corner": "shallow public shop bay",
+      "development": {
+        "original": "brick flats",
+        "alteration": "laundry balcony for drying",
+        "replacement": "new stair serves two existing lots"
+      },
+      "roofUses": [
+        "tank",
+        "extra room",
+        "service stair"
+      ],
+      "tenantAndResident": "grocer and upstairs tenants",
+      "day": "hanging fabric in service gap",
+      "night": "corner window stays warm"
+    },
+    {
+      "name": "Feldkirch",
+      "study": "R060",
+      "blockSpanM": [
+        75.0,
+        145.0
+      ],
+      "plotFrontM": [
+        12.0,
+        36.0
+      ],
+      "plotDepthM": [
+        24.0,
+        54.0
+      ],
+      "bayM": [
+        3.0,
+        5.0
+      ],
+      "setbackM": [
+        3.0,
+        9.0
+      ],
+      "floors": [
+        3.0,
+        26.0
+      ],
+      "grainAndPartyWall": "separate stepped frames share retaining walls",
+      "grammar": [
+        "terrace",
+        "linked"
+      ],
+      "corner": "stair to planted room",
+      "development": {
+        "original": "orchard wall",
+        "alteration": "packing gallery captures runoff",
+        "replacement": "housing frame bridges existing stair"
+      },
+      "roofUses": [
+        "irrigation tank",
+        "pergola",
+        "garden beds"
+      ],
+      "tenantAndResident": "fruit cooperative and growers",
+      "day": "spill channel traces stair",
+      "night": "numbered landings mark descent"
+    },
+    {
+      "name": "Water Palace",
+      "study": "R013",
+      "blockSpanM": [
+        46.0,
+        100.0
+      ],
+      "plotFrontM": [
+        4.0,
+        8.0
+      ],
+      "plotDepthM": [
+        25.0,
+        55.0
+      ],
+      "bayM": [
+        1.8,
+        3.0
+      ],
+      "setbackM": [
+        0.0,
+        2.0
+      ],
+      "floors": [
+        1.0,
+        3.0
+      ],
+      "grainAndPartyWall": "deep machiya, shared side walls and rear gardens",
+      "grammar": [
+        "row",
+        "court"
+      ],
+      "corner": "turn timber lattice inland",
+      "development": {
+        "original": "canal shop",
+        "alteration": "garden divides inn from kitchen",
+        "replacement": "fire court replaces rear store"
+      },
+      "roofUses": [
+        "ridge vents",
+        "tiles",
+        "hidden tank"
+      ],
+      "tenantAndResident": "innkeeper and tea merchant",
+      "day": "trade quay yields to unlettered shrine fronts",
+      "night": "lanterns at inns, dark moat and shrine woods"
+    }
+  ]
+}

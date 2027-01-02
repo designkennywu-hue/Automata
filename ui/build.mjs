@@ -1,0 +1,6 @@
+// node build.mjs   makes ui/index.html, one file with everything in it. Uses three and esbuild from drone/
+import { createRequire } from 'node:module'; import { readFileSync, writeFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url'; import { makeFont, FACES } from './src/font.mjs';
+const here = p => fileURLToPath(new URL(p, import.meta.url)), { build } = createRequire(here('../drone/package.json'))('esbuild');
+const r = await build({ entryPoints: [here('src/main.js')], bundle: true, minify: true, format: 'iife', write: false, legalComments: 'inline', nodePaths: [here('../drone/node_modules')] }), js = r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
+const fonts = Object.entries(FACES).filter(([n]) => n === 'Wide').map(([n, f]) => `@font-face{font-family:${n};src:url(data:font/ttf;base64,${makeFont('Automata ' + n, f).toString('base64')})}`).join('');
+writeFileSync(here('index.html'), readFileSync(here('src/page.html'), 'utf8').replace('/*CSS*/', () => readFileSync(here('src/style.css'), 'utf8').replace('/*FONTS*/', () => fonts).replace('ROOM_PICTURE', () => 'data:image/jpeg;base64,' + readFileSync(here('src/room.jpg')).toString('base64'))).replace('/*BUNDLE*/', () => js)); console.log('built ui/index.html', (js.length / 1024 | 0) + ' KB');
